@@ -16,7 +16,7 @@ a { color: var(--ink); text-decoration-color: var(--line); }
 #map canvas { display: block; }
 #side { grid-area: side; overflow-y: auto; padding: 32px 48px 48px; border-left: 1px solid var(--line); background: var(--panel); container-type: inline-size; min-width: 0; }
 
-.eyebrow { font-size: 11px; letter-spacing: .14em; color: var(--mute); margin: 0 0 10px; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
+.eyebrow { font-size: 12px; letter-spacing: .14em; color: var(--mute); margin: 0 0 10px; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
 .eyebrow b { color: var(--act); font-weight: 500; }
 .eyebrow a { color: var(--mute); text-decoration: none; border-bottom: 1px solid var(--line); }
 h1, .hl { font: 600 clamp(28px, 3.6vw, 48px)/1.08 var(--sans); letter-spacing: -.025em; margin: 0; text-wrap: balance; }
@@ -26,14 +26,14 @@ h1 em, .hl em { font-style: normal; color: var(--act); }
 .key { margin: 0 0 18px; }
 .big { font: 600 clamp(56px, min(10vw, 25cqi), 128px)/.9 var(--sans); letter-spacing: -.045em; color: var(--act); margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .big.mint { color: var(--mint); } .big.violet { color: #a48cf0; } .big.amber { color: var(--amber); } .big.ink { color: var(--ink); } .big.ice { color: var(--ice); } .big.rose { color: var(--rose); }
-.keylab, .k { display: block; font-size: 11px; letter-spacing: .14em; color: var(--mute); margin: 8px 0 0; }
+.keylab, .k { display: block; font-size: 12px; letter-spacing: .14em; color: var(--mute); margin: 8px 0 0; }
 .k { margin: 0 0 8px; }
 
 /* takeaway and open question */
 .take, .ask { margin: 0 0 16px; padding: 2px 0 2px 16px; font: 500 18px/1.35 var(--sans); letter-spacing: -.005em; }
 .take { border-left: 3px solid var(--ink); color: var(--ink); }
 .ask { border-left: 3px solid var(--line); color: var(--dim); }
-.take b, .ask b { display: block; font: 500 10px/1.6 var(--mono); letter-spacing: .16em; color: var(--mute); }
+.take b, .ask b { display: block; font: 500 12px/1.6 var(--mono); letter-spacing: .16em; color: var(--mute); }
 .lines { margin: 4px 0 6px; }
 
 section { border-top: 1px solid var(--line); padding: 24px 0; }
@@ -41,8 +41,8 @@ section { border-top: 1px solid var(--line); padding: 24px 0; }
 .note { font-size: 13px; color: var(--mute); margin: 8px 0 0; line-height: 1.55; }
 .msg { font: 12px/1.5 var(--mono); color: var(--mute); margin: 4px 0 0; min-height: 18px; }
 .msg button { margin: 6px 6px 0 0; }
-#now { font-size: 11px; color: var(--mute); margin: 10px 0 0; min-height: 16px; }
-.tl { display: inline-block; font: 600 10px/1.6 var(--mono); letter-spacing: .14em; border: 1px solid var(--line); color: var(--dim); padding: 1px 8px; }
+#now { font-size: 13px; line-height: 1.45; color: var(--ink); margin: 10px 0 0; min-height: 19px; }
+.tl { display: inline-block; font: 600 12px/1.6 var(--mono); letter-spacing: .14em; border: 1px solid var(--line); color: var(--dim); padding: 1px 8px; }
 .sw { display: inline-block; width: 9px; height: 9px; margin-right: 6px; }
 
 /* controls: 44 px pills, 1 px accent border, filled when on */
@@ -50,7 +50,8 @@ section { border-top: 1px solid var(--line); padding: 24px 0; }
 button, a.btn { font: 500 13px/1 var(--mono); letter-spacing: .02em; color: var(--ink); background: transparent; border: 1px solid var(--line); padding: 0 18px; min-height: 44px; min-width: 44px; border-radius: 22px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
 button:hover, a.btn:hover { border-color: var(--ink); }
 button.go, button[aria-pressed="true"], button[aria-checked="true"], button.on { background: var(--ink); color: var(--night); border-color: var(--ink); }
-button:disabled { opacity: .4; cursor: default; }
+button:disabled { opacity: 1; color: #9a90b8; background: transparent; border: 1px dashed #4a4066; cursor: default; }
+button[hidden] { display: none; }
 input[type=text] { width: 100%; min-height: 48px; background: var(--night); color: var(--ink); border: 1px solid var(--line); border-bottom: 2px solid var(--ink); padding: 8px 12px; font: 500 17px var(--sans); border-radius: 0; }
 input[type=text]:focus-visible, button:focus-visible, a:focus-visible, input[type=range]:focus-visible, summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: transparent; margin: 0; cursor: pointer; }
@@ -62,14 +63,14 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 22px; background: var
 
 /* the long words live behind "how" at the bottom */
 details.how { border-top: 1px solid var(--line); padding: 0; margin: 8px 0 0; }
-details.how summary { min-height: 44px; display: flex; align-items: center; gap: 10px; cursor: pointer; font: 500 12px var(--mono); letter-spacing: .14em; color: var(--mute); list-style: none; }
+details.how summary { min-height: 44px; display: flex; align-items: center; gap: 10px; cursor: pointer; font: 600 15px var(--sans); letter-spacing: 0; color: var(--ink); list-style: none; }
 details.how summary::-webkit-details-marker { display: none; }
 details.how summary::before { content: "+"; display: inline-flex; width: 22px; height: 22px; align-items: center; justify-content: center; border: 1px solid var(--line); color: var(--dim); }
 details.how[open] summary::before { content: "\2212"; }
 details.how p { font: 13px/1.6 var(--mono); color: var(--mute); margin: 0 0 10px; }
 details.how p b { color: var(--ink); font-weight: 500; }
 
-nav.walls { display: flex; flex-wrap: wrap; gap: 0 14px; font: 500 11px/1 var(--mono); letter-spacing: .06em; margin: 18px 0 0; padding-top: 10px; border-top: 1px solid var(--line); }
+nav.walls { display: flex; flex-wrap: wrap; gap: 0 14px; font: 500 12px/1 var(--mono); letter-spacing: .06em; margin: 18px 0 0; padding-top: 10px; border-top: 1px solid var(--line); }
 nav.walls a { color: var(--mute); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
 nav.walls a:hover { color: var(--ink); }
 nav.walls a[aria-current] { color: var(--act); text-decoration: underline; text-underline-offset: 6px; }
@@ -96,4 +97,4 @@ details.fine > p { font: 13px/1.5 var(--mono); color: var(--mute); max-width: 56
 
 h1 em{color:var(--ink)}
 
-.fams{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0 0 14px;font:500 11px/1.2 var(--mono,"IBM Plex Mono",ui-monospace,monospace);color:var(--ink);letter-spacing:.04em}.fams span{display:inline-flex;align-items:center;gap:6px;min-height:20px}.fams i{display:block;width:10px;height:10px;border-radius:50%;flex:none}.fams:empty{display:none}
+.fams{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0 0 14px;font:500 12px/1.2 var(--mono,"IBM Plex Mono",ui-monospace,monospace);color:var(--ink);letter-spacing:.04em}.fams span{display:inline-flex;align-items:center;gap:6px;min-height:20px}.fams i{display:block;width:10px;height:10px;border-radius:50%;flex:none}.fams:empty{display:none}

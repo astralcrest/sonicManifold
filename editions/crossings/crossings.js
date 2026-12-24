@@ -4,29 +4,37 @@ var $ = WK.$, P = WK.P, PAL = P.PAL, esc = WK.esc;
 var KIND = { press: { col: PAL.mint, gly: 'star', lab: 'my press' }, queue: { col: PAL.violet, gly: 'ring', lab: 'auto-play' }, shuffle: { col: PAL.amber, gly: 'diamond', lab: 'shuffle' } };
 var STEP = 5000, STEP_NOCLIP = 2500;
 var D, M, PV, EV, m, st = $('st'), sg = st.getContext('2d'), sbox = $('mapin');
-var e = 0, plays = [], k = 0, go = false, timer = null, AU = new Audio(), SW = 0, SH = 0, sdpr = 1;
+var e = 0, plays = [], k = 0, go = false, begun = false, timer = null, AU = new Audio(), SW = 0, SH = 0, sdpr = 1;
 AU.volume = 0.3; AU.preload = 'auto';
 
 function fcol(i) { return WK.FAMC[D.fam[D.f[i]]] || PAL.ink; }
-function fname(i) { return D.fam[D.f[i]] || 'other'; }
 function hand(p) { return p.src === 'queue' ? 'auto-play' : p.src === 'press' ? 'my press' : 'shuffle'; }
+// violet text gets the lighter violet the big numbers use, so it reads on the panel
+function hcol(p) { return p.src === 'queue' ? '#a48cf0' : KIND[p.src].col; }
+function fb(f) { var n = D.fam[f] || 'other'; return '<b style="color:' + (WK.FAMC[n] || PAL.ink) + '">' + esc(n) + '</b>'; }
 function load(n) {
   e = (n + EV.length) % EV.length; stopPlay();
   plays = EV[e].p.filter(function (p) { return KIND[p[2]] && D.xy[p[0]]; }).map(function (p) { return { i: p[0], t: p[1], src: p[2] }; });
-  k = 0; stats(); say(); draw();
+  k = 0; begun = false; $('now').textContent = ''; stats(); say(); btn(); draw();
 }
-function cross() { var c = 0, q; for (q = 1; q < plays.length; q++) if (D.f[plays[q].i] !== D.f[plays[q - 1].i]) c++; return c; }
+function cross(to) { var c = 0, q, n = to == null ? plays.length - 1 : to; for (q = 1; q <= n; q++) if (D.f[plays[q].i] !== D.f[plays[q - 1].i]) c++; return c; }
 function stats() {
   var seen = {}, nf = 0; plays.forEach(function (p) { if (!seen[D.f[p.i]]) { seen[D.f[p.i]] = 1; nf++; } });
   $('big').innerHTML = cross() + '<span class="c"> of ' + Math.max(0, plays.length - 1) + ' steps</span>';
-  $('big2').innerHTML = '<b>' + nf + '</b>families touched of ' + D.fam.length;
-  $('ev').textContent = 'sitting ' + (e + 1) + ' of ' + EV.length + ', ' + plays.length + ' plays.';
-  $('leg').innerHTML = Object.keys(seen).map(function (f) { var n = D.fam[f]; return '<li><i style="background:' + (WK.FAMC[n] || PAL.ink) + '"></i>' + esc(n) + '</li>'; }).join('');
+  $('big2').innerHTML = '<b>' + nf + '</b> of ' + D.fam.length + ' families touched';
+  $('ev').textContent = 'sitting ' + (e + 1) + ' of ' + EV.length + ', ' + plays.length + ' plays. picked real sittings, not a random sample.';
+  WK.legend({ fams: { fam: D.fam, f: D.f, ids: plays.map(function (p) { return p.i; }) } });
 }
-function say() {
-  if (!plays.length) { $('say').textContent = 'no plays in this sitting. try the next one.'; return; }
-  var p = plays[k], nx = plays[k + 1];
-  $('say').textContent = 'step ' + (k + 1) + ' of ' + plays.length + ': ' + (D.n[p.i] || '') + ', ' + fname(p.i) + ', ' + hand(p) + (k === 0 ? ' (the start)' : '') + ', then ' + (nx ? (D.n[nx.i] || '') + (D.f[nx.i] !== D.f[p.i] ? ' (a crossing into ' + fname(nx.i) + ')' : '') : 'the sitting ends') + '.';
+// the readout under the count: it says whether this stop crossed, in the family's own color, and stays until the next stop or a new sitting
+function say(end) {
+  var s = $('say'); s.classList.toggle('on', !!plays.length && (!!end || begun));
+  if (!plays.length) { s.innerHTML = '<span class="sp">no plays in this sitting. try the next one.</span>'; return; }
+  if (end) { var c = cross(), n = plays.length - 1; s.innerHTML = '<span class="sn">the end of sitting ' + (e + 1) + '</span><span class="sv"><i class="tk"></i>' + c + (c === 1 ? ' crossing' : ' crossings') + ' in ' + n + (n === 1 ? ' step' : ' steps') + '</span><span class="sa">press play the sitting to hear it again, or try another sitting.</span><span class="sa">one sitting is a path, not a point. in these 40 picked sittings, just over half the steps change family.</span>'; return; }
+  if (!begun) { s.innerHTML = '<span class="sp">5 s of each play, then on by itself. tap a cell to jump.</span>'; return; }
+  var p = plays[k], pr = plays[k - 1], x = pr && D.f[pr.i] !== D.f[p.i];
+  s.innerHTML = '<span class="sn">step ' + (k + 1) + ' of ' + plays.length + ' &middot; ' + (cross() ? cross(k) + ' of ' + cross() + ' crossings so far' : 'this sitting never crosses') + '</span>' +
+    '<span class="sv' + (x ? '' : ' dim') + '">' + (x ? '<i class="tk"></i>a crossing, into ' : k ? 'no crossing, still ' : 'the start, in ') + fb(D.f[p.i]) + '</span>' +
+    '<span class="sa">' + esc(D.n[p.i] || '') + ' &middot; <b style="color:' + hcol(p) + '">' + hand(p) + '</b></span>';
 }
 
 function segs(a, b, alpha) {
@@ -89,6 +97,7 @@ function draw() {
   drawStrip();
 }
 function geom() { var pad = SW < 500 ? 12 : 24, n = Math.max(1, plays.length); return { pad: pad, cw: (SW - 2 * pad) / n }; }
+function lum(h) { var n = parseInt(h.slice(1), 16); return (0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255; }
 function drawStrip() {
   sg.setTransform(sdpr, 0, 0, sdpr, 0, 0); sg.fillStyle = PAL.night; sg.fillRect(0, 0, SW, SH);
   if (!plays.length || !(SW > 0)) return;
@@ -99,6 +108,8 @@ function drawStrip() {
     P.glyph(sg, KIND[p.src].gly, x + gm.cw / 2, cy + ch + 16, Math.max(1.5, Math.min(5, gm.cw * 0.4)), KIND[p.src].col);
     if (q > 0 && D.f[p.i] !== D.f[plays[q - 1].i]) { sg.fillStyle = PAL.ink; sg.fillRect(Math.round(x) - 0.5, cy - 12, 1.5, 12); }
   }
+  for (q = 0; q < plays.length; q++) { p = plays[q]; x = gm.pad + q * gm.cw;
+    if (q === 0 || D.f[p.i] !== D.f[plays[q - 1].i]) { var rn = 1; while (q + rn < plays.length && D.f[plays[q + rn].i] === D.f[p.i]) rn++; var nm = D.fam[D.f[p.i]], w = rn * gm.cw - 6; sg.font = '500 10px "IBM Plex Mono",monospace'; if (sg.measureText(nm).width <= w) { sg.fillStyle = lum(fcol(p.i)) > 0.3 ? PAL.night : PAL.ink; sg.globalAlpha = !on || q <= k ? 1 : 0.4; sg.textBaseline = 'middle'; sg.fillText(nm, x + 4, cy + ch / 2); sg.globalAlpha = 1; } } }
   if (on) {
     x = gm.pad + k * gm.cw; var b = WK.beat();
     sg.strokeStyle = PAL.ink; sg.lineWidth = 2; sg.strokeRect(x, cy - 2 - (go ? 2 * b : 0), gm.cw, ch + 4 + (go ? 4 * b : 0));
@@ -112,11 +123,12 @@ function resize() {
 }
 
 function stopPlay() { go = false; clearTimeout(timer); AU.pause(); WK.still(); btn(); }
-function btn() { var b = $('go'); b.textContent = go ? 'pause' : (k > 0 && k < plays.length - 1 ? 'play on' : 'play the sitting'); b.setAttribute('aria-pressed', go ? 'true' : 'false'); }
+// the top pill plays from this button; naming it keeps the pill's words in step and lets the pill's stop pause the sitting
+function btn() { var b = $('go'); b.textContent = go ? 'pause' : (k > 0 && k < plays.length - 1 ? 'play on' : 'play the sitting'); b.setAttribute('aria-pressed', go ? 'true' : 'false'); WK.primary('#go'); }
 function playAt() {
   clearTimeout(timer);
   if (!go) return;
-  if (k >= plays.length) { k = plays.length - 1; stopPlay(); $('now').textContent = 'the sitting ended. press play the sitting to hear it again.'; draw(); return; }
+  if (k >= plays.length) { k = plays.length - 1; stopPlay(); say(true); $('now').textContent = ''; draw(); return; }
   var p = plays[k], rep = 0, q = k, u = PV && PV[p.i] ? PV[p.i][1] : null;
   while (q > 0 && plays[q - 1].i === p.i) { rep++; q--; }
   if (u) {
@@ -124,22 +136,22 @@ function playAt() {
     AU.addEventListener('loadedmetadata', seek); var pr = AU.play(); if (pr && pr.catch) pr.catch(function () {});
   } else AU.pause();
   var ct = u ? PV[p.i][0] : null, same = ct && p.t && ct.trim().toLowerCase() === p.t.trim().toLowerCase();
-  $('now').textContent = 'in my log: ' + (p.t ? '“' + p.t + '” by ' : '') + (D.n[p.i] || '') + ', ' + fname(p.i) + '.' + (u ? (same ? ' the clip is this song.' : ct ? ' the clip: “' + ct + '”.' : ' the clip is another song by this artist.') : '') + (rep ?' same artist as the last ' + (rep === 1 ? 'play' : rep + ' plays') + ', so the clip starts a few seconds later.' : '') + (u ? '' : ' no clip for this one.') + (WK.sound() ? '' : ' sound is off, turn it on at the top.');
+  $('now').textContent = (p.t ? 'in my log: “' + p.t + '”. ' : '') + (u ? (same ? 'the clip is this song.' : ct ? 'the clip: “' + ct + '”.' : 'the clip is another song by this artist.') : 'no clip for this one.') + (rep ? ' same artist as the last ' + (rep === 1 ? 'play' : rep + ' plays') + ', so the clip starts a few seconds later.' : '');
   say(); draw(); btn();
-  timer = setTimeout(function () { k++; playAt(); }, u ? STEP : STEP_NOCLIP);
+  // sound turned off from outside (the top pill, or the front around a framed wall) pauses the sitting instead of running on silent
+  timer = setTimeout(function () { if (!WK.sound()) { stopPlay(); say(); draw(); return; } k++; playAt(); }, u ? STEP : STEP_NOCLIP);
 }
 function start(at) {
   if (!plays.length) return;
   k = Math.max(0, Math.min(plays.length - 1, at == null ? (k >= plays.length - 1 ? 0 : k) : at));
-  go = true; WK.live(draw); playAt();
+  go = true; begun = true; WK.setSound(true); WK.live(draw); playAt();
 }
 function jump(at) { start(at); }
 
 $('go').addEventListener('click', function () { if (go) { stopPlay(); say(); draw(); } else start(); });
-$('stop').addEventListener('click', function () { stopPlay(); $('now').textContent = 'stopped.'; draw(); });
 $('nx').addEventListener('click', function () { if (!plays.length) return; jump(Math.min(plays.length - 1, k + 1)); });
-$('ne').addEventListener('click', function () { load(e + 1); $('now').textContent = ''; });
-$('re').addEventListener('click', function () { var n = Math.floor(Math.random() * EV.length); load(n === e ? n + 1 : n); $('now').textContent = ''; });
+$('ne').addEventListener('click', function () { load(e + 1); });
+$('re').addEventListener('click', function () { var n = Math.floor(Math.random() * EV.length); load(n === e ? n + 1 : n); });
 st.addEventListener('pointerdown', function (ev) {
   if (!plays.length) return; var r = st.getBoundingClientRect(), gm = geom();
   var q = Math.floor((ev.clientX - r.left - gm.pad) / gm.cw); if (q < 0 || q >= plays.length) return; jump(q);
@@ -156,8 +168,11 @@ var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeo
 
 WK.boot([WK.j('../haunted/data/haunted.json'), WK.pv()]).then(function (a) {
   D = a.D; M = a.M; EV = a.extra[0].ev; PV = a.extra[1];
+  // on a short map the open key would sit on the ribbon: start it folded to its chip there
+  var lb = $('map').__wkleg; if (lb && sbox.clientHeight < 560) lb.open = false;
   m = new WK.Map(sbox, $('cv'), D, M, {
-    dim: 0.5,
+    dim: 0.5, fit: true,
+    tapTag: function (i) { for (var q = 0; q < plays.length; q++) if (plays[q].i === i) return null; return (D.n[i] || '') + ' (' + D.fam[D.f[i]] + '), not in this sitting'; },
     tap: function (i) {
       var best = -1, q, bd = 1e9;
       for (q = 0; q < plays.length; q++) if (plays[q].i === i) { var d = Math.abs(q - k); if (d < bd) { bd = d; best = q; } }

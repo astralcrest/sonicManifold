@@ -74,7 +74,7 @@ export function mount(ctx, api) {
  const css = mk('style');
  css.textContent = '#ink{z-index:0;mix-blend-mode:screen;opacity:0;transition:opacity 1.2s}html.ink-on #neb{opacity:.35}' +
     '#ink-key{position:fixed;left:4%;right:4%;top:0;z-index:40;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 10px;scroll-margin:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);visibility:hidden;' +
-  'margin:0;padding:6px;font:10px/1.5 var(--mono);color:var(--ink);background:#0a0118c8;pointer-events:none;opacity:0;transition:opacity .4s,visibility 0s .4s}' +
+  'margin:0;padding:6px;font:12px/1.5 var(--mono);color:var(--ink);background:#0a0118c8;pointer-events:none;opacity:0;transition:opacity .4s,visibility 0s .4s}' +
   '#ink-key.on{opacity:1;visibility:visible;transition:opacity .4s}#ink-key i{display:inline-block;width:9px;height:9px;margin-right:4px;border-radius:50%}#ink-key em{flex-basis:100%;text-align:center;font-style:normal;color:var(--mute)}' +
   /* R13 CHROME3: the key is the visitor's own (a hold, two fingers, i): while it shows, the line slot under the stage gives way */
   '';

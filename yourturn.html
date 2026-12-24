@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="android-chrome-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="canonical" href="https://astralcrest.github.io/sonicManifold/yourturn.html">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="front/shared.css?v=45">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="front/shared.css?v=46">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://astralcrest.github.io/sonicManifold/yourturn.html">
@@ -46,12 +46,17 @@
   h1{font-family:var(--serif);font-weight:600;font-size:clamp(32px,6vw,48px);line-height:1.08;letter-spacing:-.01em;margin:0 0 16px;color:var(--ink)}
   .lede{font-size:clamp(14px,2.2vw,16.5px);line-height:1.65;color:var(--dim);max-width:60ch;margin:0 0 14px}
   .lede b{color:var(--ink);font-weight:600}
-  .turns{font-size:12px;line-height:1.7;color:var(--dim);max-width:62ch;margin:0 0 28px}
+  .turns{font-size:14px;line-height:1.7;color:var(--dim);max-width:62ch;margin:0 0 28px}
   .turns b{color:var(--ink);font-weight:600}
-  .privacy{font-size:12.5px;line-height:1.6;color:var(--dim);border:1px solid var(--hair);border-radius:12px;padding:12px 14px;margin:0 0 26px;max-width:60ch}
+  .turns a{display:inline-block;padding:6px 0;line-height:1.2;border-bottom:0;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+  .need{font-size:15px;line-height:1.55;color:var(--ink);max-width:60ch;margin:0 0 12px}.need b{font-weight:600}
+  .hint{font-size:13.5px;color:var(--dim);margin:12px 0 0}
+  .btn.ghost{margin-left:8px;background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .demo{display:inline-block;font:500 12px/1.4 var(--mono);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 12px;margin:0 0 16px}.demo[hidden]{display:none}
+  .privacy{font-size:13.5px;line-height:1.6;color:var(--dim);border:1px solid var(--hair);border-radius:12px;padding:12px 14px;margin:14px 0 0}
   .privacy b{color:var(--ink)}
   /* dropzone */
-  #drop{border:1.5px dashed var(--hair);border-radius:18px;padding:clamp(28px,6vw,52px) 24px;text-align:center;
+  #drop{border:1.5px dashed var(--hair);border-radius:18px;padding:clamp(24px,5vw,40px) 24px clamp(16px,3vw,24px);text-align:center;
     background:var(--panel);transition:border-color .2s,background .2s;cursor:pointer}
   #drop.over{border-color:var(--ink)}
   #drop .big{font-size:clamp(16px,3vw,20px);color:var(--ink);margin:0 0 8px}
@@ -60,7 +65,7 @@
   .btn{display:inline-block;margin-top:14px;padding:0 20px;min-height:44px;line-height:44px;border-radius:999px;font:600 13px/44px var(--mono);
     letter-spacing:.04em;color:#06010f;background:var(--ink);border:0;cursor:pointer}
   .btn:focus-visible{outline:1.5px solid var(--ink);outline-offset:3px}
-  .status{font-size:12.5px;color:var(--dim);margin:16px 0 0;min-height:18px}
+  .status{font-size:13.5px;color:var(--dim);margin:10px 0 0;min-height:0}.status:empty{display:none}
   .err{color:var(--rose)}
   .nojs{font-size:12.5px;line-height:1.6;color:var(--ink);border:1px dashed var(--hair);border-radius:12px;padding:14px 16px;margin:0}
   /* results */
@@ -100,32 +105,36 @@
   .note b,.note code,.privacy b,.stat b,p.foot,button,input{color:#111}
   .sleeve{display:none!important}
 }
+  @media(max-width:768px){.eyebrow a{display:inline-flex!important;align-items:center;min-height:44px;padding:0!important}.turns a{display:inline-flex;align-items:center;min-height:44px;padding:0}.foot a{padding:14px 0}}
 </style>
 </head>
 <body id="top">
 <main class="wrap">
-  <p class="eyebrow"><a href="./" style="display:inline-block;padding:10px 0;color:inherit">&larr; findings</a> &middot; your turn &middot; the guide</p>
+  <p class="eyebrow"><a href="./" style="display:inline-block;padding:10px 0;color:inherit;border-bottom:0">&larr; sonic manifold</a> &middot; your turn &middot; the guide</p>
   <h1>how much of your listening<br>was actually you?</h1>
-  <p class="lede">i went through my own Spotify log, 2019 to 2026, to separate the plays i pressed from the ones shuffle and auto-play started. here is the same first cut, on yours. drop in your <b>extended streaming history</b> and see in a few seconds.</p>
-  <p class="turns">your turn, three ways: <a href="bridge-index.html">the probe</a> measures &middot; <b>the guide</b> walks you through your export (this page) &middot; <a href="story.html#act-record">the record</a> lets you play with mine.</p>
-  <p class="turns">no file yet? <a href="editions/yours/" style="display:inline-block;padding:10px 0">your own data</a> places your top artists on my sound map from a pasted list.</p>
-
-  <p class="privacy"><b>nothing leaves your browser.</b> your file is read and analyzed on this page, on your device. no upload, no server, no storage, no analytics. close the tab and it&rsquo;s gone. (view source: it&rsquo;s one file.)</p>
-
+  <p class="lede">i split my own Spotify log into the plays i pressed and the ones shuffle and auto-play started. drop in your <b>extended streaming history</b> and get the same first cut on yours, in a few seconds.</p>
   <noscript><p class="nojs">this part needs javascript; the report reads fine without it &rarr; <a href="researcher.html">the report</a></p></noscript>
   <div id="drop">
     <p class="big">drop your Spotify <code>.json</code> files here</p>
     <p class="small">or</p>
-    <button class="btn" id="pick" type="button">choose files</button>
+    <button class="btn" id="demo" type="button">try an invented listener</button>
+    <button class="btn ghost" id="pick" type="button">choose my files</button>
+    <p class="hint">no file? the invented listener uses made-up plays, not mine and not yours.</p>
     <input id="file" type="file" accept=".json,application/json" multiple>
     <p class="status" id="status"></p>
   </div>
+
+  <p class="privacy"><b>nothing leaves your browser.</b> your file is read and analyzed on this page, on your device. no upload, no server, no storage, no analytics. close the tab and it&rsquo;s gone. (view source: it&rsquo;s one file.)</p>
 
   <div class="note">
     <b>how to get the file:</b> spotify.com &rarr; account &rarr; privacy &rarr; download your data &rarr; tick <b>&ldquo;extended streaming history&rdquo;</b>. it arrives by email, usually within days (Spotify says up to 30), as a zip; unzip it and drop the <code>Streaming_History_Audio_*.json</code> files here. the short &ldquo;account data&rdquo; export is not enough: it has no <code>reason_start</code>, so it can only show hours.
   </div>
 
+  <p class="turns" style="margin-top:22px">also: <a href="bridge-index.html">the probe</a> measures how often your own presses jump between genres &middot; <a href="editions/yours/">your own data</a> puts your top artists on my map &middot; <a href="story.html#act-record">the record</a> is mine.</p>
+
+
   <div id="out">
+    <p class="demo" id="demoNote" hidden>an invented listener, not me and not you: sample data</p>
     <p class="hero-cap">of your finished plays, you pressed play on</p>
     <div class="hero-num" id="heroNum">&ndash;</div>
     <p class="hero-sub" id="heroSub"></p>
@@ -159,7 +168,7 @@
   </div>
 
   <p class="foot">
-    this is the opening move of a bigger study: <a href="./">sonic manifold</a>, one listener&rsquo;s log from 2019 to 2026, audited. eighteen claims withdrawn. sixteen are graves you can visit. 0 of 11 new candidates survived unqualified. <a href="researcher.html#graveyard">visit the graves &rarr;</a> this page runs only the first, portable cut on your data; <a href="bridge-index.html">the probe</a> goes one step deeper: it measures how often your own presses jump between genres.
+    <a href="./">sonic manifold</a> is one listener&rsquo;s log from 2019 to 2026, audited: eighteen claims withdrawn, and 0 of 11 new candidates survived unqualified (<a href="researcher.html#graveyard">the graves</a>).
     <br><br>built by astralcrest, one listener, on my own data. nothing here is stored or sent.
   </p>
 </main>
@@ -182,7 +191,16 @@
   drop.addEventListener('drop', function(e){ if(e.dataTransfer && e.dataTransfer.files) handleFiles(e.dataTransfer.files); });
   fileInput.addEventListener('change', function(){ handleFiles(fileInput.files); });
 
+  var isDemo=false;
+  $('demo').addEventListener('click', function(e){
+    e.stopPropagation();
+    status.className='status'; status.textContent='loading the invented listener…';
+    fetch('audio/demo_export.json').then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(arr){ arr=Array.isArray(arr)?arr:[]; arr.forEach(function(p){ if(p && !p.master_metadata_track_name) p.master_metadata_track_name=p.spotify_track_uri||'track'; }); isDemo=true; finish(arr, 0); })
+      .catch(function(){ status.className='status err'; status.textContent='could not load the sample. drop your own files instead.'; });
+  });
   function handleFiles(files){
+    isDemo=false;
     var jsons = [].slice.call(files).filter(function(f){ return /\.json$/i.test(f.name); });
     if(!jsons.length){ status.className='status err'; status.textContent='no .json files found. drop the Streaming_History_Audio_*.json files.'; return; }
     status.className='status'; status.textContent='reading '+jsons.length+' file'+(jsons.length>1?'s':'')+'…';
@@ -260,6 +278,7 @@
   function render(d){
     status.textContent='';
     $('out').style.display='block';
+    $('demoNote').hidden=!isDemo;
     if(!d.hasIntent){
       $('heroNum').textContent='–';
       $('heroSub').innerHTML='these files don’t carry <b>reason_start</b>, so the pressed-or-served split isn’t available, only the totals below. request the <b>extended</b> streaming history for the full cut.';
@@ -284,12 +303,12 @@
 
     // top tapped
     $('topTap').innerHTML = d.topTap.length ? d.topTap.map(function(t){
-      return '<div class="row"><span>'+esc(t[0])+'</span><span class="v">'+fmt(t[1])+'</span></div>';
+      return '<div class="row"><span>'+esc(t[0])+'</span><span class="v">'+fmt(t[1])+' presses</span></div>';
     }).join('') : '<div class="stat">no presses found.</div>';
 
     // served but rarely chosen
     $('topServed').innerHTML = d.served.length ? d.served.map(function(o){
-      return '<div class="row"><span>'+esc(o.a)+'</span><span class="v dim">'+(o.tapRate*100).toFixed(0)+'% pressed</span></div>';
+      return '<div class="row"><span>'+esc(o.a)+'</span><span class="v dim">'+fmt(o.all)+' plays</span></div>';
     }).join('') : '<div class="stat">not enough repeat plays to tell.</div>';
 
     // numbers
@@ -316,6 +335,6 @@
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 })();
 </script>
-<footer class="sm-doors" aria-label="sonic manifold, every room"><a href="./">the front</a><a href="story.html">the story</a><a href="lab.html">the lab</a><a href="researcher.html">the report</a><a href="yourturn.html" aria-current="page">your turn</a><a href="editions/walls/">25 walls</a><a href="colophon.html">how it was made</a></footer>
+<footer class="sm-doors" aria-label="sonic manifold, every room"><a href="./">the front</a><a href="story.html">the story</a><a href="lab.html">the lab</a><a href="researcher.html">the report</a><a href="yourturn.html" aria-current="page">your turn</a><a href="editions/walls/">25 walls</a><a href="editions/show/">the show</a><a href="colophon.html">how it was made</a></footer>
 </body>
 </html>

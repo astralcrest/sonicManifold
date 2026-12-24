@@ -141,11 +141,11 @@ export async function share({ file, text, title } = {}) {
 }
 
 const CSS = `.cd-bar{display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px;margin:0}
-.cd-b{margin:0;padding:6px 0;border:0;background:none;color:var(--ice,#86cbfe);font:500 11px/1.4 var(--mono,monospace);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.cd-b{margin:0;padding:6px 0;border:0;background:none;color:var(--ice,#86cbfe);font:500 12px/1.4 var(--mono,monospace);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .cd-b:focus-visible{outline:2px solid var(--mint,#21f6bc);outline-offset:3px}
 .cd-b:disabled{opacity:.45;cursor:default}
 .cd-b[hidden],.cd-s:empty{display:none}
-.cd-s{font:400 11px/1.4 var(--mono,monospace);color:var(--mute,#a49bbd)}
+.cd-s{font:400 12px/1.4 var(--mono,monospace);color:var(--mute,#a49bbd)}
 @media (hover:hover){.cd-b:not(:disabled):hover{color:#b6e0ff}}
 @media (pointer:coarse){.cd-b{display:inline-flex;align-items:center;min-height:44px;min-width:44px}}`;
 

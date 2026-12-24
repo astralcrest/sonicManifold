@@ -509,7 +509,7 @@ export default {
     let k = this.key;
     if (!k && this.root) {
       k = this.key = document.createElement('p'); k.className = 'thr-key'; k.setAttribute('aria-hidden', 'true');
-      k.style.cssText = 'position:fixed;left:0;top:0;margin:0;z-index:3;pointer-events:none;white-space:nowrap;font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:rgba(216,210,234,.55);padding:7px 11px;border-radius:999px;background:rgba(10,1,24,.66);opacity:0;transition:opacity .9s ease';
+      k.style.cssText = 'position:fixed;left:0;top:0;margin:0;z-index:3;pointer-events:none;white-space:nowrap;font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:rgba(216,210,234,.55);padding:7px 11px;border-radius:999px;background:rgba(10,1,24,.66);opacity:0;transition:opacity .9s ease';
       KEYW.forEach((w, j) => { if (j) k.append(' · '); const s = document.createElement('b'); s.textContent = w; s.style.cssText = 'font-weight:600;color:' + lit(ctx.PROV[j]); k.appendChild(s); });
       this.root.appendChild(k);
     }

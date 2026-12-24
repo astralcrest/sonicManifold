@@ -74,20 +74,20 @@ const CATS = [{ family: 'neutral' }, { family: 'tap' }, { family: 'shuffle' }, {
     '.mnums{padding-bottom:2px}',
     '.mrow{display:flex;gap:8px;align-items:baseline;font:600 12px/1 var(--mono);letter-spacing:.06em;color:var(--mute);margin-bottom:5px}',
     '.mbi{color:var(--ink);font-size:15px}',
-    '.manch{margin:0;font:400 10.5px/1.4 var(--mono);color:var(--mute)}',
+    '.manch{margin:0;font:400 12px/1.4 var(--mono);color:var(--mute)}',
     '.mkey{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;margin:9px 0 0}',
     '.mkey .legend{margin:0}',
-    '.mcross{margin:0;font:600 11px/1.4 var(--mono);color:var(--mute);letter-spacing:.03em}',
+    '.mcross{margin:0;font:600 12px/1.4 var(--mono);color:var(--mute);letter-spacing:.03em}',
     '.mcross b{color:var(--ink);font-weight:600}',
     '.mctl{pointer-events:auto;display:flex;flex-direction:column;gap:8px}',
     '.mcap{margin:0;font:400 clamp(14px,1.8vw,16px)/1.4;color:var(--ink);min-height:1.4em;max-width:40rem}',
     '.mcaps{display:block;font:400 12px/1.45 var(--mono);color:var(--mute);margin-top:3px}',
     '.mtogrow{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}',
     '.mtog{display:flex;gap:5px;background:rgba(10,1,24,.6);border:1px solid var(--line);border-radius:999px;padding:4px;flex:none}',
-    '.mtog button{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);background:none;border:0;border-radius:999px;padding:12px 15px;min-height:40px;cursor:pointer;white-space:nowrap}',
+    '.mtog button{font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);background:none;border:0;border-radius:999px;padding:12px 15px;min-height:40px;cursor:pointer;white-space:nowrap}',
     '.mtog button.on{color:var(--ink);background:rgba(134,203,254,.16);box-shadow:inset 0 0 0 1px var(--ice)}',
     '.mtog button:focus-visible{outline:2px solid var(--ice);outline-offset:3px}',
-    '.mdrag{margin:0;font:600 11px/1.35 var(--mono);letter-spacing:.05em;color:var(--mute)}',
+    '.mdrag{margin:0;font:600 12px/1.35 var(--mono);letter-spacing:.05em;color:var(--mute)}',
     '.mdrag b{color:var(--ink);font-weight:600}',
     '.mdial{-webkit-appearance:none;appearance:none;flex:1 1 200px;min-width:160px;max-width:460px;height:40px;background:transparent;margin:0;touch-action:pan-x}',
     '.mdial::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--mint),var(--violet))}',
@@ -96,15 +96,15 @@ const CATS = [{ family: 'neutral' }, { family: 'tap' }, { family: 'shuffle' }, {
     '.mdial::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--ink);border:3px solid var(--ice)}',
     '.mdial:focus-visible{outline:2px solid var(--ice);outline-offset:6px;border-radius:8px}',
     '.mheldposts{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:2px 0 0}',
-    '.mheldposts .mheldlbl{flex:0 0 100%;margin:0 0 1px;font:600 11px/1.3 var(--mono);letter-spacing:.06em;color:var(--mute)}',
+    '.mheldposts .mheldlbl{flex:0 0 100%;margin:0 0 1px;font:600 12px/1.3 var(--mono);letter-spacing:.06em;color:var(--mute)}',
     '.mheldposts .post{margin:0}',
     '.mheldrow{display:flex;flex-wrap:wrap;align-items:center;gap:7px;flex:0 0 100%;min-width:0}',
     '.mheldposts .mheldnote{flex:0 0 100%}',
     '.mheldposts .post-note{margin-top:2px}',
-    '.mnote{margin:2px 0 0;font:400 11px/1.55 var(--mono);color:var(--mute);max-width:34rem}',
+    '.mnote{margin:2px 0 0;font:400 12px/1.55 var(--mono);color:var(--mute);max-width:34rem}',
     '.mnote+.mnote{margin-top:6px}',
   ].map((r) => S + r).join('') +
-    '@media (max-aspect-ratio:115/100){' + S + '.mheldposts{display:none}' + S + '.mbig{font-size:clamp(26px,7.4vw,34px)}' + S + '.mkey{margin-top:7px}' + S + '.mcap{font-size:14px}' + S + '.mcaps{font-size:11px}' + S + '.mctl{gap:6px}' + S + '.mtog button{padding:11px 13px}' + S + '.mdial{max-width:none}' + S + '.mdrag{font-size:10.5px;letter-spacing:0}}' +
+    '@media (max-aspect-ratio:115/100){' + S + '.mheldposts{display:none}' + S + '.mbig{font-size:clamp(26px,7.4vw,34px)}' + S + '.mkey{margin-top:7px}' + S + '.mcap{font-size:14px}' + S + '.mcaps{font-size:max(12px,11px)}' + S + '.mctl{gap:6px}' + S + '.mtog button{padding:11px 13px}' + S + '.mdial{max-width:none}' + S + '.mdrag{font-size:max(12px,10.5px);letter-spacing:0}}' +
     S + '.mapwrap.mtight .mheldposts{display:none}' + S + '.mapwrap.mtight .mbig{font-size:26px}' + S + '.mapwrap.mtight .mkey{margin-top:5px}' + S + '.mapwrap.mtight .mctl{gap:5px}' +
     S + '.mapwrap.mtight .mhud,' + S + '.mapwrap.mtight .mcap{text-shadow:0 1px 10px #0a0118,0 0 22px rgba(10,1,24,.95)}' +
     S + '.mapwrap.mtight .mhud{padding-bottom:14px;background:linear-gradient(180deg,rgba(10,1,24,.86) 62%,rgba(10,1,24,0))}' +
@@ -118,7 +118,7 @@ const CATS = [{ family: 'neutral' }, { family: 'tap' }, { family: 'shuffle' }, {
     '@media (max-height:480px) and (min-aspect-ratio:115/100){' + S + '.wall{max-height:calc(100vh - 62px - max(0px, var(--dockh) - 8px))}}' +
     '@supports (height:100dvh){@media (max-height:480px) and (min-aspect-ratio:115/100){' + S + '.wall{max-height:calc(100dvh - 62px - max(0px, var(--dockh) - 8px))}}}' +
     S + '.mapwrap.mcurve .mcross,' + S + '.mapwrap.mcurve .mheldposts{display:none}' +
-    S + '.mchead{display:none;align-items:baseline;gap:7px;white-space:nowrap;font:600 11px/1.25 var(--mono);letter-spacing:.05em;color:var(--mute)}' + S + '.mcheadv{font-size:15px;color:var(--ink);letter-spacing:0}' +
+    S + '.mchead{display:none;align-items:baseline;gap:7px;white-space:nowrap;font:600 12px/1.25 var(--mono);letter-spacing:.05em;color:var(--mute)}' + S + '.mcheadv{font-size:15px;color:var(--ink);letter-spacing:0}' +
     S + '.mapwrap.mcurve.mtight .mhud{padding-bottom:0;background:none}' + S + '.mapwrap.mcurve.mtight .mtop,' + S + '.mapwrap.mcurve.mtight .mkey{display:none}' + S + '.mapwrap.mcurve.mtight .mchead{display:flex}' +
     /* the one-line curve head now carries the interval and the hedge (D13), so it may wrap instead of running off a phone */
     S + '.mchead{flex-wrap:wrap;white-space:normal;row-gap:2px}' + S + '.mchead span{white-space:nowrap}' + S + '.mchead .mchead13{white-space:normal}';
@@ -149,7 +149,7 @@ const CATS = [{ family: 'neutral' }, { family: 'tap' }, { family: 'shuffle' }, {
     A + '.mtog,' + A + '.mdial,' + A + '.mheldposts .post,' + A + '.mheldposts button,' + A + '.mheldposts a,' + A + '.mheldrow{pointer-events:auto}' +
     /* the named artist under the pointer, or the one the camera is locked on: a label in the atlas's own voice, counter-scaled
        so it stays 10.5px at any zoom (it rides the camera layer, which scales its children) */
-    A + '.mtag{position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(var(--iz,1)) translate(9px,calc(-100% - 7px));font:400 10.5px/1.3 var(--mono);letter-spacing:.06em;color:var(--ink);white-space:nowrap;padding:2px 4px;pointer-events:none;text-shadow:0 0 6px rgba(10,1,24,.95),0 0 2px rgba(10,1,24,.95);opacity:0;transition:opacity .25s ease}' +
+    A + '.mtag{position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(var(--iz,1)) translate(9px,calc(-100% - 7px));font:400 12px/1.3 var(--mono);letter-spacing:.06em;color:var(--ink);white-space:nowrap;padding:2px 4px;pointer-events:none;text-shadow:0 0 6px rgba(10,1,24,.95),0 0 2px rgba(10,1,24,.95);opacity:0;transition:opacity .25s ease}' +
     A + '.mtag::before{content:"◦ ";color:var(--mute)}' +
     A + '.mtag.on{opacity:1}' + A + '.mtag.sel{color:var(--ice)}' + A + '.mtag.sel::before,' + A + '.mtag.sel::after{color:rgba(134,203,254,.6)}' +
     /* R3-a: the shared S block above (mtight .mtog button / .mdial) reverted to HEAD's ?atlas=0 sizing (38px / 34px) for
@@ -162,15 +162,21 @@ const CATS = [{ family: 'neutral' }, { family: 'tap' }, { family: 'shuffle' }, {
        row onto two lines, and bloated ctl enough to invert the curve chart's top/base (R3-c fallout, found by screenshot:
        the curve's own head text drew over the chart). .mtight relaxes the floor here, aspect ratio aside */
     A + '.mapwrap.mtight .mdial{flex:1 1 60px;min-width:0}' +
+    /* the dial's name and ends: a block wrapper takes the dial's place in the row, so the row's flex sizing moves to it */
+    A + '.mdialw{flex:1 1 200px;min-width:160px;max-width:460px;pointer-events:auto}' + A + '.mapwrap.mtight .mdialw{flex:1 1 60px;min-width:0}' +
+    A + '.mdialw .mdial{display:block;width:100%;min-width:0;max-width:none}' +
+    A + '.mdialw .mdial::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,var(--ice) var(--p,0%),rgba(134,203,254,.22) var(--p,0%))}' +
+    A + '.mdialw .mdial::-moz-range-track{height:4px;background:rgba(134,203,254,.22)}' + A + '.mdialw .mdial::-moz-range-progress{height:4px;border-radius:2px;background:var(--ice)}' +
+    A + '.mends{display:flex;justify-content:space-between;gap:8px;margin-top:-8px;font:500 12px/1.3 var(--mono);color:var(--mute);pointer-events:none;white-space:nowrap}' + A + '.mends .mshort{display:none}' +
     /* phones: the readout and the controls are rationed so the map gets the middle of the stage. the toggle and the dial
        share one row; the caption keeps its words */
     '@media (max-aspect-ratio:115/100){' +
-      A + '.mbig{font-size:27px}' + A + '.munit{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase}' +
-      A + '.mrow{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}' + A + '.mbi{font-size:13px;letter-spacing:0}' +
-      A + '.manch{font-size:10px;line-height:1.35}' + A + '.mkey{margin-top:5px;gap:3px 14px}' +
+      A + '.mbig{font-size:27px}' + A + '.munit{font-size:max(12px,10.5px);letter-spacing:.12em;text-transform:uppercase}' +
+      A + '.mrow{font-size:max(12px,10.5px);letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}' + A + '.mbi{font-size:13px;letter-spacing:0}' +
+      A + '.manch{font-size:max(12px,10px);line-height:1.35}' + A + '.mkey{margin-top:5px;gap:3px 14px}' +
       A + '.mcap{font-size:13px;line-height:1.35}' + A + '.mtogrow{flex-wrap:nowrap;gap:10px}' +
-      A + '.mtog{padding:3px}' + A + '.mtog button{padding:9px 10px;min-height:44px;letter-spacing:.06em;font-size:10.5px}' +
-      A + '.mdial{min-width:0;flex:1 1 auto;height:44px}' + A + '.mdrag{font-size:10px;letter-spacing:.02em}' +
+      A + '.mtog{padding:3px}' + A + '.mtog button{padding:9px 10px;min-height:44px;letter-spacing:.06em;font-size:max(12px,10.5px)}' +
+      A + '.mdial{min-width:0;flex:1 1 auto;height:44px}' + A + '.mdialw{min-width:0;flex:1 1 auto;max-width:none}' + A + '.mends{font-size:max(12px,10px)}' + A + '.mends .mlong{display:none}' + A + '.mends .mshort{display:inline}' + A + '.mdrag{font-size:max(12px,10px);letter-spacing:.02em}' +
     '}' +
     /* R3-b: desktop atlas mode was missing the N block's box treatment below (it is html:not(.atlas)-scoped), so .mnums grew
        unconstrained (flex:0 1 auto) to fit D13's full one-line width and wrapped under .mbig under ~1260px wide. restated
@@ -305,7 +311,11 @@ export default {
     ctl.appendChild(togrow);
     const dial = el('input', 'mdial'); dial.type = 'range'; dial.min = '0'; dial.max = '6'; dial.step = '1'; dial.value = '5';
     dial.setAttribute('list', 'map-mticks'); dial.setAttribute('aria-label', 'training data, percent algorithmic');
-    togrow.appendChild(dial);
+    if (isAtlas(ctx)) {
+      const dw = el('div', 'mdialw'), ends = el('div', 'mends'); ends.setAttribute('aria-hidden', 'true');
+      this.mEnd0 = ends.appendChild(el('span', '')); this.mEnd1 = ends.appendChild(el('span', ''));
+      dw.append(dial, ends); togrow.appendChild(dw);
+    } else togrow.appendChild(dial);
     /* 97,427 is exhibit/data/wall.json (total). it is the one number in this room that never moves. the lead and trail
        clauses carry a shared class so the tight curve (.m13c) can drop to just '97,427 plays never change.' instead of
        losing the number entirely (R3-c) */
@@ -836,6 +846,11 @@ export default {
        sentence the room exists to say is never the one that gets dropped */
     if (this.mode === 'curve') { this.capM.textContent = last && this.subHidden ? NEG : (this.shortCap ? CURVE_CAP_S : CURVE_CAP); this.capS.textContent = last ? NEG : CURVE_SUB; }
     else { this.capM.textContent = last ? NEG : CAP[lv]; this.capS.textContent = last ? CAP[6] : ''; }
+    this.dial.style.setProperty('--p', (100 * lv / 6).toFixed(2) + '%');
+    if (this.mEnd0 && !this.mEnd0.textContent) {
+      const end = (host, n, w) => { host.append(el('span', 'mlong', n + '%: ' + w + ' my taps'), el('span', 'mshort', w === 'mostly' ? 'mostly mine' : 'none mine')); };
+      end(this.mEnd0, m.levels[0], 'mostly'); end(this.mEnd1, m.levels[6], 'none of');
+    }
     this.dial.setAttribute('aria-valuetext', 'level ' + (lv + 1) + ' of 7: ' + m.levels[lv] + '% algorithmic, ' + (lv === 2 ? 'killed, ledger 231' : 'index ' + this.biTxt[lv]) + '. my plays unchanged');
   },
 

@@ -10,65 +10,129 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../wall.css">
+<link rel="stylesheet" href="../wall.css?v=3">
 <style>
 @media (min-width: 901px) { .wrap { grid-template-columns: minmax(0, 1fr) 520px; } }
-#map canvas { touch-action: none; cursor: pointer; user-select: none; -webkit-user-select: none; }
-.say { font: 500 15px/1.4 var(--sans); color: #d8d0ee; margin: 14px 0 0; min-height: 42px; }
-#hold { width: 100%; min-height: 88px; border-radius: 44px; font: 600 20px var(--sans); letter-spacing: .01em; --acc: var(--ink); touch-action: none; user-select: none; -webkit-user-select: none; }
-#hold.go { background: var(--ink); color: var(--night); }
-#bar { height: 8px; border: 1px solid var(--line); border-radius: 4px; margin: 10px 2px 0; overflow: hidden; }
+#map canvas { touch-action: manipulation; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.key { display: grid; grid-template-columns: auto 1fr; gap: 0 12px; align-items: center; margin: 0 0 8px; }
+.key #num.big { font-size: 44px; grid-row: 1; }
+.key .keylab { margin: 0; grid-row: 1; color: var(--dim); }
+.key #tally { grid-column: 1 / -1; margin-top: 8px; }
+.fams { margin: 0 0 8px; }
+#side { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.read { list-style: none; margin: 0 0 14px; padding: 0; font: 500 15px/1.4 var(--sans); color: var(--ink); }
+.read li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; margin: 0 0 6px; }
+.read svg { margin-top: 2px; }
+.read small { display: block; font: 13px/1.4 var(--mono); color: var(--dim); }
+#tally { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; max-width: 402px; }
+#tally svg { display: block; width: 100%; height: auto; }
+.say { font: 500 15px/1.4 var(--sans); color: #d8d0ee; margin: 12px 0 0; }
+.say:empty { display: none; }
+#hold { width: 100%; min-height: 76px; border-radius: 44px; font: 600 21px var(--sans); letter-spacing: -.005em; background: var(--mint); border: 2px solid var(--mint); color: var(--night); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#hold.go { background: var(--ink); border-color: var(--ink); color: var(--night); }
+#hold:disabled { opacity: .4; }
+.hide { display: none !important; }
+#head .sub { font: 500 18px/1.4 var(--sans); color: #d8d0ee; margin: 8px 0 0; }
+#head .sub b { font-weight: 600; color: var(--night); background: var(--mint); padding: 0 7px; border-radius: 4px; white-space: nowrap; }
+@media (max-width: 900px) { #head .sub { font-size: 16px; } }
+#side:has(#stage.fin) .key #num, #side:has(#stage.fin) .key .keylab { display: none; }
+#bar { height: 14px; border: 1px solid var(--line); border-radius: 7px; margin: 10px 2px 0; overflow: hidden; background: var(--line); }
 #bar i { display: block; height: 100%; width: 0; background: var(--ink); }
-#again, #sk { --acc: var(--line); color: var(--mute); }
-.song { font: 600 clamp(24px, 7cqi, 34px)/1.1 var(--sans); letter-spacing: -.02em; color: var(--ink); overflow-wrap: anywhere; margin: 0 0 4px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
-.by { font: 500 16px/1.3 var(--sans); color: var(--dim); margin: 0 0 14px; min-height: 21px; overflow-wrap: anywhere; }
+.ends { display: flex; justify-content: space-between; gap: 16px; font: 500 14px/1.3 var(--mono); color: #d8d0ee; margin: 6px 2px 0; }
+.ends span { max-width: 48%; } .ends span:last-child { text-align: right; }
+.ends b { font-weight: 600; color: var(--ink); }
+#last { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: center; margin: 12px 0 0; padding: 8px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+#last[hidden] { display: none; }
+#last svg { display: block; width: 30px; height: 30px; }
+#last .v { display: block; font: 600 24px/1.05 var(--sans); letter-spacing: -.015em; color: var(--ink); }
+#last.skip .v { color: var(--mute); }
+#last .t { display: block; font: 500 14px/1.35 var(--sans); color: var(--dim); margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (min-width: 901px) { .take, .ask { margin-bottom: 10px; } #now { margin: 6px 0 0; } }
+#stage.fin #hold, #stage.fin #bar, #stage.fin .ends, #stage.fin #now, #stage.fin .by, #stage.fin #sk { display: none; }
+#end[hidden] { display: none; }
+#end .kl { font: 500 18px/1.4 var(--sans); color: var(--ink); margin: 0 0 18px; overflow-wrap: anywhere; }
+#end .kl b { font-weight: 600; }
+#end .kl:empty { display: none; }
+#end .ch { font: 500 12px/1.4 var(--mono); letter-spacing: .06em; color: var(--dim); margin: 0 0 8px; }
+.cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 0 4px; }
+.cmp div { border-top: 3px solid var(--c); padding-top: 8px; }
+.cmp .n { display: block; font: 600 clamp(44px, 14cqi, 64px)/1 var(--sans); letter-spacing: -.03em; color: var(--c); font-variant-numeric: tabular-nums; }
+.cmp .u { font: 500 13px var(--mono); color: var(--c); }
+.cmp .w { display: flex; align-items: center; gap: 7px; font: 500 15px/1.3 var(--sans); color: var(--c); margin-top: 6px; }
+.song { font: 600 clamp(24px, 7cqi, 34px)/1.1 var(--sans); letter-spacing: -.02em; color: var(--ink); overflow-wrap: anywhere; margin: 0 0 4px; min-height: 2.2em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.by { font: 500 16px/1.3 var(--sans); color: var(--dim); margin: 0 0 12px; min-height: 21px; overflow-wrap: anywhere; }
+.by .pl { font: 500 12px var(--mono); color: var(--mute); }
+#again, #sk { --acc: var(--line); color: #b9b0d8; }
 #side > section { padding-bottom: 16px; }
 .take-home[hidden] { display: none; }
 .take-home { display: inline-flex; align-items: center; min-height: 44px; margin-top: 14px; color: var(--ice); font: 500 15px var(--sans); }
+@media (hover: none) { #now { display: none; } }
+@media (min-width: 901px) { #hold { min-height: 68px; } .take, .ask { margin-bottom: 8px; } }
+#side { display: flex; flex-direction: column; } #stage { order: -3; } .key { order: -2; margin: 6px 0 10px; } .key #num.big { font-size: 38px; } #tally { margin-top: 0; }
+@media (min-width: 901px) and (max-height: 800px) { .take, .ask { margin-bottom: 6px; } .by { margin-bottom: 8px; } #side > section { padding-bottom: 4px; } #hold { min-height: 60px; } }
+@media (max-width: 480px) {
+  .ends { font-size: 13px; gap: 8px; }
+  .ends span { max-width: none; white-space: nowrap; }
+  #row { flex-wrap: nowrap; gap: 8px; }
+  #row button { flex: 1 1 0; min-width: 0; padding-inline: 10px; font-size: 13px; }
+}
+@media (min-width: 901px) and (max-height: 820px) { #head { padding-top: 10px; padding-bottom: 10px; } #head .sub { font-size: 16px; margin-top: 4px; } .cmp .n { font-size: 40px; } #end .ch { margin-bottom: 4px; } #end .kl { margin-bottom: 8px; } .take-home { margin-top: 2px; min-height: 36px; } .song { min-height: 0; } .lines .take b { display: inline; margin-right: 8px; } .lines .take { font-size: 16px; } #end .cmp .w { margin-top: 2px; } .cmp .n { display: inline-block; } .cmp .u { margin-left: 6px; } #end .kl:empty + .ch { margin-top: 0; } #stage .song { margin-bottom: 8px; } #end .note { margin-top: 2px; } #row { margin-top: 6px; } #side > section { padding-bottom: 6px; } #side .key { margin: 2px 0 4px; } }
 </style>
 </head>
-<body data-wall="14" data-line="listen to twelve songs. hold to keep one, let go to skip." data-do="press play, listen, then hold to keep or let go to skip. tap any shape to jump there." style="--act: var(--ice); --acc: var(--ice)">
+<body data-wall="14" data-strip="compact" data-flow data-tight data-map="short" data-line="twelve songs from artists i play most, dealt to you. hear each one, then keep it or skip it." data-do="tap the big button to play. then hold it 2 seconds to keep, let go early to skip." style="--act: var(--ice); --acc: var(--ice)">
 <div class="wrap">
   <header id="head">
-    <p class="eyebrow"><a href="../../">sonic manifold</a><span>hold to keep</span><span class="tl">a toy</span></p>
     <h1>what do you <em>keep</em>?</h1>
+    <p class="sub">tap the <b>big button</b> to play. then hold it <span style="white-space:nowrap">2 seconds</span> to keep.</p>
   </header>
-  <div id="map"><canvas id="cv" role="img" aria-label="my sound map. twelve songs sit as faint marks. the current one is ringed in white. kept songs get a solid ring, skipped ones go dark."></canvas></div>
+  <div id="map"><canvas id="cv" role="img" aria-label="my sound map. your twelve songs are ringed. the one playing has rings around it. kept songs get a solid ring, skipped ones go dark."></canvas></div>
   <main id="side">
-    <div class="key" aria-live="polite">
-      <div class="big ink" id="num"><span class="c">none decided yet</span></div>
-      <span class="keylab" id="numlab">songs you kept so far, of 12</span>
-    </div>
-    <section>
+    <section id="stage">
       <p class="song" id="song">&nbsp;</p>
       <p class="by" id="by"></p>
       <button type="button" id="hold" aria-pressed="false">play song 1 of 12</button>
       <div id="bar" aria-hidden="true"><i></i></div>
-      <p class="say" id="say" aria-live="polite">press play to hear song 1 of 12.</p>
-      <div class="row"><button type="button" id="again">deal 12 new songs</button><button type="button" id="sk">skip this song</button></div>
-      <a class="take-home" id="home" href="../print/stub.html" hidden>take it home: the split stub</a>
-      <p class="note" id="now">on a laptop, hold the space bar instead of the button.</p>
+      <p class="ends" aria-hidden="true"><span>let go early: <b>skip</b></span><span>hold 2 seconds: <b>kept</b></span></p>
+      <p id="last" aria-live="polite" hidden></p>
+      <div id="end" aria-live="polite" hidden>
+        <p class="kl" id="kl"></p>
+        <p class="ch">mine, for comparison: new songs that ended up in my library</p>
+        <div class="cmp">
+          <div style="--c: var(--mint)"><span class="n">42</span><span class="u">of 100</span><span class="w"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 1Q10 10 19 10Q10 10 10 19Q10 10 1 10Q10 10 10 1Z" fill="#21f6bc"/></svg>songs i pressed</span></div>
+          <div style="--c: #a48cf0"><span class="n">16</span><span class="u">of 100</span><span class="w"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="#8b6fd6" stroke-width="2.4"/></svg>auto-play's picks</span></div>
+        </div>
+        <p class="note">my numbers, in-sample. this one is a toy.</p>
+      </div>
+      <p class="say" id="say" aria-live="polite"></p>
+      <div class="row" id="row"><button type="button" id="sk">skip this song</button><button type="button" id="again">deal 12 new songs</button></div>
+      <a class="take-home" id="home" href="../print/stub.html" hidden>take it home: a printable stub</a>
     </section>
-    <p class="fams" id="fams" aria-label="the sound families on this deal"></p>
-    <p class="fams" id="marks" aria-label="what the marks mean"><span><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><circle cx="10" cy="10" r="4.5" fill="#5c5478"/><circle cx="10" cy="10" r="8" fill="none" stroke="#efe9ff" stroke-width="2"/></svg>you kept</span><span><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="#efe9ff" stroke-opacity=".35" stroke-width="2"/></svg>coming up</span><span><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><g fill="none" stroke="#efe9ff"><circle cx="10" cy="10" r="4" stroke-width="1.6"/><circle cx="10" cy="10" r="6.6" stroke-width="1.1" opacity=".55"/><circle cx="10" cy="10" r="9" stroke-width="1" opacity=".3"/></g></svg>playing now</span></p>
     <div class="lines">
       <p class="take"><b>takeaway:</b>keeping is a small act; the wall counts the small acts.</p>
-      <p class="ask"><b>open question:</b>what would you keep, if keeping cost a held breath?</p>
     </div>
-    <details class="how"><summary>how</summary>
-      <p>each song is a 30 s clip. you hear it before you decide.</p>
-      <p>hold the button (or the space bar) 2 seconds to keep it. let go early to skip. skip this song or tap a shape on the map to move on faster.</p>
-      <p>the line on the map is your order of twelve: bright so far, faint ahead. a lit shape is kept, a dark shape is skipped, colors are sound families, bigger shapes are played more.</p>
-    </details>
-    <details class="fine"><summary>the fine print</summary>
+    <ul class="read" aria-label="how to read the picture">
+      <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="#efe9ff"/></svg><span>a shape = one artist i play<small>color = sound family. bigger = more plays.</small></span></li>
+      <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="6" cy="11" r="4" fill="#efe9ff"/><circle cx="14" cy="9" r="4" fill="none" stroke="#efe9ff" stroke-width="1.6"/></svg><span>close together = they sound alike</span></li>
+      <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M2 15Q7 2 11 10T18 5" fill="none" stroke="#efe9ff" stroke-width="2"/></svg><span>the line = your twelve, in order<small>bright = heard. faint = still ahead.</small></span></li>
+      <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="4.5" fill="#5c5478"/><circle cx="10" cy="10" r="8" fill="none" stroke="#efe9ff" stroke-width="2"/></svg><span>solid ring = kept. dark = skipped.<small>triple ring = playing now. faint ring = coming up.</small></span></li>
+    </ul>
+    <p class="fams hide" id="fams" aria-label="the sound families on this deal"></p>
+    <div class="key">
+      <div class="big ink" id="num" aria-live="polite">0</div>
+      <span class="keylab" id="numlab">songs you kept so far, of 12</span>
+      <ol id="tally" aria-label="your twelve, in order"></ol>
+    </div>
+    <details class="how"><summary>how this was made</summary>
+      <p>each song is a 30 s clip. you hear it before you decide. if the clip ends first, the song waits for you. skip this song, or tap a ringed shape on the map to jump to it. on a laptop, the space bar works too.</p>
       <p>the twelve songs are drawn at random from my most played artists that have a clip. what you hold is a toy, not a measure of you.</p>
       <p>my numbers, not yours: of songs not yet in my library, 42 of 100 that i pressed ended up in it, against 16 of 100 that auto-play chose. in-sample, awaiting replication.</p>
       <p>clips are 30 s public previews of the artist, not always the song that played, and only play with sound on.</p>
+      <p>open question: what would you keep, if keeping cost a held breath?</p>
     </details>
   </main>
 </div>
-<script src="../kiosk.js"></script>
-<script src="../wallkit.js"></script>
-<script src="hold.js"></script>
+<script src="../kiosk.js?v=2"></script>
+<script src="../wallkit.js?v=5"></script>
+<script src="hold.js?v=4"></script>
 </body>
 </html>

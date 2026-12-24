@@ -19,18 +19,31 @@ html{background:var(--night);color-scheme:dark}
 body{background:var(--night);color:var(--ink);font:17px/1.45 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 main{max-width:1320px;margin:0 auto;padding:32px 48px 72px}
 header{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px 48px;align-items:start;border-bottom:1px solid var(--line);padding-bottom:26px}
-.eyebrow{font:11px var(--mono);letter-spacing:.14em;color:var(--mute);margin:0 0 12px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.eyebrow{font:12px var(--mono);letter-spacing:.14em;color:var(--mute);margin:0 0 12px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
 .eyebrow a{color:var(--mute);text-decoration:none;border-bottom:1px solid var(--line);display:inline-flex;align-items:center;min-height:44px}
 h1{font:600 clamp(28px,4vw,56px)/1.02 var(--sans);letter-spacing:-.025em;text-wrap:balance}
 h1 em{font-style:normal;color:var(--ice)}
-#lead{font-size:clamp(16px,1.5vw,20px);line-height:1.35;font-weight:500;max-width:60ch;margin-top:16px;color:#d8d0ee}
+#lead{font-size:clamp(16px,1.5vw,20px);line-height:1.35;font-weight:500;max-width:60ch;margin-top:16px;color:#d8d0ee;text-wrap:pretty}
+#need{font:500 16px/1.45 var(--sans);color:#d8d0ee;max-width:60ch;margin-top:14px;text-wrap:pretty}
+#need b{color:var(--ink);font-weight:600}
 .how{font:12px/1.55 var(--mono);color:var(--mute);max-width:100ch;margin-top:10px}
-.how b{color:var(--ink);font-weight:500}
-.hside{min-width:0}
-.big{font:600 clamp(56px,9vw,120px)/.9 var(--sans);letter-spacing:-.045em;color:var(--ice);font-variant-numeric:tabular-nums}
-.keylab{display:block;font:12px var(--mono);letter-spacing:.06em;color:var(--mute);margin:10px 0 16px}
-.take{padding:2px 0 2px 14px;border-left:3px solid var(--mint);color:var(--mint);font:500 18px/1.3 var(--sans)}
-.take[hidden],#lists[hidden]{display:none}
+.read{list-style:none;font:500 15px/1.4 var(--sans);color:var(--ink);padding-top:58px}
+.read li{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start;margin:0 0 10px}
+.read svg{margin-top:2px}
+.read small{display:block;font:12px/1.4 var(--mono);color:var(--mute)}
+h2{font:600 17px/1.25 var(--sans);letter-spacing:-.005em;color:var(--ink);display:flex;align-items:center;gap:10px}
+h2 .st{flex:none;width:26px;height:26px;min-height:0;border-radius:50%;background:var(--ink);color:var(--night);font:600 13px/26px var(--mono);text-align:center}
+.big{font:600 clamp(56px,7vw,96px)/.9 var(--sans);letter-spacing:-.045em;color:var(--ice);font-variant-numeric:tabular-nums}
+.big .of{font-size:.42em;letter-spacing:-.01em;color:var(--ice)}
+.cnt{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 24px}
+.rl{display:grid;gap:2px;font:600 20px/1.3 var(--sans);padding-bottom:4px}
+.rl .on{color:var(--ice)}
+.rl .off{color:var(--mute)}
+#res{display:grid;gap:4px;margin-top:16px}
+#res[hidden],#lists[hidden]{display:none}
+.take{padding:2px 0 2px 14px;border-left:3px solid var(--mint);color:var(--mint);font:500 17px/1.3 var(--sans);margin-top:12px;max-width:60ch}
+.take b{display:block;font:500 12px/1.6 var(--mono);letter-spacing:.16em;color:var(--mute)}
+.cav{font:12px/1.5 var(--mono);color:var(--mute);margin-top:6px;max-width:90ch}
 section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px;margin-top:30px;align-items:start}
 .in{display:grid;gap:14px;min-width:0}
 .ask{font:500 15px/1.4 var(--sans);color:#d8d0ee}
@@ -49,11 +62,11 @@ details[open] summary{color:var(--ink);border-color:var(--ice)}
 #drop.over{border-color:var(--ice)}
 .filebtn{position:relative;width:max-content;max-width:100%}
 .filebtn input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.st{font:12px/1.45 var(--mono);color:var(--mute);min-height:1.45em;overflow-wrap:anywhere}
+.st{font:13px/1.45 var(--mono);color:var(--ink);min-height:1.45em;overflow-wrap:anywhere}
 .st.err{color:var(--rose)}
 #privacy{font:12px/1.5 var(--mono);color:var(--mute)}
 .pic{min-width:0;scroll-margin-top:12px}
-.cv{position:relative;width:100%;aspect-ratio:1/1;background:var(--night);border:1px solid var(--line)}
+.cv{position:relative;width:100%;aspect-ratio:1/1;background:var(--night);border:1px solid var(--line);margin-top:12px}
 .cv canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:manipulation}
 .keyrow{display:flex;flex-wrap:wrap;gap:6px 18px;font:12px var(--mono);color:var(--mute);margin-top:10px}
 .sw{display:inline-block;border-radius:50%;margin-right:6px;vertical-align:middle}
@@ -61,12 +74,17 @@ details[open] summary{color:var(--ink);border-color:var(--ice)}
 .sw.o{width:7px;height:7px;border:1.3px solid var(--mute);background:transparent}
 .sw.i{width:9px;height:9px;background:var(--ice);box-shadow:0 0 0 2px var(--night),0 0 0 3.5px var(--ice);margin:0 10px 0 4px}
 #fams{margin-top:6px}
-.tap{font:12px/1.45 var(--mono);color:var(--ink);margin-top:8px;min-height:1.45em}
-#lists{margin-top:14px;display:grid;gap:8px;font:12px/1.55 var(--mono);color:var(--mute);overflow-wrap:anywhere}
-#lists b{display:block;font-weight:500;letter-spacing:.14em;color:var(--mute)}
+.tap{font:500 17px/1.4 var(--sans);color:#d8d0ee;margin-top:14px;min-height:50px}
+.tap b{display:block;font:600 22px/1.25 var(--sans);overflow-wrap:anywhere}
+.tap span{display:block;font:500 15px/1.4 var(--sans)}
+#lists{margin-top:16px;display:grid;gap:10px;font:14px/1.55 var(--mono);color:var(--ink);overflow-wrap:anywhere}
+#lists b{display:block;font:500 12px/1.6 var(--mono);letter-spacing:.14em;color:var(--mute)}
 #pl{color:var(--ice)}
-@media(max-width:900px){header,section{grid-template-columns:minmax(0,1fr)}section{gap:28px}}
-@media(max-width:700px){main{padding:24px 16px 56px}}
+details.fine{margin-top:36px;border-top:1px solid var(--line);padding-top:18px}
+details.fine .how{margin-top:12px;max-width:90ch}
+@media(min-width:901px){.cv{max-width:max(420px,calc(100vh - 330px))}}
+@media(max-width:900px){header,section{grid-template-columns:minmax(0,1fr)}section{gap:32px}.read{padding-top:6px}}
+@media(max-width:700px){main{padding:24px 16px 56px}textarea{min-height:120px;height:130px}.rl{font-size:18px}}
 </style>
 </head>
 <body>
@@ -76,20 +94,21 @@ details[open] summary{color:var(--ink);border-color:var(--ice)}
     <p class="eyebrow"><a href="../../">sonic manifold</a><span>your own data</span><span><a href="../../yourturn.html">have your whole export? your own log</a></span></p>
     <h1>where <em>your</em> artists land on my sound map</h1>
     <p id="lead">paste the artists you play most. the ones on my map light up in ice; the rest are counted, never guessed.</p>
-    <p class="how"><b>how:</b> each dot is an artist i played five times or more that a model could place (<span id="nmine">1,871</span>), set by how it sounds to that model (CLAP, the first two of three UMAP axes; hollow dots on the border lie farther out) and colored by family (Last.fm, else Apple&rsquo;s label). near = roughly alike to the model, not to me. your names match mine by spelling only, ignoring case and accents.</p>
+    <p id="need"><b>you do not have to bring anything.</b> press <b>try a made-up list</b> to see it work, or paste your own.</p>
   </div>
-  <div class="hside">
-    <div class="big" id="np">?</div>
-    <span class="keylab" id="noff">loading the map</span>
-    <p class="take" id="line" hidden>off my map means i barely played them, never did, or could not place them by sound; it says nothing about how far they sound from mine.</p>
-  </div>
+  <ul class="read" aria-label="how to read the map">
+    <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="5" fill="#ff5c7a"/></svg><span>a dot = one artist i play<small>color = genre family. bigger = more plays.</small></span></li>
+    <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="6" cy="11" r="4" fill="#3d8bff"/><circle cx="14" cy="9" r="4" fill="#ff4fa3"/></svg><span>close together = they sound alike<small>roughly, to a model, not to me.</small></span></li>
+    <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="#bcd3ff" stroke-width="1.6"/><circle cx="10" cy="10" r="4" fill="#bcd3ff"/></svg><span>an ice ring = one of yours on my map<small>bigger = higher on your list.</small></span></li>
+  </ul>
 </header>
 <section>
   <div class="in">
-    <label class="ask" for="names">paste the artists you play most, one per line or comma separated, in rank order</label>
-    <textarea id="names" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="your top artists from Spotify, most played first"></textarea>
+    <h2><span class="st">1</span>paste your top artists</h2>
+    <label class="ask" for="names">one per line or comma separated, most played first.</label>
+    <textarea id="names" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="your most played artist&#10;your second&#10;your third"></textarea>
     <div class="row"><button type="button" id="place" disabled>place me</button><button type="button" id="try">try a made-up list</button></div>
-    <p class="st" id="st" role="status"></p>
+    <p class="st" id="st" role="status">loading the map</p>
     <details>
       <summary>or drop your Spotify file</summary>
       <div id="drop">
@@ -100,15 +119,26 @@ details[open] summary{color:var(--ink);border-color:var(--ice)}
     <p id="privacy">read in your browser, gone when the tab closes. no upload, nothing saved.</p>
     <div class="row"><button type="button" id="copy" disabled>copy my placement</button></div>
   </div>
-  <div class="pic">
+  <div class="pic" id="pic">
+    <h2><span class="st">2</span>see where they land</h2>
+    <div id="res" hidden>
+      <div class="cnt"><p class="big"><span id="np">0</span> <span class="of">of <span id="nn">0</span></span></p>
+      <p class="rl"><span class="on"><i class="sw i"></i>on my map</span><span class="off" id="noff"></span></p></div>
+      <p class="take"><b>takeaway:</b><span id="tk">each ice ring is one of yours that i play too. off my map says nothing about how far the rest sound from mine.</span></p>
+      <p class="cav">off my map = i barely played them, never did, or could not place them by sound.</p>
+    </div>
+    <p class="tap" id="tap" aria-live="polite">tap any dot to name it.</p>
     <div class="cv"><canvas id="map" role="img" aria-label="my sound map: dots are artists i played five times or more, colored by family; ringed ice marks are the artists from your list that are on my map"></canvas></div>
-    <p class="keyrow"><span><i class="sw i"></i>yours, on my map (bigger = higher on your list)</span><span><i class="sw o"></i>hollow = off the edge of the map</span></p>
-    <p class="keyrow" id="fams"></p>
-    <p class="tap" id="tap" aria-live="polite"></p>
-    <div id="lists" hidden><p><b>placed</b><span id="pl"></span></p><p><b>off my map</b><span id="of"></span></p></div>
+    <p class="keyrow"><span><i class="sw i"></i>yours, on my map (bigger = higher on your list)</span><span><i class="sw o"></i>hollow, on the border = one of mine that lies farther out</span></p>
+    <p class="keyrow" id="fams" aria-label="dot color = genre family"></p>
+    <div id="lists" hidden><p><b>on my map</b><span id="pl"></span></p><p><b>off my map</b><span id="of"></span></p></div>
   </div>
 </section>
+<details class="fine">
+  <summary>how the map is made</summary>
+  <p class="how">each dot is an artist i played five times or more that a model could place (<span id="nmine">1,871</span>), set by how it sounds to that model (CLAP, the first two of three UMAP axes; hollow dots on the border lie farther out) and colored by family (Last.fm, else Apple&rsquo;s label). near = roughly alike to the model, not to me. your names match mine by spelling only, ignoring case and accents.</p>
+</details>
 </main>
-<script src="yours.js"></script>
+<script src="yours.js?v=2"></script>
 </body>
 </html>

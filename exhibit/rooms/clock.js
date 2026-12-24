@@ -35,7 +35,7 @@ const CSS = 'section[data-room=clock] .ck-wrap{position:absolute;pointer-events:
   + 'section[data-room=clock] .ck-dial:focus-visible{outline:2px solid var(--ice);outline-offset:4px}'
   + 'section[data-room=clock] .ck-read{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 14px;pointer-events:none;text-align:center;white-space:nowrap;background:radial-gradient(closest-side,rgba(10,1,24,.94),rgba(10,1,24,.8) 62%,rgba(10,1,24,0))}'
   + 'section[data-room=clock] .ck-hr{font:600 20px/1 var(--mono);letter-spacing:-.02em;color:var(--ink);text-shadow:0 0 12px rgba(10,1,24,.95),0 0 4px rgba(10,1,24,1)}'
-  + 'section[data-room=clock] .ck-n,section[data-room=clock] .ck-t{font:500 9.5px/1.35 var(--mono);letter-spacing:.04em;color:var(--mute);text-shadow:0 0 10px rgba(10,1,24,.95)}'
+  + 'section[data-room=clock] .ck-n,section[data-room=clock] .ck-t{font:500 12px/1.35 var(--mono);letter-spacing:.04em;color:var(--mute);text-shadow:0 0 10px rgba(10,1,24,.95)}'
   + 'section[data-room=clock] .ck-t{color:var(--mint)}'
   + 'section[data-room=clock] .ck-note{position:absolute;margin:0;pointer-events:none;font:400 clamp(10px,1.05vw,12px)/1.45 var(--mono);color:var(--mute);text-align:center}'
   + 'section[data-room=clock] .ck-more{opacity:.78}'

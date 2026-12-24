@@ -3,7 +3,8 @@
 var $ = WK.$, P = WK.P, PAL = P.PAL, D, M, LOOP, MAP, cv = $('cv');
 var STEPS = 100, HELD = 64, TOP = 60, TABOO = 12, COLW = 48, PR = 19, SH = 17;
 // who: 0 my press, 1 auto-play, 2 shuffle
-var HAND = [{ col: PAL.mint, gly: 'star', lab: 'my press' }, { col: PAL.violet, gly: 'ring', lab: 'auto-play' }, { col: PAL.amber, gly: 'diamond', lab: 'shuffle' }];
+// tx: the same key color, lifted for text on the dark panel
+var HAND = [{ col: PAL.mint, tx: PAL.mint, gly: 'star', lab: 'my press' }, { col: PAL.violet, tx: '#a48cf0', gly: 'ring', lab: 'auto-play' }, { col: PAL.amber, tx: PAL.amber, gly: 'diamond', lab: 'shuffle' }];
 var S = { p: HELD, seed: 20261106, path: [], who: [], rank: [], hear: null, dirty: true, tilt: false, sm: HELD, cur: 1, walked: false, list: null, c0: 1, info: null };
 
 function shuffled(seed) {
@@ -42,6 +43,9 @@ function fit() {
   var W = MAP.W, H = MAP.H, pad = W < 500 ? 14 : 28, avail = W - COLW - pad;
   MAP.scl = Math.min(avail - pad, H - 2 * pad) / 1000;
   MAP.ox = COLW + pad + (avail - pad - 1000 * MAP.scl) / 2; MAP.oy = (H - 1000 * MAP.scl) / 2;
+  // an open key sits bottom-left: slide the picture right of it when the map is wide enough
+  var lr = W >= 700 && WK.legendRect && WK.legendRect();
+  if (lr && lr.height > 60 && lr.right + 12 > MAP.ox && lr.right + 12 + 1000 * MAP.scl <= W - pad) MAP.ox = lr.right + 12;
 }
 function pt(i) { return [MAP.X(i), MAP.Y(i)]; }
 
@@ -59,9 +63,14 @@ function draw() {
     g.save(); g.globalAlpha = 0.7 * fade; P.peb(g, S.path[k], b[0], b[1], rad(S.path[k], small), famCol(S.path[k])); g.restore();
     g.save(); g.globalAlpha = fade; P.glyph(g, h.gly, b[0], b[1], small ? 4.5 : 6, h.col); g.restore();
   }
-  a = pt(S.path[0]); P.rings(g, a[0], a[1], PAL.ink, 14); MAP.tag(S.path[0], 'start', PAL.ink, PAL.night);
-  if (S.walked || S.hear) { b = pt(S.path[S.cur]); P.rings(g, b[0], b[1], HAND[S.who[S.cur - 1]].col, 12); MAP.tag(S.path[S.cur], 'step ' + S.cur + ': ' + D.n[S.path[S.cur]], PAL.ink, PAL.night); }
-  else MAP.tag(S.path[n - 1], D.n[S.path[n - 1]], PAL.ink, PAL.night);
+  // one more tag beside start: a dot off the line that plays, else the step that plays or stopped, else the night's end
+  var off = S.hear && S.hear.off, ti = off ? S.hear.i : S.path[S.walked ? S.cur : n - 1];
+  a = pt(S.path[0]); b = pt(ti); P.rings(g, a[0], a[1], PAL.ink, 14);
+  // the start tag gives way when the other tag would sit on it
+  if (Math.abs(b[1] - a[1]) > 26 || Math.abs(b[0] - a[0]) > 220) MAP.tag(S.path[0], 'start', PAL.ink, PAL.night);
+  if (off) MAP.tag(ti, D.n[ti], PAL.ink, PAL.night);
+  else if (S.walked) { P.rings(g, b[0], b[1], HAND[S.who[S.cur - 1]].col, 12); MAP.tag(ti, 'step ' + S.cur + ': ' + D.n[ti], PAL.ink, PAL.night); }
+  else MAP.tag(ti, 'end: ' + D.n[ti], PAL.ink, PAL.night);
   if (S.hear) { b = pt(S.hear.i); WK.pulse(g, b[0], b[1], S.hear.col, rad(S.hear.i, small) + 6); }
   cell = (y1 - y0) / STEPS;
   g.save(); g.lineCap = 'round';
@@ -74,8 +83,8 @@ function draw() {
     g.fillStyle = famCol(S.path[k + 1]); g.beginPath(); g.arc(COLW - 6, y, D.f[S.path[k + 1]] !== D.f[S.path[k]] ? Math.max(2, cell * 0.5) : Math.max(1.1, cell * 0.28), 0, 6.2832); g.fill();
   }
   if (S.walked) { var yc = y0 + (S.cur - 0.5) * cell; g.globalAlpha = 1; g.strokeStyle = PAL.ink; g.lineWidth = 1.5; g.strokeRect(1.5, yc - cell * 0.8, COLW - 3, cell * 1.6); }
-  g.globalAlpha = 0.7; g.font = '500 11px "IBM Plex Mono", monospace'; g.fillStyle = PAL.ink; g.textAlign = 'left';
-  g.fillText('step 1', 4, 22); g.fillText('100', 10, H - 6);
+  g.globalAlpha = 0.7; g.font = '500 12px "IBM Plex Mono", monospace'; g.fillStyle = PAL.ink; g.textAlign = 'left';
+  g.fillText('step 1', 2, 22); g.fillText('100', 8, H - 6);
   g.restore();
 }
 
@@ -85,16 +94,21 @@ function stats() {
   for (k = 0; k < S.who.length; k++) n[S.who[k]]++;
   return { fams: Object.keys(fam).length, press: n[0], auto: n[1], shuf: n[2] };
 }
+// the slider's readout in steps, never a bare number
+function amt(p) { return (p === 0 ? 'none' : p === 100 ? 'all 100' : p + ' of 100') + (p === HELD ? ', my log' : ''); }
 function out() {
-  var s = stats();
-  WK.famKey($('fams'), D, S.path);
+  var s = stats(), pl = $('pl');
+  WK.famKey($('fams'), D, S.path); WK.legend({ fams: { fam: D.fam, f: D.f, ids: S.path } });
   $('num').innerHTML = '<span class="a">' + S.p + '</span> <span class="c">of 100</span>';
-  $('kl').textContent = s.auto + ' auto-play, ' + s.press + ' my press, ' + s.shuf + ' shuffle';
-  $('say').textContent = 'this night touches ' + s.fams + ' of ' + D.fam.length + ' sound families.';
+  $('kl').innerHTML = '<span class="a">' + s.auto + ' auto-play</span> &middot; <span class="m">' + s.press + ' my press</span> &middot; <span class="s">' + s.shuf + ' shuffle</span>';
+  $('say').innerHTML = 'this night touches <b>' + s.fams + ' of ' + D.fam.length + '</b> sound families.';
+  $('plo').textContent = amt(S.p); pl.setAttribute('aria-valuetext', amt(S.p)); pl.style.setProperty('--p', S.p + '%');
 }
-var NOW0 = 'tap a step or a shape to hear it.', OFF = ' sound is off: tap the sound chip at the top.';
-// the now-line for whatever plays; redrawn when the sound chip flips so it never says hearing while muted
-function say(f) { S.say = f; $('now').textContent = f ? f() : NOW0; }
+var E = WK.esc, NOW0 = 'tap a bar, or a dot on the line, to hear that step.', OFF = ' sound is off: press hear the night.';
+// the line that names a step: large, in the color of whoever picked it
+function stepTag(st) { var h = HAND[S.who[st - 1]]; return '<b style="color:' + h.tx + '">step ' + st + ' of ' + STEPS + ' &middot; ' + h.lab + '</b>'; }
+// the now-line for whatever plays, as html; said again after any click, since a click can turn the sound on
+function say(f) { S.say = f; $('now').innerHTML = f ? f() : NOW0; }
 // keep: a share change while the night plays rebuilds the path and keeps playing from the current step
 var rs = null;
 function update(keep) {
@@ -118,17 +132,20 @@ $('again').addEventListener('click', function () { S.seed = (S.seed * 1103515245
 function hearLabel() {
   var on = WK.playing();
   $('hear').setAttribute('aria-pressed', on ? 'true' : 'false');
-  $('hear').textContent = on ? 'stop the clips' : (S.walked && S.cur > 1 ? 'hear from step ' + S.cur : 'hear the night');
+  $('hear').textContent = on ? 'stop the sound' : (S.walked && S.cur > 1 ? 'hear from step ' + S.cur : 'hear the night');
 }
 function item(k) { return { i: S.path[k], tag: S.who[k - 1] === 1 ? 'a' : 'b' }; }
 function nowMsg(st, info) {
-  var prev = st > 1 ? S.path[st - 1] : S.path[0], msg = 'step ' + st + ' of ' + STEPS + ' (' + HAND[S.who[st - 1]].lab + '): ' + D.n[info.i] + ', ' + D.fam[D.f[info.i]];
-  if (D.f[info.i] !== D.f[prev]) msg += ', a change from ' + D.fam[D.f[prev]];
-  if (st < STEPS) msg += '. next: ' + D.n[S.path[st + 1]];
+  var prev = st > 1 ? S.path[st - 1] : S.path[0], msg = stepTag(st) + E(D.n[info.i]) + ', ' + E(D.fam[D.f[info.i]]);
+  if (D.f[info.i] !== D.f[prev]) msg += ', a change from ' + E(D.fam[D.f[prev]]);
+  if (st < STEPS) msg += '. next: ' + E(D.n[S.path[st + 1]]);
   if (!WK.sound()) msg += '.' + OFF;
-  else if (WK.title(info.i)) msg += '. hearing ' + info.title + WK.again(info);
+  else if (WK.title(info.i)) msg += '. hearing ' + E(info.title) + E(WK.again(info)) + '.';
+  else msg += '.';
   return msg;
 }
+// a stop keeps the step on screen until the next press
+function stopMsg(st) { return stepTag(st) + E(D.n[S.path[st]]) + (st >= STEPS ? '. the night is over: pour again for a new one.' : '. stopped here: press ' + (st > 1 ? 'hear from step ' + st : 'hear the night') + ' to go on.'); }
 function playFrom(c, single) {
   var list = [], k, last = Math.min(STEPS, c + 99);
   c = Math.max(1, Math.min(STEPS, c)); S.cur = c; S.walked = true;
@@ -142,39 +159,57 @@ function playFrom(c, single) {
       say(function () { return nowMsg(st, info); });
       // WK.live is shadowed in wallkit (a second live() at line 371), so draw this step now
       WK.live(draw); draw();
-    } else { S.hear = null; WK.still(); draw(); say(null); }
+    } else { S.hear = null; WK.still(); draw(); var at = S.cur; say(function () { return stopMsg(at); }); }
     hearLabel();
   });
   hearLabel(); draw();
 }
 $('hear').addEventListener('click', function () {
-  if (WK.playing()) { WK.stop(); hearLabel(); return; }
-  playFrom(S.walked ? S.cur : 1, false);
+  if (WK.playing()) { WK.stop(); if (WK.refresh) WK.refresh(); hearLabel(); return; }
+  WK.setSound(true); playFrom(S.walked ? S.cur : 1, false);
 });
-// a press that says play turns sound on, as the play-named buttons do on every wall; a canvas tap does not, since a scroll can start on the canvas
+// a press that says play turns sound on, as the play-named buttons do on every wall
 function nextStep() { WK.setSound(true); playFrom(S.walked ? Math.min(STEPS, S.cur + 1) : 1, false); }
 $('next').addEventListener('click', nextStep);
-var chip = $('wk-snd');
-if (chip) chip.addEventListener('click', function () { setTimeout(function () { if (WK.playing() && S.say) say(S.say); }, 0); });
+document.addEventListener('click', function () { setTimeout(function () { if (WK.playing() && S.say) say(S.say); }, 0); });
 document.addEventListener('keydown', function (e) {
   var t = e.target && e.target.tagName;
   if (e.metaKey || e.ctrlKey || e.altKey || t === 'INPUT') return;
   if (e.key === 'n') nextStep();
-  else if (e.key === 'ArrowRight') setP(S.p + 5);
-  else if (e.key === 'ArrowLeft') setP(S.p - 5);
 });
-cv.addEventListener('pointerdown', function (e) {
-  var r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, y0 = 34, y1 = MAP.H - 22, st;
-  if (x > COLW || y < y0 || y > y1) return;
-  st = Math.floor((y - y0) / ((y1 - y0) / STEPS)) + 1; playFrom(st, false);
+// the dot under a tap: a dot on the line within 14 px wins, else the nearest dot within 14 px
+function dotAt(x, y) {
+  var best = -1, bd = 196, k, i, dx, dy, d;
+  for (k = 0; k < S.path.length; k++) { i = S.path[k]; dx = MAP.X(i) - x; dy = MAP.Y(i) - y; d = dx * dx + dy * dy; if (d < bd) { bd = d; best = i; } }
+  if (best >= 0) return best;
+  for (i = 0; i < D.xy.length; i++) { dx = MAP.X(i) - x; dy = MAP.Y(i) - y; d = dx * dx + dy * dy; if (d < bd) { bd = d; best = i; } }
+  return best;
+}
+function tapDot(i) {
+  var st = S.path.indexOf(i, 1);
+  if (st > 0) { playFrom(st, false); return; }
+  S.list = null;
+  var tapMsg = function (info) { return (info && WK.sound() ? 'hearing ' + E(info.title) + ' by ' : '') + E(D.n[i]) + ', ' + E(D.fam[D.f[i]]) + (i === S.path[0] ? '. the night starts here.' : '. not on this night: tap a dot on the line to walk from there.') + (info && !WK.sound() ? OFF : ''); };
+  WK.play([{ i: i, tag: 'tap' }], function (k, info) {
+    if (info) { S.hear = { i: i, col: famCol(i), off: true }; say(function () { return tapMsg(info); }); WK.live(draw); draw(); }
+    else { S.hear = null; WK.still(); draw(); say(function () { return tapMsg(null); }); }
+    hearLabel();
+  });
+}
+// click, not pointerdown (the map's own tap): a phone scroll that starts on the picture never plays anything
+cv.addEventListener('click', function (e) {
+  if (!MAP) return;
+  var r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, y0 = 34, y1 = MAP.H - 22, i;
+  if (x <= COLW) { if (y >= y0 && y <= y1) playFrom(Math.floor((y - y0) / ((y1 - y0) / STEPS)) + 1, false); return; }
+  i = dotAt(x, y); if (i >= 0) tapDot(i);
 });
 
 // tilt: right = more auto-play. iOS only grants the sensor inside a tap.
-var tiltBtn = $('tilt'), gotEvent = false;
+var tiltBtn = $('tilt'), gotEvent = false, TON = 'tilt on: right = more auto-play', TOFF = tiltBtn.textContent;
 function onori(e) {
   var a = (screen.orientation && screen.orientation.angle) || window.orientation || 0, g = e.gamma, b = e.beta, v;
   if (g == null || b == null) return;
-  if (!gotEvent && S.tilt) tiltBtn.textContent = 'tilt on';
+  if (!gotEvent && S.tilt) tiltBtn.textContent = TON;
   gotEvent = true;
   v = a === 90 ? -b : (a === 270 || a === -90) ? b : a === 180 ? -g : g;
   var target = Math.max(0, Math.min(100, (v + 30) / 60 * 100));
@@ -185,7 +220,7 @@ function onori(e) {
 }
 function startTilt() {
   window.addEventListener('deviceorientation', onori);
-  S.tilt = true; tiltBtn.classList.add('on'); tiltBtn.setAttribute('aria-pressed', 'true'); tiltBtn.textContent = gotEvent ? 'tilt on' : 'checking tilt';
+  S.tilt = true; tiltBtn.classList.add('on'); tiltBtn.setAttribute('aria-pressed', 'true'); tiltBtn.textContent = gotEvent ? TON : 'checking tilt';
   setTimeout(function () { if (!gotEvent) { tiltBtn.textContent = 'no tilt sensor here'; tiltBtn.disabled = true; window.removeEventListener('deviceorientation', onori); S.tilt = false; } }, 1800);
 }
 // a laptop has the event but no sensor: show the button only on a touch screen or once a reading with a real gamma arrives
@@ -193,7 +228,7 @@ if ('DeviceOrientationEvent' in window) {
   if (matchMedia('(pointer: coarse)').matches) tiltBtn.hidden = false;
   else window.addEventListener('deviceorientation', function probe(e) { if (e.gamma == null) return; tiltBtn.hidden = false; window.removeEventListener('deviceorientation', probe); });
   tiltBtn.addEventListener('click', function () {
-    if (S.tilt) { window.removeEventListener('deviceorientation', onori); S.tilt = false; tiltBtn.classList.remove('on'); tiltBtn.setAttribute('aria-pressed', 'false'); tiltBtn.textContent = 'allow tilt'; return; }
+    if (S.tilt) { window.removeEventListener('deviceorientation', onori); S.tilt = false; tiltBtn.classList.remove('on'); tiltBtn.setAttribute('aria-pressed', 'false'); tiltBtn.textContent = TOFF; return; }
     var R = window.DeviceOrientationEvent.requestPermission;
     if (typeof R === 'function') {
       R.call(window.DeviceOrientationEvent).then(function (r) { if (r === 'granted') { gotEvent = false; startTilt(); } else { tiltBtn.textContent = 'tilt not allowed, use the slider'; } }, function () { tiltBtn.textContent = 'tilt not allowed, use the slider'; });
@@ -207,17 +242,10 @@ addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(funct
 
 WK.boot().then(function (b) {
   D = b.D; M = b.M; LOOP = b.LOOP;
-  MAP = new WK.Map($('map'), cv, D, M, { dim: 0.5, tap: function (i) {
-    var st = S.path.indexOf(i, 1);
-    if (st > 0) { playFrom(st, false); return; }
-    S.list = null;
-    WK.play([{ i: i, tag: 'tap' }], function (k, info) {
-      if (info) { S.hear = { i: i, col: famCol(i) }; say(function () { return (WK.sound() ? 'hearing ' + info.title + ' by ' : '') + D.n[i] + ', ' + D.fam[D.f[i]] + '. not on this night; tap a pebble on the path to walk from there.' + (WK.sound() ? '' : OFF); }); WK.live(draw); draw(); }
-      else { S.hear = null; WK.still(); draw(); say(null); }
-      hearLabel();
-    });
-  } }); MAP.resize(); fit();
+  MAP = new WK.Map($('map'), cv, D, M, { dim: 0.5, tagSize: window.innerWidth < 500 ? 13 : 12 }); MAP.resize(); fit();
   S.rank = shuffled(S.seed); update();
+  document.addEventListener('wk:legend', function () { fit(); draw(); });
+  if (WK.primary) WK.primary('#hear', { label: 'hear the night' });
   $('meta').textContent = 'data: ' + D.n.length + ' artists on my sound map, ' + STEPS + ' steps per pour.';
   requestAnimationFrame(frame);
 }).catch(function () { $('say').textContent = 'the data did not load. reload the page.'; });

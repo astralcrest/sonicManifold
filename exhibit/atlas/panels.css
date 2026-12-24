@@ -2,12 +2,12 @@
    Every selector starts with html.atlas (BUILD_SPEC_V2 §12). Ice (#86cbfe) is the only chrome accent:
    never mint/amber/violet/rose/orange here. No native CSS nesting. */
 
-html.atlas .a-btn{font:600 10.5px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--mute);background:rgba(10,1,24,.5);border:1px solid var(--line);border-radius:3px;padding:9px 11px;min-height:38px;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+html.atlas .a-btn{font:600 12px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--mute);background:rgba(10,1,24,.5);border:1px solid var(--line);border-radius:3px;padding:9px 11px;min-height:38px;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap}
 html.atlas .a-btn:hover{color:var(--ink);border-color:rgba(240,234,255,.4)}
 html.atlas .a-btn:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
 html.atlas .a-btn[aria-pressed="true"],html.atlas .a-btn.on{color:var(--ice);border-color:rgba(134,203,254,.5);background:rgba(134,203,254,.08)}
 html.atlas .atlas-topbar{display:flex;align-items:center;gap:6px;margin-left:auto}
-html.atlas .atlas-topbar #mute{font:600 10.5px/1 var(--mono);letter-spacing:.13em;padding:9px 11px;min-height:38px;border-radius:3px}
+html.atlas .atlas-topbar #mute{font:600 12px/1 var(--mono);letter-spacing:.13em;padding:9px 11px;min-height:38px;border-radius:3px}
 @media (max-aspect-ratio:115/100){html.atlas .atlas-topbar{display:none}}
 /* idle (§1.12): the desktop menu dims to .35 and stays findable; the phone dock instead fully hides
    (data-idle="hide", chrome.css's global rule) — it is one of the fixed chrome bands the ≤30% phone
@@ -20,11 +20,11 @@ html.atlas-idle .atlas-topbar[data-idle]:has(:focus-visible),html.atlas-idle #at
 html.atlas #atlas-dock{position:fixed;left:0;right:0;bottom:0;z-index:6;display:none;padding-bottom:env(safe-area-inset-bottom);background:linear-gradient(0deg,rgba(6,2,16,.92),rgba(6,2,16,.74));border-top:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 @media (max-aspect-ratio:115/100){html.atlas #atlas-dock{display:flex}}
 html.atlas #atlas-dock .d-row{display:flex;width:100%}
-html.atlas #atlas-dock button{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:44px;padding:4px 2px;background:none;border:0;color:var(--mute);font:500 11px/1 var(--mono);letter-spacing:.04em;text-transform:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html.atlas #atlas-dock button{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:44px;padding:4px 2px;background:none;border:0;color:var(--mute);font:500 12px/1 var(--mono);letter-spacing:.04em;text-transform:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 html.atlas #atlas-dock button .d-ic{font-size:16px;line-height:1;font-family:var(--mono)}
 html.atlas #atlas-dock button[aria-pressed="true"],html.atlas #atlas-dock button.on{color:var(--ice)}
 html.atlas #atlas-dock button:focus-visible{outline:2px solid var(--ice);outline-offset:-2px}
-html.atlas #atlas-dock #mute{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:44px;padding:4px 2px;background:none;border:0;font:500 11px/1 var(--mono);letter-spacing:.04em;text-transform:none;border-radius:0}
+html.atlas #atlas-dock #mute{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:44px;padding:4px 2px;background:none;border:0;font:500 12px/1 var(--mono);letter-spacing:.04em;text-transform:none;border-radius:0}
 html.atlas #atlas-dock #mute::before{content:"\266A";font-size:16px;display:block}
 html.atlas #atlas-dock #mute[aria-pressed="false"]{color:var(--ice)}
 html.atlas #atlas-dock #mute[aria-pressed="true"]{color:var(--mute)} /* CRIT6A: muted reads grey, as on #top (chrome.css W13); the generic pressed=ice rule above painted it ice */
@@ -38,7 +38,7 @@ html.atlas #atlas-dock .d-row>[data-a="play"] .d-ic{color:var(--ice)}
 /* CRIT6A: "♪ tap for sound" (panels.js syncMuteLabel) wrapped to 3 lines in a 48 px dock tab. under 760 px the tab shows
    one word like its neighbours: the text stays in the DOM (font-size 0) as the accessible name, ::after draws "sound" (ice)
    or "muted" (grey), with empty alt text so it is not read twice. the 44 px target is untouched */
-@media (max-width:759px){html.atlas #atlas-dock #mute{font-size:0;white-space:nowrap;gap:0}html.atlas #atlas-dock #mute::after{content:"sound";content:"sound"/"";margin-top:3px;font:500 11px/1 var(--mono);letter-spacing:.04em}html.atlas #atlas-dock #mute[aria-pressed="true"]::after{content:"muted";content:"muted"/""}}
+@media (max-width:759px){html.atlas #atlas-dock #mute{font-size:0;white-space:nowrap;gap:0}html.atlas #atlas-dock #mute::after{content:"sound";content:"sound"/"";margin-top:3px;font:500 12px/1 var(--mono);letter-spacing:.04em}html.atlas #atlas-dock #mute[aria-pressed="true"]::after{content:"muted";content:"muted"/""}}
 
 /* ------------------------------------------------------------------------------- dialogs (tours / settings / help) */
 /* one scroll container: the dialog is a flex column capped in height, the head never shrinks, the body takes
@@ -55,21 +55,21 @@ html.atlas dialog.atlas-panel::backdrop{background:rgba(4,0,10,.55)}
   html.atlas dialog.atlas-panel.atlas-panel-dock::backdrop{background:transparent}
 }
 html.atlas .a-pn-head{flex:none;display:flex;align-items:center;justify-content:space-between;padding:16px 18px 12px;border-bottom:1px solid var(--line);background:rgba(7,3,17,.9)}
-html.atlas .a-pn-title{font:600 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ice);margin:0}
-html.atlas .a-pn-close{font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);background:none;border:1px solid var(--line);border-radius:3px;padding:9px 12px;min-height:38px;cursor:pointer}
+html.atlas .a-pn-title{font:600 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ice);margin:0}
+html.atlas .a-pn-close{font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);background:none;border:1px solid var(--line);border-radius:3px;padding:9px 12px;min-height:38px;cursor:pointer}
 html.atlas .a-pn-close:hover{color:var(--ink)}
 html.atlas .a-pn-body{flex:1 1 auto;min-height:0;padding:14px 18px 20px;overflow:auto;overscroll-behavior:contain}
 html.atlas .a-pn-body[data-more]{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 44px),transparent)}
 html.atlas .a-pn-body dl{margin:0}
 html.atlas .a-pn-row{display:flex;gap:8px;margin:0 0 14px}
 html.atlas .a-seg{display:flex;gap:6px;flex-wrap:wrap}
-html.atlas .a-seg button{flex:1 1 0;font:600 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:3px;padding:10px 8px;min-height:40px;cursor:pointer}
+html.atlas .a-seg button{flex:1 1 0;font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:3px;padding:10px 8px;min-height:40px;cursor:pointer}
 html.atlas .a-seg button[aria-pressed="true"]{color:var(--ice);border-color:rgba(134,203,254,.55);background:rgba(134,203,254,.1)}
 html.atlas .a-seg button:focus-visible,html.atlas .a-pn-close:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
-html.atlas .a-lbl{font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
+html.atlas .a-lbl{font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
 html.atlas .a-pn-body > * + .a-lbl{margin-top:14px}
 html.atlas .a-toggle{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(189,166,255,.1);font:500 12.5px/1.3 var(--mono);color:var(--ink)}
-html.atlas .a-toggle button{font:600 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);background:none;border:1px solid var(--line);border-radius:999px;padding:7px 12px;min-height:32px;cursor:pointer}
+html.atlas .a-toggle button{font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);background:none;border:1px solid var(--line);border-radius:999px;padding:7px 12px;min-height:32px;cursor:pointer}
 html.atlas .a-toggle button[aria-pressed="true"]{color:var(--ice);border-color:rgba(134,203,254,.5)}
 
 /* tours panel: a crate of sleeves flipped by spine. the current one is pulled out of the stack */
@@ -81,8 +81,8 @@ html.atlas .a-tour-item:focus-visible{outline:2px solid var(--ice);outline-offse
 html.atlas .a-tour-item[aria-current="true"]{transform:translateX(-14px);border-left-color:var(--ice);background:rgba(134,203,254,.11);box-shadow:-10px 4px 22px rgba(0,0,0,.45);margin:5px 0;border-top-color:transparent;padding-bottom:13px}
 html.atlas .a-tour-item .a-t-name{grid-area:n;font:600 14px/1.3 var(--mono);color:var(--ink)}
 html.atlas .a-tour-item[aria-current="true"] .a-t-name{color:var(--ice)}
-html.atlas .a-tour-item .a-t-time{grid-area:t;font:500 11.5px/1 var(--mono);color:var(--mute);letter-spacing:.04em}
-html.atlas .a-tour-item .a-t-blurb{grid-area:b;display:block;font:400 11.5px/1.4 var(--mono);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.atlas .a-tour-item .a-t-time{grid-area:t;font:500 12px/1 var(--mono);color:var(--mute);letter-spacing:.04em}
+html.atlas .a-tour-item .a-t-blurb{grid-area:b;display:block;font:400 12px/1.4 var(--mono);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html.atlas .a-tour-item[aria-current="true"] .a-t-blurb,html.atlas .a-tour-item:focus-visible .a-t-blurb,html.atlas .a-tour-item:hover .a-t-blurb{white-space:normal;overflow:visible}
 html.atlas .a-tour-item.k-loop{margin-top:10px;border-top:1px dashed rgba(189,166,255,.22);background:none}
 html.atlas .a-tour-item.k-loop .a-t-name{font-weight:500;color:var(--mute)}
@@ -101,29 +101,29 @@ html.atlas .k-len:focus-visible{outline:2px solid var(--ice);outline-offset:-2px
 html.atlas .k-len[aria-checked="true"]{border-left-color:var(--ice);background:linear-gradient(90deg,rgba(134,203,254,.16),rgba(134,203,254,.02))}
 html.atlas .k-len-n{font:600 13.5px/1.25 var(--mono);color:var(--mute)}
 html.atlas .k-len[aria-checked="true"] .k-len-n{color:var(--ice)}
-html.atlas .k-len-t{font:500 11.5px/1 var(--mono);letter-spacing:.04em;color:var(--mute)}
+html.atlas .k-len-t{font:500 12px/1 var(--mono);letter-spacing:.04em;color:var(--mute)}
 html.atlas .a-tour-item.k-notes-link{grid-template-areas:"n";grid-template-columns:1fr;border-left-color:rgba(134,203,254,.35);min-height:46px}
 html.atlas .a-tour-item.k-notes-link .a-t-name{color:var(--ice);font-weight:500}
 html.atlas .a-pn-body>.k-notes-link{margin-top:14px}
 html.atlas .k-lead>.k-notes-link{margin:0 0 16px}
 html.atlas .n-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0 0 12px}
-html.atlas .n-tab{min-height:44px;padding:8px 4px;font:600 10.5px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);background:rgba(10,1,24,.5);border:1px solid var(--line);border-radius:3px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+html.atlas .n-tab{min-height:44px;padding:8px 4px;font:600 12px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);background:rgba(10,1,24,.5);border:1px solid var(--line);border-radius:3px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 html.atlas .n-tab:hover{color:var(--ink)}
 html.atlas .n-tab:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
 html.atlas .n-tab[aria-selected="true"]{color:var(--bg,#0a0118);background:var(--ice);border-color:var(--ice)}
 html.atlas .n-tab.n-lens:not([aria-selected="true"]){color:var(--ice);border-color:rgba(134,203,254,.5)}
-html.atlas .n-blurb{font:500 11.5px/1.45 var(--mono);color:var(--mute);margin:0 0 10px}
+html.atlas .n-blurb{font:500 12px/1.45 var(--mono);color:var(--mute);margin:0 0 10px}
 html.atlas .n-note{padding:12px 0 10px 12px;border-top:1px solid rgba(189,166,255,.14);border-left:2px solid transparent;transition:border-color .2s ease-out,background .2s ease-out}
 html.atlas .n-note.n-here{border-left-color:var(--ice);background:linear-gradient(90deg,rgba(134,203,254,.1),rgba(134,203,254,0))}
-html.atlas .n-at{font:600 10px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
+html.atlas .n-at{font:600 12px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
 html.atlas .n-at b{font-weight:600;color:var(--ice)}
 html.atlas .n-l{font:400 15px/1.45 var(--serif-voice,Georgia,serif);color:var(--ink);margin:0 0 6px;max-width:46ch}
-html.atlas .n-see{display:inline-flex;align-items:center;min-height:36px;padding:4px 0;margin-top:2px;background:none;border:0;font:600 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ice);cursor:pointer}
+html.atlas .n-see{display:inline-flex;align-items:center;min-height:36px;padding:4px 0;margin-top:2px;background:none;border:0;font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ice);cursor:pointer}
 html.atlas .n-see:hover{text-decoration:underline;text-underline-offset:3px}
 html.atlas .n-see:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
 html.atlas .n-act{margin-top:14px;gap:6px}
 /* the note chip: a small ice tab beside or above the caption (placed by panels.js), only while a lens has a line here */
-html.atlas .atlas-note{position:fixed;left:0;top:0;z-index:7;display:inline-flex;align-items:center;min-height:32px;padding:6px 11px;font:600 11px/1 var(--mono);letter-spacing:.08em;color:var(--ice);background:rgba(10,1,24,.78);border:1px solid rgba(134,203,254,.55);border-radius:3px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.4);-webkit-tap-highlight-color:transparent;transition:opacity .25s ease-out}
+html.atlas .atlas-note{position:fixed;left:0;top:0;z-index:7;display:inline-flex;align-items:center;min-height:32px;padding:6px 11px;font:600 12px/1 var(--mono);letter-spacing:.08em;color:var(--ice);background:rgba(10,1,24,.78);border:1px solid rgba(134,203,254,.55);border-radius:3px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.4);-webkit-tap-highlight-color:transparent;transition:opacity .25s ease-out}
 html.atlas .atlas-note[hidden]{display:none}
 html.atlas .atlas-note:hover{background:rgba(134,203,254,.14)}
 html.atlas .atlas-note:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
@@ -143,7 +143,7 @@ html.atlas .k-hit{fill:transparent;cursor:pointer}
 html.atlas .k-cap{fill:rgba(255,255,255,.045);stroke:rgba(240,234,255,.32);stroke-width:1.2}
 html.atlas .k-needle{transform-origin:40px 40px;transition:transform .2s cubic-bezier(.3,1.35,.5,1)}
 html.atlas .k-needle line{stroke:var(--ice);stroke-width:2.8;stroke-linecap:round}
-html.atlas .k-name{font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+html.atlas .k-name{font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 html.atlas .k-say{font:500 12.5px/1.3 var(--mono);color:var(--ink);min-height:2.6em}
 html.atlas .k-small .k-dial{width:60px;height:60px}
 html.atlas .k-small .k-say{min-height:0}
@@ -154,7 +154,7 @@ html.atlas .k-sw-rail{position:relative;width:52px;height:26px;border:1px solid 
 html.atlas .k-sw-knob{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:2px;background:var(--mute);transition:transform .16s ease-out,background .16s}
 html.atlas .k-sw[aria-checked="true"] .k-sw-rail{border-color:rgba(134,203,254,.6);background:rgba(134,203,254,.1)}
 html.atlas .k-sw[aria-checked="true"] .k-sw-knob{transform:translateX(26px);background:var(--ice)}
-html.atlas .k-sw-st{font:600 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+html.atlas .k-sw-st{font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 html.atlas .k-sw[aria-checked="true"] .k-sw-st{color:var(--ice)}
 html.atlas .k-sw-s{min-height:44px;font-size:12px}
 html.atlas .k-sw-s .k-sw-rail{width:38px;height:20px}
@@ -170,7 +170,7 @@ html.atlas .k-print-sw{display:flex;flex-direction:column;border-top:1px solid r
 /* help: the back cover */
 html.atlas .a-back-h{font:italic 400 19px/1.25 var(--serif-voice,Georgia,serif);color:var(--ink);margin:0 0 10px}
 html.atlas .a-back-p{font:italic 400 14.5px/1.55 var(--serif-voice,Georgia,serif);color:var(--ink);margin:0 0 12px}
-html.atlas .a-back-k{font:500 11.5px/1.7 var(--mono);color:var(--ice);margin:0 0 6px;letter-spacing:.01em}
+html.atlas .a-back-k{font:500 12px/1.7 var(--mono);color:var(--ice);margin:0 0 6px;letter-spacing:.01em}
 
 /* help */
 html.atlas .a-help-row{display:grid;grid-template-columns:6.4rem 1fr;gap:4px 12px;font:500 12px/1.4 var(--mono);padding:5px 0}
@@ -182,11 +182,11 @@ html.atlas .a-ckey-l{list-style:none;margin:0;padding:0;display:grid;grid-templa
 html.atlas .a-ckey-l li{display:flex;align-items:baseline;gap:8px;font:500 12px/1.4 var(--mono);color:var(--ink)}
 html.atlas .a-ckey-s{flex:0 0 9px;height:9px;border-radius:50%;background:var(--ice);transform:translateY(1px)}
 html.atlas .a-ckey-s.c-mint{background:var(--mint)}html.atlas .a-ckey-s.c-amber{background:var(--amber)}html.atlas .a-ckey-s.c-violet{background:var(--orchid)}html.atlas .a-ckey-s.c-rose{background:var(--rose)}
-html.atlas .a-ckey-f{font:400 11px/1.45 var(--mono);color:var(--mute);margin:8px 0 0}
+html.atlas .a-ckey-f{font:400 12px/1.45 var(--mono);color:var(--mute);margin:8px 0 0}
 html.atlas .a-back-k+.a-ckey{margin-top:12px}
 @media (forced-colors:active){html.atlas .a-ckey-s{forced-color-adjust:none}html.atlas .a-ckey{border-color:CanvasText}}
-html.atlas .a-help-note{font:400 11.5px/1.5 var(--mono);color:var(--mute);margin:6px 0 0;padding-top:10px;border-top:1px solid rgba(189,166,255,.12)}
-html.atlas .a-help-build{font:400 10.5px/1.4 var(--mono);color:var(--mute);margin:8px 0 0;letter-spacing:.02em}
+html.atlas .a-help-note{font:400 12px/1.5 var(--mono);color:var(--mute);margin:6px 0 0;padding-top:10px;border-top:1px solid rgba(189,166,255,.12)}
+html.atlas .a-help-build{font:400 12px/1.4 var(--mono);color:var(--mute);margin:8px 0 0;letter-spacing:.02em}
 
 /* touch screens and phone widths: every control here is a 44px target, the bar chrome.css's .ai-* controls already
    meet (VERIFY r3 P1: .a-btn/.a-pn-close 38px, .a-seg 40px, the on/off toggles 32px) */
@@ -234,8 +234,8 @@ html.atlas-idle.atlas-deck body #top::before{opacity:.35}
 html.atlas.atlas-deck #top>*{pointer-events:auto}
 html.atlas.atlas-deck #ai-topplay{order:0}
 html.atlas.atlas-deck #top #mute{white-space:nowrap}
-html.atlas.atlas-deck #top .brand{position:fixed;left:calc(clamp(18px,6vw,80px)*.4 - 1px);top:20px;writing-mode:vertical-rl;min-height:0;padding:0;font:400 11.5px/1 var(--mono);letter-spacing:.3em;color:var(--ink)}
-html.atlas.atlas-deck .ai-stop{position:fixed;left:calc(clamp(18px,6vw,80px)*.4);top:calc(var(--ai-top,76px) + 4px);writing-mode:vertical-rl;font:500 10.5px/1 var(--mono);letter-spacing:.24em;color:var(--mute)}
+html.atlas.atlas-deck #top .brand{position:fixed;left:calc(clamp(18px,6vw,80px)*.4 - 1px);top:20px;writing-mode:vertical-rl;min-height:0;padding:0;font:400 12px/1 var(--mono);letter-spacing:.3em;color:var(--ink)}
+html.atlas.atlas-deck .ai-stop{position:fixed;left:calc(clamp(18px,6vw,80px)*.4);top:calc(var(--ai-top,76px) + 4px);writing-mode:vertical-rl;font:500 12px/1 var(--mono);letter-spacing:.24em;color:var(--mute)}
 html.atlas-idle.atlas-deck .ai-stop{opacity:.5;transition:opacity 1s ease-in}
 html.atlas.atlas-deck #top .as-bar{margin:0;width:150px;height:30px}
 html.atlas.atlas-deck .atlas-topbar{margin-left:0;flex:1 1 auto;min-width:0;gap:2px}
@@ -247,7 +247,7 @@ html.atlas.atlas-deck #top .a-dk[data-a]{font-size:14px;padding:0 7px}
 html.atlas.atlas-deck .atlas-topbar .a-dk{display:inline-flex;align-items:center}
 html.atlas.atlas-deck .a-tracks{display:flex;align-items:center;flex:1 1 auto;min-width:0;overflow:hidden;position:relative;margin:0 10px 0 0;padding:0;list-style:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
 @media (max-width:1279px){html.atlas.atlas-deck .a-xf-l{display:none}html.atlas.atlas-deck #top .as-bar{width:120px}}
-html.atlas #top .a-tracks button{font:500 11px/1 var(--mono);letter-spacing:.04em;color:var(--mute);background:none;border:0;padding:0 4px;height:32px;min-height:32px;cursor:pointer;white-space:nowrap}
+html.atlas #top .a-tracks button{font:500 12px/1 var(--mono);letter-spacing:.04em;color:var(--mute);background:none;border:0;padding:0 4px;height:32px;min-height:32px;cursor:pointer;white-space:nowrap}
 html.atlas #top .a-tracks b{font-weight:500}
 html.atlas #top .a-tracks .a-rec{flex:none;max-width:18ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:8px;font:italic 400 13.5px/1 var(--serif-voice);letter-spacing:0;text-transform:none;color:var(--ink)}
 html.atlas.atlas-deck #atlas-info #ai-tourchip{display:none} /* only the tour chip: #uf-chip (how to read) shares the class and must stay */
@@ -257,7 +257,7 @@ html.atlas #top .a-tracks .on span{display:inline;color:var(--ink)}
 html.atlas #top .a-tracks .nx b{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
 html.atlas #top .a-tracks button:hover{color:var(--ink)}
 html.atlas #top .a-tracks button:focus-visible,html.atlas #top .a-xf button:focus-visible{outline:2px solid var(--ice);outline-offset:-2px}
-html.atlas.atlas-deck .a-xf{margin:0 8px;font:400 10.5px/1 var(--mono);letter-spacing:.06em;color:var(--mute)}
+html.atlas.atlas-deck .a-xf{margin:0 8px;font:400 12px/1 var(--mono);letter-spacing:.06em;color:var(--mute)}
 html.atlas .a-xf-l{margin-right:6px}
 html.atlas .a-xf-v{margin-left:6px;min-width:5ch;color:var(--ice)}
 html.atlas #top .a-xf button{position:relative;width:24px;height:32px;min-height:32px;padding:0;background:none;border:0;cursor:pointer}
@@ -303,7 +303,7 @@ html.atlas.atlas-plain .as-bar{display:none} /* R21: find an artist is a press i
 html.atlas.atlas-plain section[data-room="universe"] .uv-angles{display:none!important} /* sky / links / threads / day: the tour turns them */
 /* the bar, held sideways without the deck (a tablet, a small laptop window): previous, play, next and the counter show there too */
 html.atlas.atlas-plain:not(.atlas-deck) .atlas-topbar .a-dk{display:inline-flex;align-items:center}
-html.atlas.atlas-plain:not(.atlas-deck) #top .a-count{display:inline-flex;align-items:center;flex:none;font:600 11px/1 var(--mono);letter-spacing:.06em;color:var(--ice);white-space:nowrap}
+html.atlas.atlas-plain:not(.atlas-deck) #top .a-count{display:inline-flex;align-items:center;flex:none;font:600 12px/1 var(--mono);letter-spacing:.06em;color:var(--ice);white-space:nowrap}
 html.atlas.atlas-plain .atlas-topbar :is(#ai-topplay,#mute){order:0}
 html.atlas.atlas-plain .atlas-topbar .a-lift[aria-pressed="true"]{color:var(--mint);border-color:rgba(125,255,201,.45)} /* mint: i tapped */
 /* the deck: the counter at the left, previous / play / next in the middle, sound and about at the right */
@@ -316,11 +316,11 @@ html.atlas.atlas-plain.atlas-deck #top #mute{min-width:calc(10ch + .6em + 20px)}
 html.atlas.atlas-plain #top .brand{text-transform:none;letter-spacing:.06em}
 html.atlas.atlas-plain:not(.atlas-deck) #top#top .brand{margin-top:-4px;margin-bottom:-8px}
 html.atlas.atlas-plain.atlas-deck #top .brand{writing-mode:horizontal-tb;left:clamp(18px,6vw,80px);top:18px;min-height:32px;padding:0;font:400 13px/1 var(--mono);letter-spacing:.06em;color:var(--ink)}
-@media (min-aspect-ratio:115/100) and (max-height:480px) and (max-width:760px){html.atlas.atlas-plain:not(.atlas-deck) #top .brand{font-size:11px;letter-spacing:.02em}}
+@media (min-aspect-ratio:115/100) and (max-height:480px) and (max-width:760px){html.atlas.atlas-plain:not(.atlas-deck) #top .brand{font-size:max(12px,11px);letter-spacing:.02em}}
 /* the phone dock (R21): previous · play · next · sound · about, every one 44 px tall */
 html.atlas.atlas-plain #atlas-dock .d-row>:is([data-a="prev"],[data-a="next"]){flex-grow:.8}
 html.atlas.atlas-plain #atlas-dock .d-row>:is([data-a="play"],[data-a="next"],.d-about),html.atlas.atlas-plain #atlas-dock #mute{min-width:44px} /* the short keys stay a thumb wide on a 320px phone too (next measured 40 there) */
-@media (max-width:359px){html.atlas.atlas-plain #atlas-dock button{font-size:10px;letter-spacing:0}}
+@media (max-width:359px){html.atlas.atlas-plain #atlas-dock button{font-size:max(12px,10px);letter-spacing:0}}
 html.atlas.atlas-plain #atlas-dock .d-about .d-w{white-space:normal;text-align:center;line-height:1.25}
 /* the chip's one word in the dock (data-w from setChip): music, mute or unmute; the button's own text stays its name */
 @media (max-width:759px){html.atlas.atlas-plain #atlas-dock #mute::after{content:attr(data-w);content:attr(data-w)/""}}
@@ -331,7 +331,7 @@ html.atlas.atlas-plain #label .lb-lead+.lb-body{padding-top:10px}
 html.atlas.atlas-plain #label .lb-h{margin:0 0 12px;font:italic 500 28px/1.1 var(--serif);letter-spacing:-.01em;color:var(--ink)}
 html.atlas.atlas-plain #label .lb-lead p{margin:0 0 10px;font:400 14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
 html.atlas.atlas-plain #label .lb-lead .lb-1{font-size:16px}
-html.atlas.atlas-plain #label .lb-lead .lb-sec{margin:22px 0 0;padding-top:14px;border-top:1px solid var(--line);font:600 11px/1 var(--mono);letter-spacing:.08em;color:var(--mute)}
+html.atlas.atlas-plain #label .lb-lead .lb-sec{margin:22px 0 0;padding-top:14px;border-top:1px solid var(--line);font:600 12px/1 var(--mono);letter-spacing:.08em;color:var(--mute)}
 html.atlas.atlas-plain #label .lb-about{padding:0 32px 26px}
 html.atlas.atlas-plain #label .lb-acts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 html.atlas.atlas-plain #label .lb-a{min-height:44px;padding:0 14px;font:500 12px/1 var(--mono);letter-spacing:.04em;text-transform:none;color:var(--ink);background:rgba(134,203,254,.06);border:1px solid var(--line);border-radius:6px;cursor:pointer}
@@ -346,7 +346,7 @@ html.atlas.atlas-plain #label .lb-up{display:none}
 /* R21: what the bar gave up (find an artist, only songs i chose, the soundtrack), under the headline, and how this works */
 html.atlas.atlas-plain #label .lb-lead .lb-tools{margin:16px 0 0}
 html.atlas.atlas-plain #label .lb-find{display:inline-flex;align-items:center;gap:8px}
-html.atlas.atlas-plain #label .lb-kbd{font:600 10px/1 var(--mono);color:var(--mute);border:1px solid var(--line);border-radius:2px;padding:2px 5px}
+html.atlas.atlas-plain #label .lb-kbd{font:600 12px/1 var(--mono);color:var(--mute);border:1px solid var(--line);border-radius:2px;padding:2px 5px}
 html.atlas.atlas-plain #label .lb-a[aria-pressed="true"]{color:var(--mint);border-color:rgba(125,255,201,.45);background:rgba(125,255,201,.06)} /* mint: i tapped */
 html.atlas.atlas-plain :is(#label,#atlas-help) .lb-lines{margin:10px 0 0;padding:0 0 0 1.1em;font:400 13.5px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
 html.atlas.atlas-plain :is(#label,#atlas-help) .lb-lines li{margin:0 0 5px}

@@ -182,7 +182,7 @@ legendLabel: 'genre families: tap one to pick it out',
   rampUp: 'the first stretch is the export warming up, not me.', /* R5_PLAN R2: about 880 of the 2,439 days are near-black export ramp-up (universe_days_index.json); the day replay sounds only once this line has shown */
 };
 const CSS = `
-html.atlas section[data-room="universe"] .uv-dock{position:absolute;z-index:1;display:flex;flex-direction:column;gap:6px;padding:0;background:none;border:0;border-radius:0;font:500 11px/1.4 var(--mono);color:var(--mute);box-sizing:border-box;pointer-events:auto}
+html.atlas section[data-room="universe"] .uv-dock{position:absolute;z-index:1;display:flex;flex-direction:column;gap:6px;padding:0;background:none;border:0;border-radius:0;font:500 12px/1.4 var(--mono);color:var(--mute);box-sizing:border-box;pointer-events:auto}
 /* the wide screen's dock (R2_VERIFY_2 beauty P2-8): one borderless row of chips at the stage's foot, each chip its own
    dark glass (--panel), and the view's one placard line under it as its caption, out of the dock's own box;
    the rest of the placard reads in "more" */
@@ -192,12 +192,12 @@ html.atlas section[data-room="universe"] .uv-dock.float .uv-k,html.atlas section
 html.atlas section[data-room="universe"] .uv-dock.float.tight .uv-top{column-gap:10px}
 html.atlas section[data-room="universe"] .uv-dock.float.tight .uv-k{display:none}
 html.atlas section[data-room="universe"] .uv-dock.float.tight .uv-b{padding-left:7px;padding-right:7px;letter-spacing:.1em}
-html.atlas section[data-room="universe"] .uv-line{margin:0;font:400 10px/1.45 var(--mono);color:rgba(190,182,214,.92);text-shadow:0 0 3px #0a0118,0 0 6px #0a0118,0 0 10px #0a0118}
+html.atlas section[data-room="universe"] .uv-line{margin:0;font:400 12px/1.45 var(--mono);color:rgba(190,182,214,.92);text-shadow:0 0 3px #0a0118,0 0 6px #0a0118,0 0 10px #0a0118}
 html.atlas section[data-room="universe"] .uv-line[hidden]{display:none}
-html.atlas section[data-room="universe"] .uv-dock.float .uv-line{position:absolute;left:0;top:calc(100% + 7px);width:max-content;max-width:var(--uv-linew,760px);font-size:9.5px;pointer-events:none}
-html.atlas section[data-room="universe"] .uv-dock.inwall .uv-line{font-size:10.5px;color:rgba(164,155,189,.92);text-shadow:none}
+html.atlas section[data-room="universe"] .uv-dock.float .uv-line{position:absolute;left:0;top:calc(100% + 7px);width:max-content;max-width:var(--uv-linew,760px);font-size:max(12px,9.5px);pointer-events:none}
+html.atlas section[data-room="universe"] .uv-dock.inwall .uv-line{font-size:max(12px,10.5px);color:rgba(164,155,189,.92);text-shadow:none}
 /* the rest of the view's placard (fog, the grey of both arms) waits in the wall column for "more", like the wall's dim lines */
-html.atlas section[data-room="universe"] .wall .uv-plac{margin:10px 0 0;padding:1px 0 1px 10px;border-left:1px solid rgba(134,203,254,.2);max-width:34rem;font:400 10.5px/1.5 var(--mono)}
+html.atlas section[data-room="universe"] .wall .uv-plac{margin:10px 0 0;padding:1px 0 1px 10px;border-left:1px solid rgba(134,203,254,.2);max-width:34rem;font:400 12px/1.5 var(--mono)}
 html.atlas.ai-less section[data-room="universe"].is-active .wall .uv-plac{display:none}
 html.atlas section[data-room="universe"] .uv-dock.inwall{position:static;transform:none;width:auto;margin:10px 0 12px;padding:8px 0 4px;background:none;border:0;border-top:1px solid rgba(134,203,254,.14);border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none}
 html.atlas section[data-room="universe"] .uv-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
@@ -208,52 +208,52 @@ html.atlas section[data-room="universe"] .uv-top{gap:6px 14px}
 html.atlas section[data-room="universe"] .uv-angles{gap:4px}
 html.atlas section[data-room="universe"] .uv-dock:not(.inwall) .uv-arms,html.atlas section[data-room="universe"] .uv-dock:not(.inwall) .uv-dayctl{margin-left:auto}
 html.atlas section[data-room="universe"] .uv-row[hidden],html.atlas section[data-room="universe"] .uv-day[hidden],html.atlas section[data-room="universe"] .uv-plac[hidden]{display:none}
-html.atlas section[data-room="universe"] .uv-k{font:600 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:rgba(164,155,189,.72);margin-right:2px}
-html.atlas section[data-room="universe"] .uv-b{font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);background:rgba(10,1,24,.35);border:1px solid rgba(134,203,254,.22);border-radius:2px;padding:7px 9px;min-height:30px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:color .2s,border-color .2s,background .2s}
+html.atlas section[data-room="universe"] .uv-k{font:600 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:rgba(164,155,189,.72);margin-right:2px}
+html.atlas section[data-room="universe"] .uv-b{font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);background:rgba(10,1,24,.35);border:1px solid rgba(134,203,254,.22);border-radius:2px;padding:7px 9px;min-height:30px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:color .2s,border-color .2s,background .2s}
 html.atlas section[data-room="universe"] .uv-b:hover{color:var(--ink);border-color:rgba(134,203,254,.5)}
 html.atlas section[data-room="universe"] .uv-b[aria-pressed="true"],html.atlas section[data-room="universe"] .uv-b[aria-checked="true"]{color:var(--ice);border-color:rgba(134,203,254,.7);background:rgba(134,203,254,.1)}
 html.atlas section[data-room="universe"] .uv-b:focus-visible,html.atlas section[data-room="universe"] .uv-date:focus-visible,html.atlas section[data-room="universe"] .uv-range:focus-visible,html.atlas section[data-room="universe"] .uv-lb:focus-visible,html.atlas section[data-room="universe"] .uv-more summary:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
 html.atlas section[data-room="universe"] .uv-sw{display:block;width:14px;height:3px;border-radius:2px;flex:none}
-html.atlas section[data-room="universe"] .uv-plac{margin:0;max-width:62ch;font:400 10.5px/1.45 var(--mono);color:rgba(164,155,189,.86)}
+html.atlas section[data-room="universe"] .uv-plac{margin:0;max-width:62ch;font:400 12px/1.45 var(--mono);color:rgba(164,155,189,.86)}
 html.atlas section[data-room="universe"] .uv-plac b{font-weight:500;color:var(--mute)}
 html.atlas section[data-room="universe"] .uv-day{display:flex;flex-direction:column;gap:6px}
 html.atlas section[data-room="universe"] .uv-date{width:calc(10ch + 20px);font:500 12px/1 var(--mono);letter-spacing:.04em;color:var(--ice);background:rgba(10,1,24,.5);border:1px solid rgba(134,203,254,.3);border-radius:2px;padding:7px 6px;min-height:30px;box-sizing:border-box;text-align:center;font-variant-numeric:tabular-nums}
 html.atlas section[data-room="universe"] .uv-date.bad{border-color:rgba(164,155,189,.7);color:var(--mute)}
 html.atlas section[data-room="universe"] .uv-dock:not(.inwall) .uv-dayn{display:none}
-html.atlas section[data-room="universe"] .uv-dayn{font:500 11px/1 var(--mono);color:var(--ice);font-variant-numeric:tabular-nums;margin-left:4px}
+html.atlas section[data-room="universe"] .uv-dayn{font:500 12px/1 var(--mono);color:var(--ice);font-variant-numeric:tabular-nums;margin-left:4px}
 html.atlas section[data-room="universe"] .uv-range{-webkit-appearance:none;appearance:none;width:100%;height:22px;margin:0;background:none;cursor:pointer;touch-action:pan-y}
 html.atlas section[data-room="universe"] .uv-range::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,rgba(134,203,254,.5),rgba(134,203,254,.18))}
 html.atlas section[data-room="universe"] .uv-range::-moz-range-track{height:2px;background:linear-gradient(90deg,rgba(134,203,254,.5),rgba(134,203,254,.18))}
 html.atlas section[data-room="universe"] .uv-range::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-6px;border-radius:50%;background:#0a0118;border:2px solid var(--ice);box-shadow:0 0 10px rgba(134,203,254,.5)}
 html.atlas section[data-room="universe"] .uv-range::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#0a0118;border:2px solid var(--ice);box-shadow:0 0 10px rgba(134,203,254,.5)}
-html.atlas section[data-room="universe"] .uv-norec{margin:0;font:500 11px/1.4 var(--mono);color:var(--ink)}
+html.atlas section[data-room="universe"] .uv-norec{margin:0;font:500 12px/1.4 var(--mono);color:var(--ink)}
 html.atlas section[data-room="universe"] .uv-norec[hidden]{display:none}
-html.atlas section[data-room="universe"] .uv-tb{margin:0;font:400 9.5px/1.4 var(--mono);color:rgba(164,155,189,.62)}
-html.atlas section[data-room="universe"] .uv-chipline{font:500 11px/1.45 var(--mono);color:var(--ice);opacity:.85;margin:10px 0 0;max-width:34rem}
+html.atlas section[data-room="universe"] .uv-tb{margin:0;font:400 12px/1.4 var(--mono);color:rgba(164,155,189,.62)}
+html.atlas section[data-room="universe"] .uv-chipline{font:500 12px/1.45 var(--mono);color:var(--ice);opacity:.85;margin:10px 0 0;max-width:34rem}
 html.atlas section[data-room="universe"] .uv-legend{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 0;max-width:34rem}
-html.atlas section[data-room="universe"] .uv-legend .uv-b{font-size:9px;letter-spacing:.08em;padding:5px 7px;min-height:26px;gap:6px}
+html.atlas section[data-room="universe"] .uv-legend .uv-b{font-size:max(12px,9px);letter-spacing:.08em;padding:5px 7px;min-height:26px;gap:6px}
 html.atlas section[data-room="universe"] .uv-legend .uv-b i{display:block;width:8px;height:8px;border-radius:1px;flex:none}
 html.atlas section[data-room="universe"] .uv-famact{margin:7px 0 0}
 html.atlas section[data-room="universe"] .uv-famact[hidden]{display:none}
 html.atlas section[data-room="universe"] .uv-more{margin:8px 0 0}
 html.atlas section[data-room="universe"] .uv-more[hidden]{display:none}
-html.atlas section[data-room="universe"] .uv-more summary{font:600 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);cursor:pointer;padding:10px 0 6px;width:max-content}
+html.atlas section[data-room="universe"] .uv-more summary{font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);cursor:pointer;padding:10px 0 6px;width:max-content}
 html.atlas section[data-room="universe"] .uv-lb{max-height:13.5em;overflow-y:auto;overscroll-behavior:contain;margin:4px 0 0;padding:2px 0;border-left:1px solid rgba(134,203,254,.2);scrollbar-width:thin}
-html.atlas section[data-room="universe"] .uv-lb div{font:500 11px/1.3 var(--mono);color:var(--mute);padding:5px 10px;cursor:pointer;display:flex;gap:10px;justify-content:space-between}
+html.atlas section[data-room="universe"] .uv-lb div{font:500 12px/1.3 var(--mono);color:var(--mute);padding:5px 10px;cursor:pointer;display:flex;gap:10px;justify-content:space-between}
 html.atlas section[data-room="universe"] .uv-lb div span{color:rgba(164,155,189,.6);font-variant-numeric:tabular-nums}
 html.atlas section[data-room="universe"] .uv-lb div:hover,html.atlas section[data-room="universe"] .uv-lb div[aria-selected="true"]{color:var(--ice);background:rgba(134,203,254,.08)}
 html.atlas section[data-room="universe"] .uv-readout{margin:0 0 8px}
 html.atlas section[data-room="universe"] .uv-readout summary{padding:4px 0 6px}
 html.atlas section[data-room="universe"] .uv-rd{margin:2px 0 4px;padding:2px 0 2px 10px;border-left:1px solid rgba(134,203,254,.2);max-width:62ch}
-html.atlas section[data-room="universe"] .uv-rd p{margin:0 0 5px;font:400 10.5px/1.45 var(--mono);color:rgba(164,155,189,.9)}
-html.atlas section[data-room="universe"] .uv-sel{display:none;margin:6px 0 0;font:500 11px/1.4 var(--mono);color:var(--ice)}
+html.atlas section[data-room="universe"] .uv-rd p{margin:0 0 5px;font:400 12px/1.45 var(--mono);color:rgba(164,155,189,.9)}
+html.atlas section[data-room="universe"] .uv-sel{display:none;margin:6px 0 0;font:500 12px/1.4 var(--mono);color:var(--ice)}
 html.atlas section[data-room="universe"] .uv-sel:empty{display:none}
 html.atlas section[data-room="universe"] .uv-selrow{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
 html.atlas section[data-room="universe"] .uv-dock.inbar{gap:5px;padding:0;background:none;border:0;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none}
 html.atlas section[data-room="universe"] .uv-dock.inbar .uv-top{flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none}
 html.atlas section[data-room="universe"] .uv-dock.inbar .uv-top::-webkit-scrollbar{display:none}
 html.atlas section[data-room="universe"] .uv-dock.inbar .uv-angles,html.atlas section[data-room="universe"] .uv-dock.inbar .uv-arms,html.atlas section[data-room="universe"] .uv-dock.inbar .uv-arms>.uv-row,html.atlas section[data-room="universe"] .uv-dock.inbar .uv-dayctl{flex-wrap:nowrap;gap:3px;flex:none}
-html.atlas section[data-room="universe"] .uv-dock.inbar .uv-b{min-height:34px;padding:0 6px;font-size:9.5px;letter-spacing:.1em;gap:5px;background:rgba(10,1,24,.8)}
+html.atlas section[data-room="universe"] .uv-dock.inbar .uv-b{min-height:34px;padding:0 6px;font-size:max(12px,9.5px);letter-spacing:.1em;gap:5px;background:rgba(10,1,24,.8)}
 @media (pointer:coarse){html.atlas section[data-room="universe"] .uv-b{min-height:44px}html.atlas section[data-room="universe"] .uv-dock.inbar .uv-b{min-height:44px;min-width:44px}html.atlas section[data-room="universe"] .uv-legend .uv-b{min-height:44px}} /* touch targets (R2_REQUESTS_R3 #2) */
 @media (pointer:coarse){html.atlas:not([data-wall]) section[data-room="universe"] .uv-dock.inbar,html.atlas:not([data-wall]) section[data-room="universe"] .uv-dock.inbar :not(.uv-range){touch-action:pan-x}} /* R20 MOBILE: the browser takes only a sideways pan here (the chip row scrolls), so an upright flick on the bar reaches the page turn below */
 html.atlas section[data-room="universe"] .uv-dock.inbar .uv-angles .uv-b{flex:none;justify-content:center;padding:0 6px}
@@ -267,10 +267,10 @@ html.atlas section[data-room="universe"] .uv-dock.inbar .uv-date{min-height:32px
 html.atlas section[data-room="universe"] .uv-dock.inbar .uv-range{flex:1 1 auto;width:auto;min-width:60px}
 html.atlas section[data-room="universe"] .uv-dock.inbar .uv-dayn{display:inline;white-space:nowrap;margin:0;text-shadow:0 0 3px #0a0118,0 0 6px #0a0118}
 html.atlas section[data-room="universe"] .uv-note{display:flex;flex-direction:column;gap:3px}
-html.atlas section[data-room="universe"] .uv-note p{margin:0;max-width:none;font:400 9.5px/1.35 var(--mono);color:rgba(190,182,214,.95);text-shadow:0 0 3px #0a0118,0 0 6px #0a0118,0 0 10px #0a0118}
-html.atlas section[data-room="universe"] .uv-note .uv-sel{display:block;font:500 11px/1.35 var(--mono);color:var(--ice)}
+html.atlas section[data-room="universe"] .uv-note p{margin:0;max-width:none;font:400 12px/1.35 var(--mono);color:rgba(190,182,214,.95);text-shadow:0 0 3px #0a0118,0 0 6px #0a0118,0 0 10px #0a0118}
+html.atlas section[data-room="universe"] .uv-note .uv-sel{display:block;font:500 12px/1.35 var(--mono);color:var(--ice)}
 html.atlas section[data-room="universe"] .uv-note .uv-sel:empty{display:none}
-html.atlas section[data-room="universe"] .uv-note .uv-norec{font:500 11px/1.35 var(--mono);color:var(--ink)}
+html.atlas section[data-room="universe"] .uv-note .uv-norec{font:500 12px/1.35 var(--mono);color:var(--ink)}
 html.atlas section[data-room="universe"] .uv-note [hidden]{display:none}
 /* the coverage caveat (the export before february 2022) is about dates: it shows on the day view only (W44), and there it
    stays in view even in the compact card (the shell's "less" hides .say.dim; TIER_B §5.2, owner critic #10) */
@@ -289,12 +289,12 @@ html.atlas.atlas-idle section[data-room="universe"].is-active .uv-dock:not(.inwa
   html.atlas section[data-room="universe"] .uv-dock .uv-angles .uv-b{flex:1 1 0;justify-content:center;padding:8px 4px}
   html.atlas section[data-room="universe"] .uv-date{min-height:40px}
   html.atlas section[data-room="universe"] .uv-dock.inwall{gap:5px;margin:6px 0 8px}
-  html.atlas section[data-room="universe"] .uv-dock.inwall .uv-plac{font-size:10px;line-height:1.4}
-  html.atlas section[data-room="universe"] .uv-dock.inwall .uv-tb{font-size:9px}
+  html.atlas section[data-room="universe"] .uv-dock.inwall .uv-plac{font-size:max(12px,10px);line-height:1.4}
+  html.atlas section[data-room="universe"] .uv-dock.inwall .uv-tb{font-size:max(12px,9px)}
   /* the card keeps the sky in view: it scrolls in itself past this height instead of pushing the stage away */
   html.atlas section[data-room="universe"].is-active .wall{max-height:min(40vh,380px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 18px),transparent)}
   /* on the day view the coverage caveat stays visible on phones even while the card is compact (TIER_B §5.2, owner critic #10) */
-  html.atlas.ai-less section[data-room="universe"][data-uv-angle="day"].is-active .wall #universe-caveat{display:block;font-size:11px;line-height:1.4;margin:4px 0 0}
+  html.atlas.ai-less section[data-room="universe"][data-uv-angle="day"].is-active .wall #universe-caveat{display:block;font-size:max(12px,11px);line-height:1.4;margin:4px 0 0}
   html.atlas.ai-less section[data-room="universe"].is-active .wall .say:not(.dim){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   /* the headline stop keeps the most sky: the compact card is the kicker and the coverage caveat (the shell's kicker-only
      state, chrome.css ai-kick, for this stop always). the title stays for screen readers and "more" brings it back */

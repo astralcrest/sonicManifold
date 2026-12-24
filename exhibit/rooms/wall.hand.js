@@ -8,9 +8,9 @@ const CSS = '.wall-hand{position:absolute;left:0;top:0;width:0;height:0;transfor
   '.wall-hand>*{position:absolute;pointer-events:auto}' +
   '.wall-hand button{margin:0;padding:6px 0;border:0;background:none;text-align:left;font:12px/1.5 "JetBrains Mono",ui-monospace,Menlo,monospace;color:#d8d2ea;opacity:0;transition:opacity .6s ease;cursor:pointer;letter-spacing:.01em;visibility:hidden}' +
   '.wall-hand.on button{opacity:1;visibility:visible}.wall-hand.rm button{transition:none}' +
-  '.wall-hand b{font-weight:600;color:#21f6bc}.wall-hand i{display:block;font-style:normal;font-size:10.5px;color:rgba(216,210,234,.62);margin-top:3px}' +
+  '.wall-hand b{font-weight:600;color:#21f6bc}.wall-hand i{display:block;font-style:normal;font-size:max(12px,10.5px);color:rgba(216,210,234,.62);margin-top:3px}' +
   '.wall-hand button:focus-visible{outline:1.5px solid #86cbfe;outline-offset:4px}' +
-  '.wall-hand.ph button{font-size:10.5px;line-height:1.45;padding:0}.wall-hand.ph i{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}' +
+  '.wall-hand.ph button{font-size:max(12px,10.5px);line-height:1.45;padding:0}.wall-hand.ph i{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}' +
   '@media (forced-colors:active){.wall-hand b{color:CanvasText}}';
 const fmt = (v) => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 export default async function hand(W, ctx) {

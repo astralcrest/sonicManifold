@@ -3,14 +3,8 @@
   var COL = { press: '#21f6bc', shuffle: '#f5a623', queue: '#8b6fd6' }, GLY = { press: 'star', shuffle: 'diamond', queue: 'ring' }, INK = '#efe9ff', START = '#9a90b8', STEP = 2200, STEP_SOUND = 8000;
   var $ = function (id) { return document.getElementById(id); };
   var cv = $('cv'), ctx = cv.getContext('2d'), mapEl = $('map');
-  // the shared top key has no bent or start mark, so this wall adds its own two there, on the first screen
-  var keyEl = document.querySelector('#wk-strip .wk-keys');
-  // bent: ink, hollow square on a dashed line (a visitor's own change is ink, never a key color)
-  if (keyEl) [[INK, 'bent by you', 'a song your swap changed', '<path d="M1 16L19 4" stroke="' + INK + '" stroke-width="1.6" stroke-dasharray="3 3"/><rect x="5.5" y="5.5" width="9" height="9" fill="#06010f" stroke="' + INK + '" stroke-width="2"/>'], [START, 'first song', 'where the evening starts', '<circle cx="10" cy="10" r="5.5" fill="' + START + '"/>']].forEach(function (k) {
-    var li = document.createElement('li'); li.style.setProperty('--c', k[0]); li.title = k[2];
-    li.innerHTML = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">' + k[3] + '</svg>' + k[1]; keyEl.appendChild(li);
-  });
-  var M, H, PV = null, adj = [], ev = 0, step = 0, presses = [], bent = [], playing = true, listening = false, timer = null, resumeT = null;
+  if (window.WK && WK.legend) WK.legend({ items: ['press', 'auto', 'shuffle'], note: 'color of a mark = who picked the song', open: window.innerHeight < 760 ? false : undefined });
+  var M, H, PV = null, adj = [], ev = 0, step = 0, presses = [], bent = [], playing = true, listening = false, timer = null, resumeT = null, lastK = null;
   var aud = new Audio(); aud.preload = 'none'; aud.volume = 0.25; aud.onerror = function () {}; var lastA = -1, rep = 0;
   var W = 0, Ht = 0, OX = 0, OY = 0, SC = 1, dpr = 1, dots = null;
 
@@ -50,12 +44,13 @@
     return { m: c ? s / c / 1000 : 0, n: c };
   }
 
+  function bbox() { var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; M.xy.forEach(function (p) { if (p[0] < x0) x0 = p[0]; if (p[0] > x1) x1 = p[0]; if (p[1] < y0) y0 = p[1]; if (p[1] > y1) y1 = p[1]; }); return [x0, y0, x1, y1]; }
   function size() {
     dpr = Math.min(window.devicePixelRatio || 1, 3);
     W = mapEl.clientWidth; Ht = mapEl.clientHeight;
     cv.width = Math.round(W * dpr); cv.height = Math.round(Ht * dpr); cv.style.width = W + 'px'; cv.style.height = Ht + 'px';
-    var pad = 22, s = Math.min(W - 2 * pad, Ht - 2 * pad);
-    SC = s / 1000; OX = (W - s) / 2; OY = (Ht - s) / 2;
+    var pad = 28, bb = bbox(), bw = Math.max(1, bb[2] - bb[0]), bh = Math.max(1, bb[3] - bb[1]);
+    SC = Math.min((W - 2 * pad) / bw, (Ht - 2 * pad) / bh); OX = (W - bw * SC) / 2 - bb[0] * SC; OY = (Ht - bh * SC) / 2 - bb[1] * SC;
     dots = null; draw();
   }
   function px(i) { return [OX + M.xy[i][0] * SC, OY + M.xy[i][1] * SC]; }
@@ -81,7 +76,7 @@ function sqr(c, x, y, s, fill, kind) {
     if (!dots) buildDots();
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(dots, 0, 0);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var r = real(), n = r.length, sq = W < 500 ? 8 : 11, i, p, q, pts = [], bp = [];
+    var r = real(), n = r.length, sq = W < 500 ? 8 : 13, i, p, q, pts = [], bp = [];
     var any = presses.length > 0 && bent.length === n;
     for (i = 0; i < n; i++) { pts.push(px(r[i][0])); if (any) bp.push(px(bent[i])); }
     if (PK) { PK.ribbon(ctx, pts, '#bcd3ff', '#bcd3ff', 1.2, 0.22); PK.ribbon(ctx, pts.slice(0, step + 1), '#bcd3ff', '#bcd3ff', W < 500 ? 2 : 2.5, 0.95); }
@@ -109,32 +104,59 @@ function sqr(c, x, y, s, fill, kind) {
 
   function curAt(k) { return presses.length ? bent[k] : real()[k][0]; }
   function curArtist() { return presses.length ? bent[step] : real()[step][0]; }
+  function span(el, txt, cls) { var s = document.createElement('span'); s.textContent = txt; if (cls) s.className = cls; el.appendChild(s); return s; }
   function text() {
     var r = real(), a = curArtist(), t = r[step], title = presses.length && bent[step] !== t[0] ? '' : t[1];
-    var arm = bent[step] !== t[0] ? 'bent by you' : step === 0 ? 'the evening starts here' : ({ press: 'i pressed', shuffle: 'shuffle picked', queue: 'auto-play picked' })[t[2]];
+    // who picked this song, in that pick's key color; a swap that found nothing near to trade in says so
+    var arm = bent[step] !== t[0] ? ['picked by your swap', 'bent'] : step === 0 ? ['the first song, where the evening starts', ''] : presses.indexOf(step) >= 0 ? ['your swap found no other near song, so it stayed', 'bent'] : [({ press: 'picked by me (i pressed)', shuffle: 'picked by shuffle', queue: 'picked by auto-play' })[t[2]], t[2]];
     $('now').innerHTML = '';
-    var s = document.createElement('span'); s.textContent = (M.n[a] || '') + (title ? ' · ' + title : '') + ' (' + fam(a) + ')'; $('now').appendChild(s);
-    var sm = document.createElement('small'); var nx = step < r.length - 1 ? M.n[presses.length ? bent[step + 1] : r[step + 1][0]] : null; sm.textContent = 'step ' + (step + 1) + ' of ' + r.length + ': ' + (M.n[a] || '') + (nx ? ', then ' + nx : ', end of evening') + ' · ' + arm + (step > 0 && M.f[a] !== M.f[curAt(step - 1)] ? ' · a new family after ' + fam(curAt(step - 1)) : ''); $('now').appendChild(sm);
+    span($('now'), (M.n[a] || '') + (title ? ' · ' + title : '') + ' (' + fam(a) + ')');
+    var sm = document.createElement('small'), nx = step < r.length - 1 ? M.n[presses.length ? bent[step + 1] : r[step + 1][0]] : null;
+    span(sm, arm[0], arm[1] ? 'arm-' + arm[1] : '');
+    span(sm, ' · song ' + (step + 1) + ' of ' + r.length + (nx ? ' · coming up: ' + nx : ' · end of the evening'));
+    if (step > 0 && M.f[a] !== M.f[curAt(step - 1)]) span(sm, ' · a new family after ' + fam(curAt(step - 1)));
+    $('now').appendChild(sm);
     var y = yourBend(), v = $('verdict'); v.innerHTML = '';
-    if (y === null) $('bend').innerHTML = '<span class="c">no swaps yet. press swap next song.</span>'; else $('bend').textContent = y.n ? y.m.toFixed(2) : 'none';
-    function line(lab, val) { var d = document.createElement('div'); d.textContent = lab + ': ' + val; v.appendChild(d); }
-    line('your bend', y === null ? 'none yet' : y.n ? y.m.toFixed(2) + ' of the map, over the ' + (y.n === 1 ? 'song' : y.n + ' songs') + ' you changed' : 'none, no song changed');
+    var bd = $('bend');
+    if (y === null) { bd.textContent = 'none'; bd.className = 'big ink idle'; span(v, 'no swaps yet.'); var z0 = document.createElement('small'); z0.textContent = 'the evening is just as i played it.'; v.appendChild(z0); $('keylab').textContent = "how far your bent songs sit from the real ones, as a share of map width."; }
+    else {
+      bd.className = 'big ink'; $('keylab').textContent = "how far your bent songs sit from the real ones, as a share of map width.";
+      bd.textContent = !y.n ? 'none' : y.m < 0.005 ? '<1%' : Math.round(y.m * 100) + '%';
+      span(v, 'your ' + (presses.length === 1 ? 'swap' : presses.length + ' swaps') + ' bent ' + (y.n === 0 ? 'no songs' : y.n === 1 ? '1 song' : y.n + ' songs') + '.');
+      if (!y.n) { var z = document.createElement('small'); z.textContent = 'none means no song moved.'; v.appendChild(z); }
+      else if (y.m < 0.005) { var z2 = document.createElement('small'); z2.textContent = '<1% means too small to see on the map.'; v.appendChild(z2); }
+      if (lastK !== null && lastK < r.length) {
+        var was = M.n[r[lastK][0]] || '', now = M.n[bent[lastK]] || '', sl = document.createElement('small');
+        sl.textContent = bent[lastK] !== r[lastK][0] ? 'last swap: ' + was + ' became ' + now + '.' : 'last swap: no other near song was left, so ' + was + ' stayed.';
+        v.appendChild(sl);
+      }
+    }
     var cnt = { press: 0, shuffle: 0, queue: 0 }; r.forEach(function (x, k) { if (k) cnt[x[2]]++; });
-    $('ev').textContent = 'an evening in ' + H.ev[ev].s + ' · evening ' + (ev + 1) + ' of ' + H.ev.length + ' · ' + r.length + ' plays; after the first: i pressed ' + cnt.press + ', shuffle picked ' + cnt.shuffle + ', auto-play picked ' + cnt.queue + '.';
-    $('back').disabled = step === 0; var last = step >= r.length - 1; $('skip').textContent = last ? 'next evening' : 'swap next song'; $('fwd').disabled = last;
+    var e = $('ev'); e.textContent = '';
+    span(e, 'this evening: ', 'lead2'); span(e, 'evening ' + (ev + 1) + ' of ' + H.ev.length + ', in ' + H.ev[ev].s + '. ' + r.length + ' plays; after the first: ');
+    span(e, 'i pressed ' + cnt.press, 'arm-press'); span(e, ', '); span(e, 'shuffle picked ' + cnt.shuffle, 'arm-shuffle'); span(e, ', '); span(e, 'auto-play picked ' + cnt.queue, 'arm-queue'); span(e, '.');
+    var last = step >= r.length - 1;
+    $('back').disabled = step === 0; $('back').title = step === 0 ? 'you are on the first song' : 'step back one song by hand';
+    $('undo').hidden = presses.indexOf(step) < 0;
+    $('snd').textContent = listening ? (PV && PV[a] ? 'sound on: previewing this artist.' : 'sound on.') : 'sound off.';
+    // at the last song there is nothing left to swap: the same button plays the evening again and keeps your swaps
+    $('skip').textContent = last ? 'start this evening over' : 'swap next song'; $('fwd').disabled = last;
   }
 
   function hash() {
     if (!/kiosk=1/.test(location.search)) try { history.replaceState(null, '', '#e=' + ev + '&i=' + step + (presses.length ? '&p=' + presses.join(',') : '')); } catch (e) {}
   }
   function stopAudio() { try { aud.pause(); aud.removeAttribute('src'); } catch (e) {} }
+  function endListen() { listening = false; stopAudio(); lastA = -1; var b = $('hear'); b.setAttribute('aria-pressed', 'false'); b.textContent = 'play the evening'; }
+  // when the sound is turned off from outside this page (the front hushes it), the clip pauses: stop listening with it, so this button never says stop over silence
+  aud.addEventListener('pause', function () { if (listening && window.WK && WK.sound && !WK.sound()) { endListen(); render(); } });
   function syncAudio(force) {
-    if (!listening) return;
-    var a = curArtist(), p = PV && PV[a], n = $('now').lastChild;
-    if (!p) { stopAudio(); lastA = -1; n.textContent += ' · no preview of this artist, moving on'; return; }
+    if (!listening || !PV) return;
+    var a = curArtist(), p = PV[a], n = $('now').lastChild;
+    if (!p) { stopAudio(); lastA = -1; span(n, ' · no preview of this artist, moving on'); return; }
     if (!force && a === lastA && !aud.paused && !aud.ended) return;
     var again = a === lastA; rep = again ? rep + 1 : 0; lastA = a;
-    n.textContent += ' · ' + (again ? 'same artist as the last stop, so the clip starts ' + 6 * rep + ' seconds in' : 'playing a preview of this artist') + (window.WK && !WK.sound() ? ' · sound is off: tap the sound chip at the top' : '');
+    span(n, ' · ' + (again ? 'same artist again, so the clip starts ' + 6 * rep + ' s in' : 'playing a preview of this artist'));
     try {
       aud.src = p[1]; var off = 6 * rep;
       if (off) aud.addEventListener('loadedmetadata', function f() { aud.removeEventListener('loadedmetadata', f); try { aud.currentTime = Math.min(off, Math.max(0, (aud.duration || 30) - 8)); } catch (e) {} });
@@ -147,55 +169,72 @@ function sqr(c, x, y, s, fill, kind) {
   function tick() {
     clearTimeout(timer);
     if (!playing || document.hidden) return;
+    var end = step >= real().length - 1;
+    // the silent evening walks through once and stops on the last song; the main button then says start this evening over
     timer = setTimeout(function () {
-      if (step < real().length - 1) { step++; render(); tick(); } else { playing = false; if (listening) { stopAudio(); } }
-    }, stepTime());
+      if (step < real().length - 1) { step++; render(); tick(); }
+      else { playing = false; if (listening) { endListen(); render(); } }
+    }, end ? 2 * STEP : stepTime());
   }
   function poke() {
     return;
   }
 
-  function load(e, i, p) {
+  function load(e, i, p, k) {
     ev = e; step = Math.max(0, Math.min(i, real().length - 1)); presses = (p || []).filter(function (x) { return x >= 1 && x < real().length; });
+    lastK = k !== undefined && presses.indexOf(k) >= 0 ? k : null;
     compute(); playing = step < real().length - 1; render(); tick();
   }
   function doReset() {
     load(Math.floor(Math.random() * H.ev.length), 0, []);
   }
   $('skip').onclick = function () {
-    var n = real().length; if (step >= n - 1) { load((ev + 1) % H.ev.length, 0, []); return; }
-    clearTimeout(resumeT);
-    var k = step + 1; if (presses.indexOf(k) < 0) presses.push(k);
+    var n = real().length; clearTimeout(resumeT);
+    if (step >= n - 1) { load(ev, 0, presses.slice(), lastK); return; }
+    var k = step + 1; if (presses.indexOf(k) < 0) presses.push(k); lastK = k;
     presses.sort(function (a, b) { return a - b; }); compute(); step = k; playing = step < n - 1; render(); tick();
+  };
+  $('undo').onclick = function () {
+    var ix = presses.indexOf(step); if (ix < 0) return;
+    presses.splice(ix, 1); if (lastK === step) lastK = presses.length ? presses[presses.length - 1] : null; compute();
+    step--; playing = false; render(); clearTimeout(resumeT); resumeT = setTimeout(function () { if (step < real().length - 1) { playing = true; tick(); } }, 3000);
   };
   $('back').onclick = function () {
     if (step === 0) return;
-    var ix = presses.indexOf(step); if (ix >= 0) { presses.splice(ix, 1); compute(); }
     step--; playing = false; render(); clearTimeout(resumeT); resumeT = setTimeout(function () { if (step < real().length - 1) { playing = true; tick(); } }, 3000);
   };
   $('fwd').onclick = function () { if (step >= real().length - 1) return; clearTimeout(resumeT); step++; render(); if (listening) { playing = true; tick(); } };
   document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === 'ArrowRight') $('fwd').click(); else if (e.key === 'ArrowLeft') $('back').click(); else if (e.key === 's' || e.key === 'S') $('skip').click();
   });
-  var tip = document.createElement('div'); tip.className = 'wk-tip'; tip.hidden = true; mapEl.style.position = 'relative'; mapEl.appendChild(tip);
-  cv.addEventListener('pointermove', function (e) {
-    var b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, best = -1, bd = 196, i, p, d;
+  var tip = document.createElement('div'); tip.className = 'wk-tip'; tip.hidden = true; mapEl.appendChild(tip);
+  var tipT = 0;
+  function showTip(e) {
+    var b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, best = -1, bd = e.pointerType === 'touch' ? 900 : 196, i, p, d, near = false, r = real();
     for (i = 0; i < M.xy.length; i++) { p = px(i); d = (p[0] - x) * (p[0] - x) + (p[1] - y) * (p[1] - y); if (d < bd) { bd = d; best = i; } }
+    for (i = 0; i < r.length; i++) { p = px(r[i][0]); if (Math.hypot(p[0] - x, p[1] - y) < 16) { near = true; break; } }
+    cv.style.cursor = near ? 'pointer' : 'default';
     if (best < 0) { tip.hidden = true; return; }
     tip.innerHTML = '<b>' + String(M.n[best]).replace(/[&<>]/g, '') + '</b> · ' + fam(best);
-    tip.style.left = Math.max(0, Math.min(W - 200, x + 12)) + 'px'; tip.style.top = Math.max(0, y - 34) + 'px'; tip.hidden = false;
-  });
-  cv.addEventListener('pointerleave', function () { tip.hidden = true; });
+    tip.hidden = false; tip.style.left = Math.max(4, Math.min(W - tip.offsetWidth - 4, x + 12)) + 'px'; tip.style.top = Math.max(0, y - 34) + 'px';
+    clearTimeout(tipT); if (e.pointerType === 'touch') tipT = setTimeout(function () { tip.hidden = true; }, 1800);
+  }
+  cv.addEventListener('pointermove', function (e) { if (e.pointerType !== 'touch') showTip(e); });
+  cv.addEventListener('pointerdown', function (e) { if (e.pointerType === 'touch') showTip(e); });
+  cv.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') tip.hidden = true; });
   $('next').onclick = function () { clearTimeout(resumeT); load((ev + 1) % H.ev.length, 0, []); };
   $('reset').onclick = doReset;
-  $('hear').onclick = function () {
+  $('hear').onclick = function (e) {
     var b = $('hear');
-    if (listening) { listening = false; stopAudio(); lastA = -1; b.setAttribute('aria-pressed', 'false'); b.textContent = 'play the evening'; render(); return; }
+    // the top play button presses this one when nothing is sounding; between two clips that means keep going, not stop
+    if (listening && e && !e.isTrusted && (aud.paused || aud.ended)) { lastA = -1; render(); if (!playing && step < real().length - 1) { playing = true; tick(); } return; }
+    if (listening) { endListen(); render(); return; }
     listening = true; b.setAttribute('aria-pressed', 'true'); b.textContent = 'stop the sound'; clearTimeout(resumeT);
     if (step >= real().length - 1) step = 0;
     playing = true; lastA = -1;
     if (PV) { render(); tick(); }
-    else { $('now').lastChild.textContent += ' · loading previews'; fetch('../loop/data/pv.json').then(function (r) { return r.json(); }).then(function (j) { PV = j.a; render(); tick(); }).catch(function () { PV = {}; render(); }); }
+    else { span($('now').lastChild, ' · loading previews'); fetch('../loop/data/pv.json').then(function (r) { return r.json(); }).then(function (j) { PV = j.a; render(); tick(); }).catch(function () { PV = {}; render(); }); }
   };
   cv.addEventListener('pointerdown', function (e) {
     var b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top, r = real(), best = -1, bd = 16, i, p, d;
@@ -204,9 +243,9 @@ function sqr(c, x, y, s, fill, kind) {
     clearTimeout(resumeT); step = best; playing = listening; lastA = -1; render(); if (listening) tick();
     else resumeT = setTimeout(function () { if (step < real().length - 1) { playing = true; tick(); } }, 3000);
   });
-  document.addEventListener('visibilitychange', function () { if (document.hidden) { clearTimeout(timer); stopAudio(); } else { if (listening) syncAudio(); tick(); } });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) { clearTimeout(timer); stopAudio(); lastA = -1; } else { if (listening) syncAudio(); tick(); } });
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(size, 120); });
-
+  if (window.WK && WK.primary) WK.primary('#hear');
   Promise.all([fetch('data/map.json').then(function (r) { return r.json(); }), fetch('data/night.json').then(function (r) { return r.json(); })]).then(function (a) {
     M = a[0]; H = a[1];
     M.e.forEach(function (e) { (adj[e[0]] = adj[e[0]] || []).push(e[1]); });

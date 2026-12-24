@@ -15,16 +15,19 @@ const ANGLES = [{ id: 'rain', name: 'the rain' }, { id: 'guess', name: 'who play
 const CSS = `@ .ar-hud{font:400 12px/1.45 var(--mono);color:var(--ink);--b:rgba(134,203,254,.28);position:absolute;transform:translateY(-100%);box-sizing:border-box;padding:8px 10px;background:rgba(10,1,24,.82);border:1px solid var(--b);border-radius:12px;backdrop-filter:blur(5px)}
 @ .ar-line{margin:0 2px 6px;min-height:4.4em}
 @ .ar-line b{font-weight:600;color:var(--ice)}
-@ .ar-line small{display:block;font-size:10.5px;color:var(--mute)}
+@ .ar-line small{display:block;font-size:max(12px,10.5px);color:var(--mute)}
 @ .ar-row{display:flex;align-items:center;gap:6px;margin:0 0 6px;position:relative}
-@ .ar-hud button{font:600 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);background:rgba(134,203,254,.06);border:1px solid var(--b);border-radius:999px;padding:0 11px;min-height:44px;min-width:44px;cursor:pointer;white-space:nowrap}
+@ .ar-hud button{font:600 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);background:rgba(134,203,254,.06);border:1px solid var(--b);border-radius:999px;padding:0 11px;min-height:44px;min-width:44px;cursor:pointer;white-space:nowrap}
 @ .ar-hud button:hover,@ .ar-hud [aria-pressed=true]{color:var(--ink);border-color:var(--ice)}
 @ .ar-hud [aria-pressed=true]{background:rgba(134,203,254,.18)}
 @ .ar-hud button:disabled{opacity:.38}
 @ .ar-hud :focus-visible{outline:2px solid var(--ice);outline-offset:2px}
 @ .ar-hud button.ar-ok{opacity:1;color:#0a0118;background:var(--ice);border-color:var(--ice)}
 @ .ar-hud button.ar-no{opacity:1;color:#8a8398;border-color:#5a5468;background:rgba(138,131,152,.12)}
-@ .ar-sc{flex:1 1 auto;min-width:60px;height:44px;margin:0;accent-color:#86cbfe}
+@ .ar-scw{flex:1 1 auto;min-width:60px;display:flex;flex-direction:column}
+@ .ar-scw[hidden]{display:none}
+@ .ar-sc{flex:none;width:100%;min-width:0;height:44px;margin:0;accent-color:#86cbfe}
+@ .ar-ends{display:flex;justify-content:space-between;gap:8px;margin-top:-8px;font:500 12px/1.2 var(--mono);color:var(--mute);pointer-events:none}
 @ .ar-q{flex:1 1 auto;min-width:0;box-sizing:border-box;height:44px;font:13px/1 var(--mono);color:inherit;background:rgba(10,1,24,.9);border:1px solid var(--b);border-radius:999px;padding:0 14px}
 @ .ar-q::placeholder{color:var(--mute)}
 @ .ar-ls{position:absolute;left:0;right:0;bottom:calc(100% + 4px);margin:0;padding:4px;list-style:none;background:rgba(10,1,24,.96);border:1px solid var(--b);border-radius:10px;z-index:2;max-height:240px;overflow:auto}
@@ -35,9 +38,9 @@ const CSS = `@ .ar-hud{font:400 12px/1.45 var(--mono);color:var(--ink);--b:rgba(
 @ .ar-pt .post{margin:0;flex:0 1 auto;min-width:0;max-width:62%}
 @ .ar-pt .post-btn{max-width:100%;min-height:44px;padding:0 14px}
 @ .ar-pt .post-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@ .ar-pt .post-note{order:1;flex:1 1 0;margin:0;font-size:10px;line-height:1.3}
-@ .ar-hint{margin:0 2px;font-size:10.5px;line-height:1.35;color:var(--mute)}
-@ .cmp .ar-line{font-size:11px;line-height:1.38;margin-bottom:4px;min-height:5.6em}
+@ .ar-pt .post-note{order:1;flex:1 1 0;margin:0;font-size:max(12px,10px);line-height:1.3}
+@ .ar-hint{margin:0 2px;font-size:max(12px,10.5px);line-height:1.35;color:var(--mute)}
+@ .cmp .ar-line{font-size:max(12px,11px);line-height:1.38;margin-bottom:4px;min-height:5.6em}
 @ .cmp button{padding:0 8px;letter-spacing:.02em}
 @ .side{overflow:auto}
 @ .side .ar-row{flex-wrap:wrap}
@@ -79,9 +82,10 @@ buildUI(root) {
  this.line = hud.appendChild(el('p', 'ar-line'));
  const btn = (r, txt, f, aria) => { const b = r.appendChild(el('button', '', txt)); b.type = 'button'; if (aria) at(b, 'aria-label', aria); b.addEventListener('click', () => { this.halt(); f(); }); return b; };
  const r1 = row(), r2 = row();
- this.bPlay = btn(r1, '❚❚', () => this.toggle(), 'pause the rain');
- const sc = this.sc = at(r1.appendChild(el('input', 'ar-sc')), 'type', 'range');
+ this.bPlay = btn(r1, '❚❚ pause', () => this.toggle(), 'pause the rain');
+ const scw = this.scw = r1.appendChild(el('div', 'ar-scw')), sc = this.sc = at(scw.appendChild(el('input', 'ar-sc')), 'type', 'range');
  sc.min = 0; sc.max = this.n; sc.step = 1; sc.value = 0; at(sc, 'aria-label', 'scrub the rain');
+ const ends = at(scw.appendChild(el('div', 'ar-ends')), 'aria-hidden', 'true'); ends.append(el('span', '', 'none in'), el('span', '', 'all ' + fmt(this.n) + ' in'));
  sc.addEventListener('input', () => { this.halt(); this.scrub(+sc.value); });
  this.bA = [0, 1, 2].map((a) => { const b = btn(r1, (a + 1) + ' ' + ['my hand', 'shuffle', 'queue'][a], () => this.answer(a)); b.className = 'ar-a'; b.hidden = true; return b; });
  this.bGuess = at(btn(r1, 'guess', () => this.setGuess(!this.guess, true), 'guess: who played it first?'), 'aria-pressed', 'false');
@@ -184,7 +188,7 @@ scrub(v) {
 },
 sync(force) {
  const p = this.run, b = this.bPlay;
- b.hidden = !!this.ctx.reduced || this.guess; b.textContent = p ? '❚❚' : '▶'; at(b, 'aria-label', (p ? 'pause' : 'play') + ' the rain');
+ b.hidden = !!this.ctx.reduced || this.guess; b.textContent = p ? '❚❚ pause' : '▶ play'; at(b, 'aria-label', (p ? 'pause' : 'play') + ' the rain');
  if (force || +this.sc.value !== this.L) { this.sc.value = this.L; at(this.sc, 'aria-valuetext', this.landedText()); }
 },
 landedText() { const c = this.counts(); return this.of() + ' arrived: my hand ' + fmt(c[0]) + ', shuffle ' + fmt(c[1]) + ', the queue ' + fmt(c[2]); },
@@ -264,7 +268,7 @@ hear(k) { const nm = this.nameOf(k), pt = this.pt; pt.textContent = ''; if (!nm)
 say(t) { this.ctx.say(t); },
 setGuess(on, user) {
  if (!this.ready) return;
- const g = this.guess = !!on; at(this.bGuess, 'aria-pressed', String(g)); this.bA.forEach((b) => { b.hidden = !g; }); this.bDeal.hidden = !g; this.sc.hidden = g; this.sync();
+ const g = this.guess = !!on; at(this.bGuess, 'aria-pressed', String(g)); this.bA.forEach((b) => { b.hidden = !g; }); this.bDeal.hidden = !g; this.scw.hidden = g; this.sync();
  if (user) tryf(() => this.ctx.angle.set(g ? 'guess' : 'rain', { via: 'room' }));
  this.pq = -1; this.answerBtns(false);
  if (g) {

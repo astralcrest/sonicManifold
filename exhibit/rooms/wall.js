@@ -89,6 +89,7 @@ export default {
       const v = document.createElement('p'); v.className = 'say dim'; v.id = 'wall-verdict'; v.hidden = true; v.setAttribute('aria-live', 'polite');
       this.dim.insertAdjacentElement('afterend', v); this.verdict = v;
     } else this.verdict = sec.querySelector('#wall-verdict');
+    { const wv = document.createElement('p'); wv.className = 'wv'; wv.hidden = true; wv.setAttribute('aria-hidden', 'true'); root.appendChild(wv); this.wv = wv; }
     if (!this.kiosk) this.buildGuess(root, ctx);
     const down = (x, y) => { if (this.done) return this.reset(ctx); this.holding = true; if (this.r === 0) { this.cx = x; this.cy = y; this.commitGuess(); if (this.A) { this.reach(); this.syncAngle(ctx, 'flood'); } } cue.style.opacity = '0'; this.startSwell(ctx); };
     const up = () => { this.holding = false; this._lt = 0; this.viaCue = false; this.releaseSwell(ctx); if (!this.done && this.r > 0) { cue.textContent = 'keep holding'; cue.style.opacity = '.7'; } };
@@ -184,15 +185,18 @@ export default {
   buildGuess(root, ctx) {
     if (!document.getElementById('wall-guess-css')) {
       const st = document.createElement('style'); st.id = 'wall-guess-css';
-      st.textContent = '.wg{position:absolute;transform:translateX(-50%);width:min(320px,calc(100vw - 32px));box-sizing:border-box;text-align:center;font:500 11.5px/1.45 var(--mono);letter-spacing:.02em;color:var(--mute);background:rgba(10,1,24,.86);border:1px solid var(--line);border-radius:12px;padding:10px 14px 6px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .35s ease}'
+      st.textContent = '.wg{position:absolute;transform:translateX(-50%);width:min(320px,calc(100vw - 32px));box-sizing:border-box;text-align:center;font:500 12px/1.45 var(--mono);letter-spacing:.02em;color:var(--mute);background:rgba(10,1,24,.86);border:1px solid var(--line);border-radius:12px;padding:10px 14px 6px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .35s ease}'
         + '.wg[hidden]{display:none}.wg label{display:block;margin:0 0 4px;cursor:default}'
         + '.wg input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:28px;margin:0;background:transparent;touch-action:none;cursor:pointer;accent-color:var(--ice)}'
-        + '.wg input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(134,203,254,.38);border-radius:1px}'
-        + '.wg input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--ice);border:0;margin-top:-7px}'
-        + '.wg input[type=range]::-moz-range-track{height:2px;background:rgba(134,203,254,.38);border-radius:1px}'
+        + '.wg input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,var(--ice) var(--p,50%),rgba(134,203,254,.22) var(--p,50%));border-radius:2px}'
+        + '.wg input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--ice);border:0;margin-top:-7px}'
+        + '.wg input[type=range]::-moz-range-track{height:4px;background:rgba(134,203,254,.22);border-radius:2px}'
+        + '.wg input[type=range]::-moz-range-progress{height:4px;background:var(--ice);border-radius:2px}'
+        + '.wg .wg-ends{display:flex;justify-content:space-between;gap:12px;margin:0 0 2px;font:500 12px/1.3 var(--mono);letter-spacing:0;text-transform:none;color:var(--mute)}'
         + '.wg input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--ice);border:0}'
         + '.wg input[type=range]:focus-visible{outline:2px solid var(--ice);outline-offset:2px;border-radius:4px}'
-        + '.wg .wg-out{display:block;margin-top:2px;font-weight:600;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ice)}'
+        + '.wg .wg-out{display:block;margin-top:2px;font-weight:600;font-size:13px;letter-spacing:.04em;color:var(--ice)}'
+        + '.wg label{color:var(--ink)}'
         /* a gallery screen: a 320px card with 11.5px type is a postcard on a 2560px wall */
         + '@media (min-width:1600px){.wg{width:min(440px,calc(100vw - 32px));font-size:clamp(11.5px,.72vw,17px);padding:14px 20px 10px}.wg .wg-out{font-size:clamp(10.5px,.64vw,15px)}}'
         /* atlas (fix r3, REQUESTS_fix_r3_R2 #1b, REQUESTS_fix_r3_M1 #1): the guess slider's own box is a 44 px target, its
@@ -212,22 +216,28 @@ export default {
            question is already read out by the caption (tours.js), so the label collapses to a11y-only text and the
            slider + its live "you say N" share one <=56px row with no card box at all -- data-keepout (JS) keeps a
            floating [ name ] label off it the same way any other real chrome does. */
-        + '@media (max-width:520px){html.atlas .wg{background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0;padding:0;width:min(300px,calc(100vw - 32px));display:flex;align-items:center;gap:8px;max-height:56px}'
-        + 'html.atlas .wg label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}'
-        + 'html.atlas .wg input[type=range]{flex:1 1 auto;width:auto;height:44px;margin:0}'
-        + 'html.atlas .wg .wg-out{flex:0 0 auto;display:inline;margin:0;font-size:10px}}';
+        + '@media (max-width:520px){html.atlas .wg{background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0;padding:0;width:min(320px,calc(100vw - 32px))}'
+        + 'html.atlas .wg input[type=range]{height:40px;margin:-6px 0 -8px}}'
+        /* the sorted result: it stays until the wall is started over */
+        + '.wv{position:absolute;transform:translateX(-50%);width:min(380px,calc(100vw - 32px));box-sizing:border-box;margin:0;padding:12px 14px;text-align:center;background:#0a0118;border:1px solid var(--line);border-radius:12px;color:var(--ink);pointer-events:none}'
+        + '.wv[hidden]{display:none}.wv span{display:block}'
+        + '.wv .wv-big{font:600 clamp(19px,1.45vw,24px)/1.25 var(--mono)}.wv .wv-big b{font-weight:700;color:var(--mint);white-space:nowrap}'
+        + '.wv .wv-d{margin-top:4px;font:500 13px/1.4 var(--mono);color:var(--ink)}';
       document.head.appendChild(st);
     }
     const wg = document.createElement('div'); wg.className = 'wg'; wg.hidden = true; wg.setAttribute('data-keepout', '');
     wg.addEventListener('contextmenu', (e) => e.preventDefault());
-    const lab = document.createElement('label'); lab.htmlFor = 'wall-guess'; lab.className = 'ai-voice-p'; lab.textContent = 'before you press: of every 100 of my plays, how many do you think i chose myself?';
+    const lab = document.createElement('label'); lab.htmlFor = 'wall-guess'; lab.className = 'ai-voice-p'; lab.textContent = 'your guess: how many of 100 did i start by hand?';
     const inp = document.createElement('input'); inp.type = 'range'; inp.id = 'wall-guess'; inp.min = '0'; inp.max = '100'; inp.step = '1'; inp.value = '50';
-    inp.setAttribute('aria-label', 'your guess: of every 100 of my plays, how many i chose myself'); inp.setAttribute('aria-valuetext', 'no guess yet');
+    inp.setAttribute('aria-label', 'your guess: of every 100 of my plays, how many i started by hand'); inp.setAttribute('aria-valuetext', 'no guess yet');
     /* the number in print only: the slider's own aria-valuetext already says it, so this is not a live region (it used to be an <output>, role=status, and every arrow was read twice) */
     /* R20 MOBILE: no number until the visitor moves it: the thumb's resting 50 is not their guess */
     const out = document.createElement('span'); out.className = 'wg-out'; out.id = 'wall-guess-out'; out.setAttribute('aria-hidden', 'true'); out.textContent = 'slide to guess';
-    inp.addEventListener('input', () => { this.wgTouched = true; out.textContent = 'you say ' + inp.value; inp.setAttribute('aria-valuetext', 'you say ' + inp.value); });
-    wg.append(lab, inp, out); root.appendChild(wg); this.wg = wg; this.wgIn = inp;
+    const fill = () => inp.style.setProperty('--p', inp.value + '%'); fill();
+    inp.addEventListener('input', () => { this.wgTouched = true; fill(); out.textContent = 'you say ' + inp.value + ' of 100'; inp.setAttribute('aria-valuetext', 'you say ' + inp.value + ' of 100'); });
+    const ends = document.createElement('div'); ends.className = 'wg-ends'; ends.setAttribute('aria-hidden', 'true');
+    ends.append(Object.assign(document.createElement('span'), { textContent: '0: none by hand' }), Object.assign(document.createElement('span'), { textContent: '100: all by hand' }));
+    wg.append(lab, inp, ends, out); root.appendChild(wg); this.wg = wg; this.wgIn = inp;
     /* R20 MOBILE (ROOT_CAUSES 4): upright, the strip lies in the band under the dots, where a thumb starts its swipe. a flick up
        or down that starts on it turns the page as one on the picture does (ctx.gesture's own test and turn), and gives back
        whatever the slider took from that finger; a sideways slide still sets the guess */
@@ -241,7 +251,7 @@ export default {
       const f = fl, g = G(); fl = null; if (!f || !g || e.pointerId !== f.id) return;
       const dir = g.flickDir(f.p0, f.vs.concat([[ft(e), e.clientX, e.clientY]]));
       if (!dir) return;
-      inp.value = f.v; this.wgTouched = f.t; out.textContent = f.o; inp.setAttribute('aria-valuetext', f.vt);
+      inp.value = f.v; fill(); this.wgTouched = f.t; out.textContent = f.o; inp.setAttribute('aria-valuetext', f.vt);
       g.turn(dir, { on: 'guess' });
     });
   },
@@ -281,7 +291,7 @@ export default {
        across the middle of the picture, so a pinch, a pan or a flick that starts on the picture is the picture's */
     if (this.A && this.rows > 0 && this.cell > 0) {
       const gB = Math.round(this.oy + this.rows * this.cell), h0 = this.wg.offsetHeight || 44, room = s.y + s.h - gB;
-      if (h0 <= 56 && room >= h0 + 4) { this.wg.style.top = Math.round(gB + (room - h0) / 2) + 'px'; return; }
+      if (h0 <= 120 && room >= h0 + 4) { this.wg.style.top = Math.round(gB + (room - h0) / 2) + 'px'; return; }
     }
     let t = Math.round(s.y + s.h / 2 + 30);
     /* the panel is ~110px tall and grows as the label wraps; on a short phone half-the-stage-plus-30 put its
@@ -297,6 +307,26 @@ export default {
     /* .cue centres on its own `top` (transform:translate(-50%,-50%)), unlike .wg's plain top edge */
     const b = this.belowSlab(ctx); if (b) this.cue.style.top = Math.round(b.slabB + 14 + (this.cue.offsetHeight || 44) / 2) + 'px';
   },
+  /* the pile names' row (or two rows, when the middle name is wider than its pile), under the numbers */
+  nameRows() {
+    const bounds = (this.pileL || []).concat([this.ox + this.cols * this.cell]), est = (t) => t.length * 8.2 + 14;
+    const stagger = bounds.length > 2 && est(PILE_NAMES[1]) > bounds[2] - bounds[1] - 4;
+    return { base: this.pileY + 34, stagger };
+  },
+  namesBottom() { const n = this.nameRows(); return n.base + (n.stagger ? 28 : 0) + 12; },
+  /* the result: beside the start-over pill when the row has room (pillY = the pill's centre, pillL its left edge),
+     else under it, else as low as the stage allows */
+  placeVerdict(ctx, pillY, pillL) {
+    const wv = this.wv; if (!wv) return; this.wvSync(); if (wv.hidden) return;
+    const s = ctx.stage(), w = wv.offsetWidth, h = wv.offsetHeight, ox = this.cols ? this.ox : s.x, gx = this.cols ? this.ox + this.cols * this.cell / 2 : s.x + s.w / 2;
+    let x = gx, t;
+    if (pillY > 0 && pillL - 16 - ox >= w) { x = ox + (pillL - 16 - ox) / 2; t = pillY - h / 2; }
+    else t = pillY > 0 ? pillY + 22 + 14 : this.pileY >= 0 ? this.namesBottom() + 26 : s.y + s.h - h;
+    x = Math.max(s.x + w / 2 + 4, Math.min(x, s.x + s.w - w / 2 - 4));
+    if (t + h > s.y + s.h) t = Math.max(s.y, s.y + s.h - h);
+    wv.style.left = Math.round(x) + 'px'; wv.style.top = Math.round(t) + 'px';
+  },
+  wvSync() { const wv = this.wv; if (!wv) return; const on = !!(this.sorted && wv.dataset.k && !this.pour && !this.press && !this.riso); if (wv.hidden === on) wv.hidden = !on; },
   /* shown only while the wall is still white and untouched, and only until a guess exists */
   syncGuess() { if (this.wg) this.wg.hidden = !(this.guess == null && !this.asked && !this.done && this.r === 0); },
   verdictText() {
@@ -323,9 +353,11 @@ export default {
     /* atlas: the pill goes under the bottom-right corner of the grid, clear of the pile names above it and the
        percentages under each pile's middle; on a short stage it falls back to the same search as today */
     if (this.A && this.cols && this.pileY >= 0) {
-      const right = this.ox + this.cols * this.cell, y = this.pileY + 36;
-      if (y + 22 <= s.y + s.h) { cs.opacity = '.75'; cs.transform = ''; cs.left = Math.round(right - 54) + 'px'; cs.top = Math.round(y) + 'px'; return; }
+      /* clear of the names' touch pads (anchors.js pads a tappable label 14 px, plus its 6 px gap), so the pill never knocks one off */
+      const right = this.ox + this.cols * this.cell, y = this.namesBottom() + 52, hw = Math.max(54, (this.cue.offsetWidth || 120) / 2);
+      if (y + 22 <= s.y + s.h) { cs.opacity = '.75'; cs.transform = ''; cs.left = Math.round(right - hw) + 'px'; cs.top = Math.round(y) + 'px'; this.placeVerdict(ctx, y, right - 2 * hw); return; }
     }
+    this.placeVerdict(ctx, -1, 0);
     cs.opacity = '.75';
     /* wide screens have headroom above the wall: the pill sits there, top-left of the stage */
     cs.transform = ''; cs.left = (s.x + 46) + 'px'; cs.top = (s.y - 26) + 'px';
@@ -341,8 +373,9 @@ export default {
     const add = (el) => { if (!el || el.hidden) return; const r = el.getBoundingClientRect(); if (r.width && r.height) boxes.push(r); };
     sec.querySelectorAll('.wall *').forEach((el) => { if (!el.firstElementChild && el.textContent.trim()) add(el); });
     add(this.verdict);
+    add(this.wv);
     const hasLab = this.sorted && this.pileX && this.pileY >= 0;
-    if (hasLab) for (const x of this.pileX) boxes.push({ left: x - 16, right: x + 16, top: this.pileY - 3, bottom: this.pileY + 14 });
+    if (hasLab) for (const x of this.pileX) boxes.push({ left: x - 24, right: x + 24, top: this.pileY - 3, bottom: this.pileY + 20 });
     const free = (T) => !boxes.some((b) => hit({ left: L, right: L + w, top: T, bottom: T + h }, b));
     const cands = [s.y + s.h - 48];
     if (hasLab) cands.push(this.pileY + 16, this.pileY - 7 - h);
@@ -368,6 +401,19 @@ export default {
     this.legend.hidden = st === 0;
     /* the verdict waits for the piles to land, then is said once; hidden before it is emptied so the clear is never read */
     if (this.verdict) { const vt = this.sorted ? this.verdictText() : ''; if (!vt) this.verdict.hidden = true; put(this.verdict, vt); if (vt) this.verdict.hidden = false; }
+    if (this.wv) {
+      const g = this.guess, T = this.pctVals && this.pctVals[0] != null ? this.pctVals[0] : 19, key = this.sorted && g != null ? g + '/' + T : '';
+      if (this.wv.dataset.k !== key) {
+        this.wv.dataset.k = key; this.wv.textContent = '';
+        if (key) {
+          const d = g - T, big = document.createElement('span'), tail = document.createElement('span'), b = document.createElement('b');
+          big.className = 'wv-big'; b.textContent = 'it was ' + T; big.append('you said ' + g + ' · ', b);
+          tail.className = 'wv-d'; tail.textContent = Math.abs(d) <= 5 ? 'close.' : d > 0 ? 'you had me ' + d + ' points above the log.' : 'you had me ' + (-d) + ' points below the log.';
+          this.wv.append(big, tail);
+        }
+      }
+      this.wvSync();
+    }
     this.syncGuess();
     if (this.pad) this.pad.style.touchAction = this.cue.style.touchAction = this.done && !this.A ? 'auto' : 'none'; /* once it is sorted, swipes over the wall scroll again (atlas: the page never scrolls; the field owns every touch) */
   },
@@ -377,7 +423,7 @@ export default {
     this.grid(ctx); this.layout(ctx); this.paint(ctx); this.copy(); this.placeCueUnsorted(ctx); this.placeGuess(ctx);
     ctx.audio.distant(this.done ? 0 : 0.5 * (1 - this.r / (this.maxR || 1)));
     { const s = ctx.stage(), p = this.pad.style; p.left = s.x + 'px'; p.top = s.y + 'px'; p.width = s.w + 'px'; p.height = s.h + 'px'; }
-    if (ctx.reduced && !this.done) { this.lit.fill(1); this.done = true; this.sorted = true; this.copy(); this.layout(ctx); this.paint(ctx); this.cue.textContent = 'again'; } /* copy() before layout(): the pile labels are placed against the sorted text, which copy() just grew */
+    if (ctx.reduced && !this.done) { this.lit.fill(1); this.done = true; this.sorted = true; this.copy(); this.layout(ctx); this.paint(ctx); this.cue.textContent = 'start over'; } /* copy() before layout(): the pile labels are placed against the sorted text, which copy() just grew */
     if (this.done) this.positionCue(ctx); /* a return visit to an already-sorted wall must not re-centre the pill */
     this._lt = 0;
     if (this.A) this.atlasEnter(ctx);
@@ -416,19 +462,18 @@ export default {
     if (this.swell) { const sw = this.swell; try { sw.src.stop(); } catch (e) {} try { sw.src.disconnect(); sw.bp.disconnect(); sw.pan && sw.pan.disconnect(); sw.g.disconnect(); } catch (e) {} }
     this.swell = null; this.swellOn = false;
   },
-  drawLabels(g, k = 1) {
+  drawLabels(g, k = 1, ctx) {
     const v = this.pctVals, x = this.pileX, y = this.pileY; if (!v || !x || y < 0) return;
     /* k = 1 / camera zoom: the numbers are anchored in world px and keep their screen size (identity at home, and at ?atlas=0) */
-    g.font = (11 * k) + 'px ui-monospace,SFMono-Regular,Menlo,monospace'; g.textAlign = 'center'; g.textBaseline = 'top'; g.fillStyle = 'rgba(216,210,234,.55)';
-    if (v[0] != null) g.fillText(v[0] + '%', x[0], y);
-    if (v[1] != null) g.fillText(v[1] + '%', x[1], y);
-    if (v[2] != null) g.fillText(v[2] + '%', x[2], y);
+    const L = this.A && ctx && ctx.PAL, C = L && [L.tap, L.shuffle, L.violet], col = (p) => (C ? '#' + ((C[p] >>> 0) & 0xffffff).toString(16).padStart(6, '0') : 'rgba(216,210,234,.55)'); /* the key's violet: the served dots' own grey-violet is too dim to read as type */
+    g.font = (this.A ? '600 ' + 17 * k : 11 * k) + 'px ui-monospace,SFMono-Regular,Menlo,monospace'; g.textAlign = 'center'; g.textBaseline = 'top';
+    for (let p = 0; p < 3; p++) if (v[p] != null) { g.fillStyle = col(p); g.fillText(v[p] + '%', x[p], y); }
     if (ctx0.debug) for (let p = 0; p < 3; p++) if (v[p] != null) this.prec.push({ id: 'pile' + p, text: v[p] + '%', wx: x[p], wy: y });
   },
   frame(g, t, bands, w, h, ctx) {
     if (!this.ready) return;
     const k = this.A ? 1 / (ctx.view.z || 1) : 1;
-    if (this.A) { ctx0.debug = !!ctx.atlas.debug; this.prec.length = 0; this.numHud(ctx, t); if (this.riso) return; if (this.pour) { this.pour.frame(g, t, k); return this.handDraw(ctx, g, k); } this.drawMargin(g, k, ctx); if (this.press) this.drawPress(g, k); }
+    if (this.A) { this.wvSync(); ctx0.debug = !!ctx.atlas.debug; this.prec.length = 0; this.numHud(ctx, t); if (this.riso) return; if (this.pour) { this.pour.frame(g, t, k); return this.handDraw(ctx, g, k); } this.drawMargin(g, k, ctx); if (this.press) this.drawPress(g, k); }
     if (this.holding && !this.done) {
       const dt = this._lt ? Math.min(64, t - this._lt) : 16.7; this._lt = t;
       this.r += 0.9 * dt; /* px per second from the frame timestamp, not per frame, so 120 Hz doesn't double the speed */
@@ -458,10 +503,10 @@ export default {
            the piles as neutral cells (D2). the reduced-motion path and the flood angle already light everything */
         if (this.A) { this.lit.fill(1); this.paint(ctx); } ctx.audio.note(0, { dur: 1.6, vol: 0.05 }); ctx.audio.note(4, { at: 0.05, dur: 1.6, vol: 0.04 });
         /* left the room inside these 900 ms: only mark it sorted. the dots belong to the next room now, and enter() sorts and says the verdict on return */
-        setTimeout(() => { if (!this.done) return; this.sorted = true; this.cue.textContent = 'again'; if (!this.root.parentElement.classList.contains('is-active')) return; ctx.particles.ease = 0.04; this.copy(); this.layout(ctx); this.positionCue(ctx); this.playSplit(ctx); if (this.A) { this.atlasLabels(ctx); this.syncAngle(ctx, 'sorted'); } }, 900);
+        setTimeout(() => { if (!this.done) return; this.sorted = true; this.cue.textContent = 'start over'; if (!this.root.parentElement.classList.contains('is-active')) return; ctx.particles.ease = 0.04; this.copy(); this.layout(ctx); this.positionCue(ctx); this.playSplit(ctx); if (this.A) { this.atlasLabels(ctx); this.syncAngle(ctx, 'sorted'); } }, 900);
       }
     }
-    if (this.sorted) this.drawLabels(g, k);
+    if (this.sorted) this.drawLabels(g, k, ctx);
   },
   /* kiosk mode: nobody is present, so do the room's own gesture — hold from stage centre until the flood finishes */
   demo(ctx) {
@@ -592,8 +637,7 @@ export default {
        names now stand under THAT, so neither one moves the other's tracked position. */
     if (!(this.pileY >= 0)) { ctx.labels.set('wall', []); return; }
     const bounds = this.pileL.concat([this.ox + this.cols * this.cell]);
-    const est = (t) => t.length * 8.2 + 14; /* rough label width incl. padding, close enough to size the decision, not the pixel */
-    const MID = 1, stagger = est(PILE_NAMES[MID]) > bounds[MID + 1] - bounds[MID] - 4, BASE = this.pileY + 26;
+    const MID = 1, { stagger, base: BASE } = this.nameRows();
     /* the staggered row is offset by the SAME touch pad again (anchors.css's transparent border, not just anchors.js's
        sibling GAP=6): on touch two rows only 24 px apart still have their invisible 44 px pads overlap, even though the
        drawn pills themselves never touch. 28 clears the drawn pill (18 px) + GAP with room to spare either way. */
@@ -614,7 +658,7 @@ export default {
     if (this.sorted) return false;
     this.holding = false; this.hand = false; this.press = null; this.releaseSwell(ctx); ctx.audio.distant(0);
     if (this.wg) this.wg.hidden = true;
-    this.lit.fill(1); this.r = this.maxR || 1; this.done = true; this.sorted = true; this.cue.textContent = 'again';
+    this.lit.fill(1); this.r = this.maxR || 1; this.done = true; this.sorted = true; this.cue.textContent = 'start over';
     ctx.particles.ease = 0.04; this.copy(); this.layout(ctx); this.paint(ctx); this.positionCue(ctx); this.playSplit(ctx); this.atlasLabels(ctx); this.syncAngle(ctx, 'sorted');
     return true;
   },
@@ -666,7 +710,7 @@ export default {
     let el = this.numhud, l = 1e9, tp = 1e9, r = -1e9, b = -1e9;
     const add = (x0, y0, x1, y1) => { l = Math.min(l, x0); tp = Math.min(tp, y0); r = Math.max(r, x1); b = Math.max(b, y1); };
     if (!window.__wall && !this.riso && (this.sorted || this.pour) && !(innerWidth > innerHeight * 1.15)) {
-      if (this.sorted && !this.pour && this.pileX && this.pileY >= 0) for (const x of this.pileX) { const a = ctx.view.apply(x, this.pileY); add(a[0] - 16, a[1] - 3, a[0] + 16, a[1] + 14); }
+      if (this.sorted && !this.pour && this.pileX && this.pileY >= 0) for (const x of this.pileX) { const a = ctx.view.apply(x, this.pileY); add(a[0] - 24, a[1] - 3, a[0] + 24, a[1] + 20); }
       document.querySelectorAll('#atlas-labels .lab').forEach((e) => { const q = e.getBoundingClientRect(); if (q.width && q.bottom > 0 && q.top < innerHeight && getComputedStyle(e).visibility !== 'hidden') add(q.left, q.top - 12, q.right, q.bottom); });
     }
     if (!(r > l)) { if (el && !el.hidden) el.hidden = true; return; }

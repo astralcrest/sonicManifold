@@ -12,7 +12,7 @@ const CUE_TEXT_S = 'the bright lines are jumps between scenes'; /* a narrow stag
 
 const CSS = `
 section[data-room="listeners"] .lst-cav{font:400 12px/1.55 var(--mono);color:var(--mute);margin:6px 0 0;max-width:32rem}
-section[data-room="listeners"] .lst-fine summary{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);cursor:pointer;padding:12px 0 6px;width:max-content}
+section[data-room="listeners"] .lst-fine summary{font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);cursor:pointer;padding:12px 0 6px;width:max-content}
 section[data-room="listeners"] .lst-fine summary:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
 /* the two disclosures share one row while closed; an open one takes the full width */
 section[data-room="listeners"] .lst-fines{display:flex;flex-wrap:wrap;column-gap:22px}
@@ -20,7 +20,7 @@ section[data-room="listeners"] .lst-fines details[open]{flex:0 0 100%}
 section[data-room="listeners"] .lst-fine .legend{margin:8px 0 0}
 section[data-room="listeners"] .lst-hit{position:absolute}
 section[data-room="listeners"] .lst-toggle{position:absolute;transform:translate(-50%,-50%);display:flex;gap:6px;background:rgba(10,1,24,.6);border:1px solid var(--line);border-radius:999px;padding:5px}
-section[data-room="listeners"] .lst-toggle button{display:flex;align-items:center;gap:8px;font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);background:none;border:0;border-radius:999px;padding:13px 16px;min-height:44px;cursor:pointer;white-space:nowrap}
+section[data-room="listeners"] .lst-toggle button{display:flex;align-items:center;gap:8px;font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);background:none;border:0;border-radius:999px;padding:13px 16px;min-height:44px;cursor:pointer;white-space:nowrap}
 /* each button carries the line colour it draws, so the toggle is the edge legend */
 section[data-room="listeners"] .lst-toggle .lst-sw{display:block;width:14px;height:3px;border-radius:2px;flex:none}
 section[data-room="listeners"] .lst-toggle button.on{color:var(--ink);background:rgba(134,203,254,.16);box-shadow:inset 0 0 0 1px var(--ice)}
@@ -28,17 +28,17 @@ section[data-room="listeners"] .lst-toggle button:focus-visible{outline:2px soli
 section[data-room="listeners"] .lst-live{position:absolute;transform:translate(-50%,-50%);font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
 /* on the shortest stages the open listening post reaches this line: clip it out of sight but keep it announced */
 section[data-room="listeners"] .lst-live.clip{width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
-section[data-room="listeners"] .lst-tag{position:absolute;transform:translate(-50%,-100%);font:600 11px/1 var(--mono);color:var(--ink);background:rgba(10,1,24,.75);border:1px solid var(--line);border-radius:6px;padding:4px 8px;pointer-events:none;white-space:nowrap}
+section[data-room="listeners"] .lst-tag{position:absolute;transform:translate(-50%,-100%);font:600 12px/1 var(--mono);color:var(--ink);background:rgba(10,1,24,.75);border:1px solid var(--line);border-radius:6px;padding:4px 8px;pointer-events:none;white-space:nowrap}
 section[data-room="listeners"] .lst-tag.below{transform:translate(-50%,0)}
 /* the listening post sits alone at the top of the stage, on its own ground: the graph runs under it */
 section[data-room="listeners"] .lst-post{position:absolute;transform:translateX(-50%);width:min(340px,calc(100vw - 30px));background:rgba(10,1,24,.86);border:1px solid var(--line);border-radius:14px;padding:6px 12px 10px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 section[data-room="listeners"] .lst-post:empty{display:none}
 section[data-room="listeners"] .lst-listbox{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-section[data-room="listeners"] .lst-cue{position:absolute;transform:translate(-50%,-100%);font:600 11px/1.3 var(--mono);color:var(--ice);background:rgba(10,1,24,.86);border:1px solid rgba(134,203,254,.3);border-radius:999px;padding:5px 13px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;pointer-events:none;transition:opacity .4s ease}
+section[data-room="listeners"] .lst-cue{position:absolute;transform:translate(-50%,-100%);font:600 12px/1.3 var(--mono);color:var(--ice);background:rgba(10,1,24,.86);border:1px solid rgba(134,203,254,.3);border-radius:999px;padding:5px 13px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;pointer-events:none;transition:opacity .4s ease}
 /* the rate readout: two rows of a hundred dots, in the reading column where the claim is, always visible */
 section[data-room="listeners"] .lst-strip{margin:14px 0 12px;max-width:30rem}
-section[data-room="listeners"] .lst-strip-h{font:600 10px/1.35 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:0 0 9px}
-section[data-room="listeners"] .lst-line{display:flex;align-items:baseline;gap:7px;font:600 11.5px/1.4 var(--mono);color:var(--ink);margin:0 0 4px}
+section[data-room="listeners"] .lst-strip-h{font:600 12px/1.35 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:0 0 9px}
+section[data-room="listeners"] .lst-line{display:flex;align-items:baseline;gap:7px;font:600 12px/1.4 var(--mono);color:var(--ink);margin:0 0 4px}
 section[data-room="listeners"] .lst-line .lst-k{font-weight:400;color:var(--mute)}
 section[data-room="listeners"] .lst-line .lst-v{margin-left:auto;font-size:13px}
 section[data-room="listeners"] .lst-ratio{font:400 12px/1.45 var(--mono);color:var(--mute);margin:-3px 0 0}
@@ -46,12 +46,12 @@ section[data-room="listeners"] .lst-dots{display:grid;grid-template-columns:repe
 section[data-room="listeners"] .lst-dots i{display:block;aspect-ratio:1;min-height:3px;border-radius:1px;background:rgba(200,190,220,.16)}
 section[data-room="listeners"] .lst-dots i.on{background:var(--c)}
 section[data-room="listeners"] .lst-post .post{margin:4px 0 0}
-section[data-room="listeners"] .lst-post .post-note{font-size:10.5px;line-height:1.45;margin-top:7px}
+section[data-room="listeners"] .lst-post .post-note{font-size:max(12px,10.5px);line-height:1.45;margin-top:7px}
 /* phones: the readout keeps all 200 dots and both counts, on less paper, so the picture keeps its height */
 @media (max-width:640px){section[data-room="listeners"] .lst-wide-only{display:none}section[data-room="listeners"] .lst-why{font-size:14px;line-height:1.38}section[data-room="listeners"] .lst-strip{margin:10px 0 8px}section[data-room="listeners"] .lst-strip-h{margin-bottom:6px}section[data-room="listeners"] .lst-line{margin-bottom:2px}section[data-room="listeners"] .lst-dots{gap:1.2px;margin-bottom:8px}section[data-room="listeners"] .lst-dots i{aspect-ratio:auto;height:5px}}
-@media (max-height:720px){section[data-room="listeners"] .lst-why{font-size:12.5px;line-height:1.38}section[data-room="listeners"] .lst-strip{margin:8px 0 6px}section[data-room="listeners"] .lst-strip-h{font-size:11px;margin-bottom:5px}section[data-room="listeners"] .lst-line{font-size:10.5px;margin-bottom:2px}section[data-room="listeners"] .lst-line .lst-v{font-size:12px}section[data-room="listeners"] .lst-dots{gap:1.1px;margin-bottom:7px}section[data-room="listeners"] .lst-dots i{aspect-ratio:auto;height:4px}section[data-room="listeners"] .lst-post{padding:5px 10px 8px}section[data-room="listeners"] .lst-post .post-note{font-size:9.5px;margin-top:6px}}
+@media (max-height:720px){section[data-room="listeners"] .lst-why{font-size:12.5px;line-height:1.38}section[data-room="listeners"] .lst-strip{margin:8px 0 6px}section[data-room="listeners"] .lst-strip-h{font-size:max(12px,11px);margin-bottom:5px}section[data-room="listeners"] .lst-line{font-size:max(12px,10.5px);margin-bottom:2px}section[data-room="listeners"] .lst-line .lst-v{font-size:12px}section[data-room="listeners"] .lst-dots{gap:1.1px;margin-bottom:7px}section[data-room="listeners"] .lst-dots i{aspect-ratio:auto;height:4px}section[data-room="listeners"] .lst-post{padding:5px 10px 8px}section[data-room="listeners"] .lst-post .post-note{font-size:max(12px,9.5px);margin-top:6px}}
 /* a phone held sideways: the reading column is ~190px wide and 270px tall, so every line of it is rationed */
-@media (max-height:480px) and (min-aspect-ratio:115/100){section[data-room="listeners"] .lst-strip{margin:5px 0 3px}section[data-room="listeners"] .lst-strip-h{font-size:10.5px;letter-spacing:.1em;margin-bottom:4px}section[data-room="listeners"] .lst-line{font-size:9.5px;margin-bottom:2px}section[data-room="listeners"] .lst-line .lst-v{font-size:11px}section[data-room="listeners"] .lst-dots{gap:1px;margin-bottom:4px}section[data-room="listeners"] .lst-dots i{height:3px}section[data-room="listeners"] .lst-why{font-size:11px;line-height:1.32}section[data-room="listeners"] .lst-cav{font-size:10px;line-height:1.42;margin-top:4px}section[data-room="listeners"] .lst-fine summary{padding:7px 0 4px;font-size:10px;letter-spacing:.05em}section[data-room="listeners"] .lst-fines{column-gap:14px}}
+@media (max-height:480px) and (min-aspect-ratio:115/100){section[data-room="listeners"] .lst-strip{margin:5px 0 3px}section[data-room="listeners"] .lst-strip-h{font-size:max(12px,10.5px);letter-spacing:.1em;margin-bottom:4px}section[data-room="listeners"] .lst-line{font-size:max(12px,9.5px);margin-bottom:2px}section[data-room="listeners"] .lst-line .lst-v{font-size:max(12px,11px)}section[data-room="listeners"] .lst-dots{gap:1px;margin-bottom:4px}section[data-room="listeners"] .lst-dots i{height:3px}section[data-room="listeners"] .lst-why{font-size:max(12px,11px);line-height:1.32}section[data-room="listeners"] .lst-cav{font-size:max(12px,10px);line-height:1.42;margin-top:4px}section[data-room="listeners"] .lst-fine summary{padding:7px 0 4px;font-size:max(12px,10px);letter-spacing:.05em}section[data-room="listeners"] .lst-fines{column-gap:14px}}
 /* sideways phone with the dock open: the scrolling wall ends above the dock instead of under it */
 @media (max-height:480px) and (min-aspect-ratio:115/100){section[data-room="listeners"] .wall{max-height:calc(100vh - 62px - max(0px, var(--dockh) - 8px))}}
 /* dvh behind @supports: a second declaration in the same block is no fallback here, because this one carries
@@ -108,13 +108,13 @@ const LZOOM = [0, 2.3, 1.9, 1.55, 1.2, 1];
 const ACSS = `
 html.atlas section[data-room="listeners"] .lst-tgw{position:absolute;z-index:1;transform:translate(-50%,-100%);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 8px;pointer-events:none;width:max-content}
 html.atlas section[data-room="listeners"] .lst-tgw .lst-toggle{position:static;transform:none;pointer-events:auto}
-html.atlas section[data-room="listeners"] .lst-door{pointer-events:auto;display:flex;align-items:center;gap:6px;font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ice);background:rgba(10,1,24,.6);border:1px solid rgba(134,203,254,.45);border-radius:999px;padding:13px 16px;min-height:44px;cursor:pointer;white-space:nowrap;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+html.atlas section[data-room="listeners"] .lst-door{pointer-events:auto;display:flex;align-items:center;gap:6px;font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ice);background:rgba(10,1,24,.6);border:1px solid rgba(134,203,254,.45);border-radius:999px;padding:13px 16px;min-height:44px;cursor:pointer;white-space:nowrap;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 html.atlas section[data-room="listeners"] .lst-door:hover{border-color:var(--ice);background:rgba(134,203,254,.1)}
 html.atlas section[data-room="listeners"] .lst-door:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
 html.atlas section[data-room="listeners"] .lst-door .lst-star{font-size:12px;letter-spacing:0;opacity:.85}
 /* the selected (or hovered) artist's name, in the atlas's label voice. it rides the camera layer and is counter-scaled,
    so it stays 10.5px while the graph under it zooms */
-html.atlas section[data-room="listeners"] .lst-tag{transform-origin:0 0;transform:scale(var(--iz,1)) translate(-50%,-100%);font:400 10.5px/1.3 var(--mono);letter-spacing:.06em;color:var(--ice);background:none;border:0;border-radius:0;padding:2px 4px;text-shadow:0 0 6px rgba(10,1,24,.95),0 0 2px rgba(10,1,24,.95)}
+html.atlas section[data-room="listeners"] .lst-tag{transform-origin:0 0;transform:scale(var(--iz,1)) translate(-50%,-100%);font:400 12px/1.3 var(--mono);letter-spacing:.06em;color:var(--ice);background:none;border:0;border-radius:0;padding:2px 4px;text-shadow:0 0 6px rgba(10,1,24,.95),0 0 2px rgba(10,1,24,.95)}
 html.atlas section[data-room="listeners"] .lst-tag.below{transform:scale(var(--iz,1)) translate(-50%,0)}
 html.atlas section[data-room="listeners"] .lst-tag::before{content:"◦ ";color:rgba(134,203,254,.6)}
 html.atlas section[data-room="listeners"] .lst-hit{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
@@ -123,17 +123,17 @@ html.atlas section[data-room="listeners"] .lst-hit{touch-action:none;-webkit-tou
 @media (max-width:520px){
 html.atlas section[data-room="listeners"] .lst-tgw{gap:6px}
 html.atlas section[data-room="listeners"] .lst-toggle{gap:3px;padding:3px}
-html.atlas section[data-room="listeners"] .lst-toggle button{padding:10px 10px;min-height:44px;letter-spacing:.05em;font-size:10.5px;gap:6px}
+html.atlas section[data-room="listeners"] .lst-toggle button{padding:10px 10px;min-height:44px;letter-spacing:.05em;font-size:max(12px,10.5px);gap:6px}
 html.atlas section[data-room="listeners"] .lst-toggle .lst-sw{width:10px}
-html.atlas section[data-room="listeners"] .lst-door{padding:10px 11px;min-height:44px;letter-spacing:.05em;font-size:10.5px}
+html.atlas section[data-room="listeners"] .lst-door{padding:10px 11px;min-height:44px;letter-spacing:.05em;font-size:max(12px,10.5px)}
 }
 /* the compact card (\`less\`, the phone default): the rate strip, its reading and the disclosures wait behind \`more\`,
    so the graph gets the screen. the wall's first line and the tour caption still carry the claim */
 html.atlas.ai-less section[data-room="listeners"] .lst-extra{display:none}
 @media (max-width:359px){
-html.atlas section[data-room="listeners"] .lst-toggle button{padding:9px 8px;letter-spacing:.02em;font-size:10px;gap:4px}
+html.atlas section[data-room="listeners"] .lst-toggle button{padding:9px 8px;letter-spacing:.02em;font-size:max(12px,10px);gap:4px}
 html.atlas section[data-room="listeners"] .lst-toggle .lst-sw{width:7px}
-html.atlas section[data-room="listeners"] .lst-door{padding:9px 9px;letter-spacing:.02em;font-size:10px;gap:4px}
+html.atlas section[data-room="listeners"] .lst-door{padding:9px 9px;letter-spacing:.02em;font-size:max(12px,10px);gap:4px}
 }
 @media print{html.atlas section[data-room="listeners"] .lst-tgw,html.atlas section[data-room="listeners"] .lst-tag{display:none}}
 @media (forced-colors:active){html.atlas section[data-room="listeners"] .lst-door{forced-color-adjust:none;background:Canvas;color:CanvasText;border:1px solid CanvasText}}

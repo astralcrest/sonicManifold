@@ -10,79 +10,124 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../wall.css">
+<link rel="stylesheet" href="../wall.css?v=3">
 <style>
-#side h2 { font: 500 11px/1.3 var(--mono); letter-spacing: .14em; color: var(--mute); margin: 0 0 10px; }
-#bar { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 0 16px; }
-#bar button { min-height: 52px; font-size: 15px; flex: 1 1 40%; }
-#skip { --acc: var(--ink); background: var(--ink); color: var(--night); font-weight: 600; font-size: 18px !important; }
-#cv { cursor: pointer; }
+#side h2 { font: 500 13px/1.3 var(--mono); letter-spacing: .14em; color: #bdb3d8; margin: 0 0 8px; border: 0; padding: 0; }
+#head h1 { max-width: none; }
+@media (min-width: 901px) { #head h1 { font-size: 42px; } }
+#bar { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; }
+#bar button { min-height: 48px; font-size: 15px; flex: 1 1 40%; }
+#bar #back, #bar #fwd, #bar #undo { flex: 1 1 28%; min-height: 44px; font-size: 13px; }
+#skip { --acc: var(--ink); background: var(--ink); color: var(--night); font-weight: 600; font-size: 17px !important; }
 #back { --acc: var(--ice); color: var(--ice); }
+#back:disabled { color: #8a80a8; border-color: #3a3458; opacity: 1; cursor: not-allowed; }
 #hear { --acc: var(--ice); }
 #hear[aria-pressed="false"] { background: var(--ice); color: var(--night); }
 #hear[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--night); }
+.cap { font: 13px/1.45 var(--mono); color: #bdb3d8; margin: 6px 0 12px; max-width: none; }
+.cap b { color: var(--ink); font-weight: 500; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-#now { font: 500 17px/1.3 var(--sans); color: var(--ink); min-height: 3.2em; margin: 0 0 8px; overflow-wrap: anywhere; }
-#now small { display: block; font: 11px/1.5 var(--mono); color: var(--mute); margin-top: 4px; }
-#verdict { font: 12px/1.6 var(--mono); color: var(--ink); }
-#ev { font: 11px/1.6 var(--mono); color: var(--mute); }
-.say { font: 500 15px/1.4 var(--sans); color: #d8d0ee; margin: 14px 0 0; }
+.chips button, #undo { min-height: 40px; font-size: 13px; }
+#undo[hidden] { display: none; }
+#now { font: 500 17px/1.3 var(--sans); color: var(--ink); min-height: 3.6em; margin: 0 0 6px; overflow-wrap: anywhere; }
+#now small { display: block; font: 13px/1.5 var(--mono); color: #bdb3d8; margin-top: 4px; }
+#ev { font: 13px/1.45 var(--mono); color: #bdb3d8; margin: 0 0 6px; max-width: none; }
+#ev .lead2 { color: var(--ink); }
+.steps { list-style: none; margin: 0 0 14px; padding: 0; font: 500 15px/1.35 var(--sans); color: var(--ink); }
+.steps li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; margin: 0 0 6px; }
+.steps .st { width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--night); font: 600 12px/22px var(--mono); text-align: center; }
+.steps b { font-weight: 600; }
+.key { margin: 4px 0 8px; }
+#bend { min-height: 1em; }
+.read, .read li { list-style: none; padding-left: 0; }
+.key .keylab { color: #bdb3d8; font-size: 13px; letter-spacing: .06em; margin: 6px 0 0; }
+#verdict { font: 500 17px/1.35 var(--sans); color: var(--ink); margin: 8px 0 0; min-height: 3.1em; }
+#verdict small { display: block; font: 13px/1.5 var(--mono); color: #d8d0ee; margin-top: 4px; }
+#bend.idle { color: var(--mute); }
+.lines { margin: 8px 0 12px; }
+.lines .take { margin: 0; }
+.arm-press { color: var(--mint); } .arm-queue { color: #a48cf0; } .arm-shuffle { color: var(--amber); } .arm-bent { color: var(--ink); font-weight: 600; }
+#ev b { font-weight: 500; }
+details.fine { max-width: none; margin: 4px 0 0; }
+details.fine > summary { color: #bdb3d8; font-size: 13px; }
+details.fine > p { color: #bdb3d8; }
+.wrap #cv { cursor: default; }
+@media (min-width: 901px) { #bend { font-size: clamp(44px, 12cqi, 60px); } #side section { padding: 8px 0 0; border-top: 0; } #side { padding-top: 16px !important; padding-bottom: 12px !important; } .steps { margin-bottom: 10px; font-size: 14px; } .cap { margin: 4px 0 8px; } .lines { margin: 4px 0 8px; } .take { font-size: 16px !important; } #verdict { font-size: 16px; margin-top: 4px; } }
+@media (min-width: 901px) and (max-height: 940px) { #head { padding-top: 16px !important; padding-bottom: 12px !important; } .steps { margin-bottom: 6px; } .steps li { margin-bottom: 3px; } #now { min-height: 3.2em; } #side { padding-top: 10px !important; padding-bottom: 6px !important; } #head h1 { font-size: 34px; } #bend { font-size: 44px; } .take { font-size: 15px !important; } #bar button { min-height: 42px; } .cap { margin: 2px 0 4px; } .key { margin: 0 0 4px; } #verdict { min-height: 2.9em; } }
+@media (min-width: 901px) and (max-height: 760px) { .cap { display: none; } .steps { font-size: 13px; margin-bottom: 4px; } .steps li { margin: 2px 0; } #verdict { min-height: 2.2em; } #now { min-height: 2.6em; } #head { padding-top: 10px !important; padding-bottom: 8px !important; } #head h1 { font-size: 28px; } #bend { font-size: 36px; } .lines { margin: 2px 0 4px; } #side { padding-top: 6px !important; } #bar button { min-height: 38px; font-size: 14px; } #bar #back, #bar #fwd, #bar #undo { min-height: 38px; } .chips button, #undo { min-height: 34px; } .take { font-size: 14px !important; } #side section { padding-top: 2px; } #ev { margin: 0 0 4px; } #verdict { margin-top: 2px; } #now { margin: 0 0 2px; } .steps { margin-bottom: 2px; } .key { margin: 0 0 2px; } #bar { margin-bottom: 6px; } .key .keylab, #ev, #now small { font-size: 12px; line-height: 1.35; } #now { font-size: 15px; } #now small { margin-top: 1px; } .steps { font-size: 12.5px; line-height: 1.3; } details.fine { margin: 0; } }
 @media (max-width: 900px) {
-  #bar { position: sticky; bottom: 0; z-index: 2; background: var(--panel); padding: 10px 0; margin: 0 -16px; padding-left: 16px; padding-right: 16px; border-top: 1px solid var(--line); }
-  #bar button { padding-left: 10px; padding-right: 10px; }
-  #bar #back, #bar #fwd { min-height: 44px; }
+  #side { display: flex; flex-direction: column; }
+  #map { height: min(100vw, 38svh); }
+  #bar { order: -5; } .key { order: -4; margin: 0 0 8px; } .lines { order: -3; margin: 0 0 12px; } .cap { order: -2; margin: 0 0 12px; } .steps { order: -1; } #now { order: 2; } #side > section { order: 3; } details.fine { order: 4; }
+  .big { font-size: clamp(44px, 14vw, 64px); }
+  #head h1 { font-size: 28px; }
+  #bar { margin: 0 0 12px; }
+  #bar button { padding-left: 10px; padding-right: 10px; min-height: 48px; }
   #bar #hear { font-size: 14px; }
   #skip { font-size: 16px !important; }
+  #now { min-height: 5.2em; }
 }
+
+/* hard pass: swap is the one big button */
+#head .sub { font: 500 17px/1.4 var(--sans); color: #b9b0d4; margin: 8px 0 0; max-width: 640px; }
+#head .sub b { color: var(--ink); font-weight: 600; }
+#bar #skip { flex: 1 1 100%; min-height: 60px; background: var(--ice); border-color: var(--ice); color: var(--night); font: 600 18px/1.1 var(--sans) !important; letter-spacing: 0; border-radius: 30px; }
+#bar #hear[aria-pressed="false"] { background: transparent; color: var(--ink); border-color: var(--ice); }
+#bar #hear { flex: 2 1 40%; min-height: 44px; font-size: 13px; }
+#bar #back, #bar #fwd, #bar #undo { flex: 1 1 22%; }
+details.how > summary { font: 600 15px var(--sans); letter-spacing: 0; color: var(--ink); }
+details.more .chips { margin: 4px 0 10px; }
+details.more #ev { font: 13px/1.5 var(--mono); color: var(--mute); }
+@media (max-width: 900px) { details.how { order: 4; } #head .sub { font-size: 16px; } }
 </style>
 </head>
-<body data-wall="4" data-line="one real evening of my plays, in order. swap a song and watch the next few bend." data-do="press play to hear the evening, then swap a song to bend it." data-keys="press,auto,shuffle" style="--act: var(--ice); --acc: var(--ice)">
+<body data-wall="4" data-line="one real evening of my plays, in order, on my sound map." data-do="press swap next song." data-strip="compact" data-flow data-tight data-eyebrow="0" data-map="short" data-keys="press,auto,shuffle" style="--act: var(--ice); --acc: var(--ice)">
 <div class="wrap">
   <header id="head">
-    <p class="eyebrow"><a href="../../">sonic manifold</a><span>the haunted night</span><span class="tl">a toy</span></p>
-    <h1>one swap, and the next few songs <em>bend</em>.</h1>
+    <h1>change one song. how far does my night drift?</h1>
+    <p class="sub">press <b>swap next song</b> and watch the dashed line bend.</p>
   </header>
   <div id="map"><canvas id="cv" role="img" aria-label="my sound map as dim dots, with one real evening drawn as a ribbon of glyphs; your swaps draw the bent songs as hollow ink squares on a dashed line"></canvas></div>
   <main id="side">
+    <ul class="read" aria-label="how to read the picture">
+      <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="6" cy="11" r="3.4" fill="#7a6fc0"/><circle cx="13.5" cy="8" r="3.4" fill="#7a6fc0"/></svg><span>a dot = one artist i play<small>close together = they sound alike.</small></span></li>
+      <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M2 15Q7 2 11 10T18 5" fill="none" stroke="#bcd3ff" stroke-width="2.4"/></svg><span>bright line = one real evening<small>each mark is a song. its shape says who picked it.</small></span></li>
+      <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="5.5" fill="#9a90b8"/></svg><span>gray dot = the first song<small>it only marks the start.</small></span></li>
+      <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M1 16L19 4" stroke="#efe9ff" stroke-width="1.6" stroke-dasharray="3 3"/><rect x="5.5" y="5.5" width="9" height="9" fill="#06010f" stroke="#efe9ff" stroke-width="2"/></svg><span>dashed line = your swap<small>a hollow square is a song your swap changed.</small></span></li>
+    </ul>
     <div id="bar" role="group" aria-label="play controls">
-      <button type="button" id="hear" aria-pressed="false">play the evening</button>
-      <button type="button" id="skip">swap next song</button>
-      <button type="button" id="back">back one song</button>
-      <button type="button" id="fwd">next song</button>
+      <button type="button" id="skip" title="trade the next song for a nearby artist and watch the line bend">swap next song</button>
+      <button type="button" id="hear" aria-pressed="false" data-go="play the evening" title="hear a 30 second preview of each artist as the line walks">play the evening</button>
+      <button type="button" id="back" title="step back one song by hand">back</button>
+      <button type="button" id="fwd" title="step forward one song by hand. this does not swap anything">next</button>
+      <button type="button" id="undo" hidden title="put the real song back here">undo this swap</button>
     </div>
+    <p class="cap" id="cap"><b>back</b> and <b>next</b> only step, no swap. <span id="snd">sound off.</span></p>
     <div class="key" aria-live="polite">
-      <div class="big ink" id="bend"><span class="c">no swaps yet. press swap next song.</span></div>
-      <span class="keylab">how far your swapped songs sit from the real ones, as a share of the map</span>
+      <div class="big ink idle" id="bend">none</div>
+      <span class="keylab" id="keylab">how far your bent songs sit from the real ones, as a share of the map's width. press swap next song to see it.</span>
+      <p id="verdict"></p>
+    </div>
+    <div class="lines">
+      <p class="take"><b>takeaway:</b>in my log, when i broke auto-play's streak, the next song landed farther away.</p>
     </div>
     <p id="now" aria-live="polite"></p>
-    <div class="lines">
-      <p class="take"><b>takeaway:</b>when i break auto-play's streak, the next song lands farther away.</p>
-      <p class="ask"><b>open question:</b>one press bends a few songs. how many would it take to bend the whole night?</p>
-    </div>
-    <section>
-      <h2>how far the night bent</h2>
-      <p id="verdict" aria-live="polite"></p>
-    </section>
-    <section>
-      <h2>evening</h2>
+    <details class="how more"><summary>more to try: another evening</summary>
+      <div class="chips"><button type="button" id="next" title="a different real evening from my log">next evening</button><button type="button" id="reset" title="a random one of the recorded evenings">random evening</button></div>
       <p id="ev"></p>
-      <div class="chips"><button type="button" id="next">next evening</button><button type="button" id="reset">random evening</button></div>
-    </section>
-    <details class="how"><summary>how</summary>
-      <p>press play: the evening is heard song by song to the end, with the next song named. on a laptop, the arrow keys step and s swaps.</p>
-      <p>use next song, back one song, or tap a dot to jump. the bright line is the night so far.</p>
-      <p>press swap: the next song is replaced with a near one, and the dashed line bends away from the real one. bigger number, farther bend.</p>
     </details>
-    <details class="fine"><summary>the fine print</summary>
+    <details class="how"><summary>how this was made</summary>
+      <p>on a laptop, the arrow keys step and s swaps. hover any dot for its name.</p>
       <p>from my log: auto-play's own streak of songs stays close in sound. when i broke the streak the next song sat farther away, and when shuffle broke it, farther still. a direction, not a size.</p>
       <p>bend = average distance on the map, as a share of its width, song by song against the evening as it happened. a toy, not a test.</p>
       <p>the evenings here start at 5 pm or later and were picked to be mostly auto-play with one to five presses, so shuffle is rare (3 of 606 plays). the first song only marks the start.</p>
+      <p><b>open question:</b> one press bends a few songs. how many would it take to bend the whole night?</p>
       <p>the page keeps your place in the link only.</p>
     </details>
   </main>
 </div>
-<script src="../kiosk.js"></script>
-<script src="../wallkit.js"></script>
-<script src="haunted.js"></script>
+<script src="../kiosk.js?v=2"></script>
+<script src="../wallkit.js?v=5"></script>
+<script src="haunted.js?v=5"></script>
 </body>
 </html>

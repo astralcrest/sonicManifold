@@ -10,26 +10,30 @@
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/sonicManifold/favicon.ico">
 <link rel="icon" type="image/svg+xml" href="/sonicManifold/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/sonicManifold/apple-touch-icon.png">
+<!-- links are absolute on purpose: github pages serves this file from any depth under /sonicManifold/ -->
 <style>
 :root{--night:#0a0118;--ink:#ece8f4;--fog:#a49bbd;--ice:#86cbfe;--line:rgba(189,166,255,.19)}
 *{box-sizing:border-box}
 html{background:var(--night);color-scheme:dark}
-body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:radial-gradient(900px 520px at 50% 18%,rgba(139,111,214,.16),transparent 70%),var(--night);color:var(--ink);font:400 16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--night);color:var(--ink);font:400 16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
 main{flex:1;display:grid;place-items:center;align-content:center;gap:28px;padding:48px max(16px,env(safe-area-inset-left)) 32px;text-align:center}
-.disc{width:min(62vw,300px);aspect-ratio:1;border-radius:50%;position:relative;background:radial-gradient(circle,#0a0118 0 7%,#1b1230 7.5% 30%,transparent 30.5%),repeating-radial-gradient(circle,rgba(134,203,254,.22) 0 1px,#0d0718 1px 5px);box-shadow:0 0 0 1px rgba(134,203,254,.25),0 30px 80px -30px rgba(0,0,0,.8)}
-.disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 210deg,transparent 0 62%,rgba(134,203,254,.18) 70%,transparent 78%)}
-@media (prefers-reduced-motion:no-preference){.disc::after{animation:sp 9s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}}
-h1{margin:0;font:italic 600 clamp(30px,7vw,52px)/1.05 ui-serif,"Iowan Old Style",Georgia,serif;letter-spacing:-.015em}
-p{margin:0;max-width:36ch;color:var(--fog);font:500 12px/1.7 "IBM Plex Mono","SF Mono",ui-monospace,Menlo,monospace;letter-spacing:.04em}
+h1{margin:0;font:600 clamp(40px,8vw,88px)/1 "Instrument Sans",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;letter-spacing:-.03em}
+p{margin:0;max-width:34ch;color:var(--fog);font:400 19px/1.5 "Instrument Sans",-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
 p a{color:var(--ice)}
+.sm-doors{display:flex;flex-wrap:wrap;align-items:center;column-gap:1.4em;max-width:1280px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));border-top:1px solid var(--line);font:500 12px/1.4 "IBM Plex Mono",ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:lowercase;width:100%}
+.sm-doors a{display:inline-flex;align-items:center;min-height:44px;color:var(--fog);text-decoration:none}.sm-doors a:hover,.sm-doors a:focus-visible{color:var(--ice)}
+@media (max-width:559px){.sm-doors{display:grid;grid-template-columns:1fr 1fr;column-gap:1em}.sm-doors a{min-width:0;overflow-wrap:anywhere}}
+.go{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.go a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;border:1px solid rgba(134,203,254,.45);color:var(--ice);font:600 15px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;text-decoration:none}
+.go a.pri{background:var(--ice);color:#0a0118;border-color:var(--ice)}
 </style>
 </head>
 <body id="top">
 <main>
-<div class="disc" role="img" aria-label="a record with nothing pressed into it"></div>
 <h1>this groove is empty</h1>
-<p>nothing is pressed at this address. the needle can drop back on <a href="/sonicManifold/">the record</a>, or walk <a href="/sonicManifold/story.html">the story</a>.</p>
+<p>nothing is at this address. try the front, or play one of the 25 walls.</p>
+<div class="go"><a class="pri" href="/sonicManifold/">back to the front</a><a href="/sonicManifold/editions/walls/">play a wall</a></div>
 </main>
-<footer><nav class="sleeve" aria-label="sonic manifold, every room"><style>.sleeve{display:flex;flex-wrap:wrap;align-items:center;column-gap:.55em;max-width:1280px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));border-top:1px solid var(--sl-line,rgba(189,166,255,.19));font:500 11px/1.4 "IBM Plex Mono","SF Mono",ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:lowercase}.sleeve a{display:inline-flex;align-items:center;min-height:32px;color:var(--sl-fog,#a49bbd);text-decoration:none}.sleeve a:hover,.sleeve a:focus-visible,.sleeve a[aria-current]{color:var(--sl-on,#86cbfe)}.sleeve a[aria-current]{text-decoration:underline;text-underline-offset:4px}.sleeve span{display:inline-flex;align-items:center;column-gap:.55em;white-space:nowrap}.sleeve i{font-style:normal;color:var(--sl-fog,#a49bbd);opacity:.55}.sleeve .up{margin-left:auto;padding-left:1em}@media (max-width:559px){.sleeve{display:grid;grid-template-columns:1fr 1fr;column-gap:1em}.sleeve i{display:none}.sleeve .up{margin-left:0;padding-left:0}}@media (forced-colors:active){.sleeve a,.sleeve a[aria-current],.sleeve a:hover,.sleeve a:focus-visible{color:LinkText;-webkit-text-fill-color:LinkText}}@media (pointer:coarse){.sleeve a{min-height:44px}}</style><a href="/sonicManifold/" data-p="index.html">sonic manifold</a><span><i aria-hidden="true">&middot;</i><a href="/sonicManifold/#a-record" data-p="">the record</a></span><span><i aria-hidden="true">&middot;</i><a href="/sonicManifold/lab.html" data-p="lab.html">the lab: every chart</a></span><span><i aria-hidden="true">&middot;</i><a href="/sonicManifold/researcher.html" data-p="researcher.html">the report: the method</a></span><span><i aria-hidden="true">&middot;</i><a href="/sonicManifold/yourturn.html" data-p="yourturn.html bridge-index.html">your turn: your own log</a></span><span><i aria-hidden="true">&middot;</i><a href="/sonicManifold/colophon.html" data-p="colophon.html">how it was made</a></span><a class="up" href="#top">back to the top &uarr;</a><script>(function(){var p=location.pathname.split('/').pop()||'index.html',a=document.querySelectorAll('.sleeve a[data-p]');for(var i=0;i<a.length;i++)if((' '+a[i].getAttribute('data-p')+' ').indexOf(' '+p+' ')>-1)a[i].setAttribute('aria-current','page')})()</script></nav></footer>
+<footer class="sm-doors" aria-label="sonic manifold, every room"><a href="/sonicManifold/">the front</a><a href="/sonicManifold/story.html">the story</a><a href="/sonicManifold/lab.html">the lab</a><a href="/sonicManifold/researcher.html">the report</a><a href="/sonicManifold/yourturn.html">your turn</a><a href="/sonicManifold/editions/walls/">25 walls</a><a href="/sonicManifold/editions/show/">the show</a><a href="/sonicManifold/colophon.html">how it was made</a></footer>
 </body>
 </html>

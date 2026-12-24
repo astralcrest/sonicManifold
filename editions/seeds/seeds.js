@@ -4,13 +4,6 @@ var $ = WK.$, C = WK.C, D, M, FIT, LOOP, MAP, K, R;
 var S = { a: -1, b: -1, seed: 1, pa: null, pb: null, hit: null, ran: '', cur: null, dirty: true, fresh: false, done: false, lastG: -1 };
 // seed two's yellow is in no family color and no shared key color, so it never sinks into a cluster
 var VIO = '#8b6fd6', YEL = '#f5e642', INK = '#efe9ff', NIGHT = '#06010f';
-var keyEl = document.querySelector('#wk-strip .wk-keys');
-if (keyEl) [[INK, 'where they meet', 'the first stops of the two walks that sit in one neighborhood', '<path d="M4.5 4.5L15.5 15.5M15.5 4.5L4.5 15.5" stroke="' + INK + '" stroke-width="2.6" stroke-linecap="round"/>'],
-  [YEL, 'seed two', 'the auto-play walk from seed two', '<circle cx="10" cy="10" r="5.5" fill="' + YEL + '"/>'],
-  [VIO, 'seed one', 'the auto-play walk from seed one', '<circle cx="10" cy="10" r="6.5" fill="none" stroke="' + VIO + '" stroke-width="2.4"/>']].forEach(function (k) {
-  var li = document.createElement('li'); li.style.setProperty('--c', k[0]); li.title = k[2];
-  li.innerHTML = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">' + k[3] + '</svg>' + k[1]; keyEl.insertBefore(li, keyEl.firstChild);
-});
 
 function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
 function bigrams(s) { var o = {}, n = 0; s = ' ' + s + ' '; for (var i = 0; i < s.length - 1; i++) { o[s.substr(i, 2)] = (o[s.substr(i, 2)] || 0) + 1; n++; } return { o: o, n: n }; }
@@ -34,8 +27,7 @@ function resolve(q) {
   best = pick(function (i) { return N[i] === n; });
   if (best >= 0) return { i: best };
   if (T) { for (i = 0; i < M.N; i++) if (T[i] && T[i] === n && (best < 0 || D.pl[i] > D.pl[best])) best = i; if (best >= 0) return { i: best, song: WK.title(best) }; }
-  best = pick(function (i) { return N[i].indexOf(n) === 0; });
-  if (best >= 0) return { i: best };
+  if (n.length >= 3) { best = pick(function (i) { return N[i].indexOf(n) === 0; }); if (best >= 0) return { i: best }; }
   if (n.length >= 3) {
     best = pick(function (i) { return N[i].indexOf(n) >= 0; });
     if (best >= 0) return { i: best };
@@ -50,13 +42,14 @@ function resolve(q) {
 function setMsg(id, r, input) {
   var el = $(id), esc = WK.esc;
   if (r.empty) { el.textContent = 'type an artist or a song.'; return; }
-  if (!r.none) { el.innerHTML = r.song ? 'song "' + esc(r.song) + '", by ' + esc(D.n[r.i]) : esc(D.n[r.i]); return; }
-  el.innerHTML = 'not in my field. nearest names: ' + r.near.map(function (i) { return '<button type="button" data-i="' + i + '" data-t="' + input + '">' + esc(D.n[i]) + '</button>'; }).join('');
+  // the box already shows an exact name, so only a song, a prefix or a near match gets a line
+  if (!r.none) { el.innerHTML = r.song ? 'song "' + esc(r.song) + '", by ' + esc(D.n[r.i]) : norm(D.n[r.i]) === norm($(input).value) ? '' : esc(D.n[r.i]); return; }
+  el.innerHTML = 'not on my map. nearest names: ' + r.near.map(function (i) { return '<button type="button" data-i="' + i + '" data-t="' + input + '">' + esc(D.n[i]) + '</button>'; }).join(', ');
 }
 ['ma', 'mb'].forEach(function (id) {
   $(id).addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
-    $(b.getAttribute('data-t')).value = D.n[+b.getAttribute('data-i')]; run();
+    $(b.getAttribute('data-t')).value = D.n[+b.getAttribute('data-i')]; run(true);
   });
 });
 
@@ -73,20 +66,33 @@ function touchOf(a, b) {
 
 // the rule nearly always takes its top pick, so the same two seeds walk the same way every time: after a walk, the button draws a new pair instead
 var TOP = [];
-function newPair() {
+function newPair(user) {
   var g = LOOP.rng((Math.random() * 1e9) | 0), x = TOP[(g() * TOP.length) | 0], y = TOP[(g() * TOP.length) | 0];
   if (y === x) y = TOP[(TOP.indexOf(x) + 37) % TOP.length];
-  $('sa').value = D.n[x]; $('sb').value = D.n[y]; run();
+  $('sa').value = D.n[x]; $('sb').value = D.n[y]; run(user);
 }
 function setWalk(on) { ['hear', 'step', 'sn'].forEach(function (id) { $(id).disabled = !on; }); }
-function run() {
+function nm(i, c) { return '<b' + (c ? ' class="' + c + '"' : '') + '>' + WK.esc(D.n[i]) + '</b>'; }
+// a walk the visitor asked for: bring the step number into view, since the seed boxes sit far below it
+function showResult() {
+  var k = document.querySelector('#side .key'), how = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  if (!k) return;
+  if (matchMedia('(min-width: 901px)').matches) { k.scrollIntoView({ block: 'center', behavior: how }); return; }
+  // on a phone the map sticks to the top, so the number lands just under it
+  var m = $('map').getBoundingClientRect();
+  window.scrollBy({ top: k.getBoundingClientRect().top - Math.max(0, m.bottom) - 12, behavior: how });
+}
+function run(user) {
+  if (user && !$('sa').value.trim() && !$('sb').value.trim()) { newPair(true); return; }
   var ra = resolve($('sa').value), rb = resolve($('sb').value);
   setMsg('ma', ra, 'sa'); setMsg('mb', rb, 'sb');
+  $('na').textContent = ra.none ? $('sa').value.trim() : D.n[ra.i]; $('nb').textContent = rb.none ? $('sb').value.trim() : D.n[rb.i];
   if (ra.none || rb.none) {
     WK.stop(); S.a = S.b = -1; S.pa = S.pb = S.hit = S.cur = null; S.ran = ''; S.dirty = true;
     var big = $('big'); big.textContent = 'no walk'; big.className = 'big ink';
-    $('say').textContent = 'one of the seeds is not in my field, so there is nothing to walk yet.';
-    $('now').textContent = ''; $('fams').innerHTML = ''; $('run').textContent = 'walk both seeds';
+    $('say').textContent = 'one of the seeds is not on my map, so there is nothing to walk yet.';
+    $('now').textContent = ''; WK.legend({ fams: [] });
+    $('dg').style.setProperty('--m', '-10px'); $('sn').value = 0; $('sn').style.setProperty('--p', '0%');
     setWalk(false); hearLabel(); draw(); return;
   }
   var key = ra.i + '|' + rb.i;
@@ -98,13 +104,15 @@ function run() {
   else {
     big.textContent = h.step === 0 && h.a === 0 && h.b === 0 ? 'step 0' : 'step ' + h.step; big.className = 'big ink';
     var A = S.pa[h.a], B = S.pb[h.b], t1 = M.order[0];
-    $('say').textContent = (h.step === 0 ? 'the two seeds already sit in one neighborhood.' : 'the walks first meet at step ' + h.step + ': ' + (A === B ? 'both at ' + D.n[A] + (h.a !== h.b ? ' (seed one step ' + h.a + ', seed two step ' + h.b + ')' : '') : 'seed one at ' + D.n[A] + ' (step ' + h.a + '), seed two at ' + D.n[B] + ' (step ' + h.b + ')') + '.') + ((A === t1 || B === t1) && D.n[t1] ? ' ' + D.n[t1] + ' is my most played artist.' : '');
+    $('say').innerHTML = (h.step === 0 ? 'the two seeds already sit in one neighborhood.' : 'the walks first meet at step ' + h.step + ': ' + (A === B ? 'both at ' + nm(A) + (h.a !== h.b ? ' (seed one step ' + h.a + ', seed two step ' + h.b + ')' : '') : 'seed one at ' + nm(A, 'va') + ' (step ' + h.a + '), seed two at ' + nm(B, 'vb') + ' (step ' + h.b + ')') + '.') + ((A === t1 || B === t1) && D.n[t1] ? ' ' + WK.esc(D.n[t1]) + ' is my most played artist.' : '');
     $('sn').value = h.step;
   }
-  WK.famKey($('fams'), D, S.pa.concat(S.pb));
+  $('dg').style.setProperty('--m', 'calc(14px + (100% - 28px) * ' + (+$('sn').value / (S.pa.length - 1)) + ')');
+  WK.legend({ fams: { fam: D.fam, f: D.f, ids: S.pa.concat(S.pb) } });
   // the picture shows the walks up to the meeting; the first press still plays from the two seeds
   S.fresh = true; S.done = false; END = -1;
-  $('run').textContent = 'two new seeds'; WK.stop(); $('step').disabled = false; hearLabel(); where(); draw();
+  WK.stop(); $('step').disabled = false; hearLabel(); where(); draw();
+  if (user) showResult();
 }
 
 var AUX = null, lastI = -1, rep = 0, L = [], LIST = [], OFF = 0, END = -1, PT = 0, MAXPL = 1;
@@ -118,11 +126,20 @@ function wt(i) { return Math.log(1 + (D.pl ? D.pl[i] : 1)) / MAXPL; }
 
 // a name that already ends in a period (Bobby V.) gets no second one
 function dot(t) { return /[.!?]$/.test(t) ? t : t + '.'; }
+function at(p, s, last) { return WK.esc(D.n[p[s]] + ' (' + famLine(p, s) + ')' + dot(s < last ? ', then ' + D.n[p[s + 1]] : '')); }
 function where() {
   if (S.a < 0 || WK.playing()) return;
   var s = +$('sn').value, last = S.pa.length - 1;
   $('step').disabled = s >= last;
-  $('now').textContent = 'step ' + s + ' of ' + last + ': seed one is at ' + D.n[S.pa[s]] + ' (' + famLine(S.pa, s) + ')' + dot(s < last ? ', then ' + D.n[S.pa[s + 1]] : '') + ' seed two is at ' + D.n[S.pb[s]] + ' (' + famLine(S.pb, s) + ')' + dot(s < last ? ', then ' + D.n[S.pb[s + 1]] : '');
+  $('now').innerHTML = '<b class="va">seed one</b> is at ' + at(S.pa, s, last) + ' <b class="vb">seed two</b> is at ' + at(S.pb, s, last);
+}
+// the step slider: a filled track up to the thumb, a word readout, and a tick where the walks meet
+var SL = -1;
+function slid() {
+  var v = +$('sn').value, last = S.pa ? S.pa.length - 1 : 40, h = S.hit, m = h ? (h.never ? Math.max(h.a, h.b) : h.step) : -1;
+  if (v === SL && S.ran === slid.k) return; SL = v; slid.k = S.ran;
+  $('sn').style.setProperty('--p', 'calc(14px + (100% - 28px) * ' + v / last + ')');
+  $('so').textContent = S.a < 0 ? 'no walk yet' : 'step ' + v + ' of ' + last + (v === m ? (h.never ? ': closest' : ': they meet') : '');
 }
 function onst(k, info) {
   clearTimeout(PT);
@@ -149,6 +166,7 @@ function onst(k, info) {
 }
 
 function draw() {
+  slid();
   if (!MAP) return;
   MAP.begin(); var g = MAP.g, T = [];
   if (S.cur) { WK.pulse(g, MAP.X(S.cur.i), MAP.Y(S.cur.i), S.cur.col, 14); T.push([S.cur.i, D.n[S.cur.i], S.cur.col]); }
@@ -165,7 +183,7 @@ function tags(T) {
     for (s = 0; s < 6; s++) c.push([X + 12, Y - 14 - 24 * s], [X - 12 - w, Y - 14 - 24 * s], [X + 12, Y + 16 + 24 * s], [X - 12 - w, Y + 16 + 24 * s]);
     for (k = 0; k < c.length; k++) {
       x = Math.round(Math.max(2, Math.min(W - w - 2, c[k][0]))); y = Math.round(Math.max(12, Math.min(H - 12, c[k][1])));
-      ok = put.every(function (r) { return x + w + 2 <= r[0] || r[0] + r[2] + 2 <= x || y + 13 <= r[1] - 11 || r[1] + 13 <= y - 11; });
+      ok = put.every(function (r) { return x + w + 8 <= r[0] || r[0] + r[2] + 8 <= x || y + 13 + 6 <= r[1] - 11 || r[1] + 13 + 6 <= y - 11; });
       if (ok) break;
     }
     put.push([x, y, w]);
@@ -218,7 +236,8 @@ function hearLabel() {
 // the meeting is the point: a press plays to two steps past it (or past the closest pass), and keep going plays the rest
 function stopAt() { var h = S.hit, last = S.pa.length - 1; return h ? Math.min(last, (h.never ? Math.max(h.a, h.b) : h.step) + 2) : last; }
 function go(o) { clearTimeout(PT); OFF = o; WK.play(LIST.slice(o), onst); }
-function playFrom(s) {
+// w = 1: a tap on seed two's stop, so its clip plays first, not seed one's at the same step
+function playFrom(s, w) {
   if (S.a < 0) return;
   var last = S.pa.length - 1, e = s <= stopAt() ? stopAt() : last;
   S.fresh = false; S.done = false; S.lastG = -1; clearTimeout(PT);
@@ -230,7 +249,7 @@ function playFrom(s) {
       if (S.pb[j] !== S.pa[j] && WK.title(S.pb[j])) { LIST.push({ i: S.pb[j], tag: 'seed two' }); L.push({ step: j, w: 1 }); }
     }
     if (!LIST.length) { $('now').textContent = 'no preview for these stops.'; hearLabel(); return; }
-    go(0);
+    go(w && L.length > 1 && L[0].step === s && !L[0].w && L[1].step === s ? 1 : 0);
   }, function () { $('now').textContent = 'the previews did not load. reload the page.'; });
 }
 function jump(s) {
@@ -250,11 +269,17 @@ document.addEventListener('keydown', function (e) {
   if (/INPUT|TEXTAREA/.test((e.target.tagName || '')) && e.target.type !== 'range') return;
   if (e.key === 'ArrowRight') { jump(+$('sn').value + 1); e.preventDefault(); } else if (e.key === 'ArrowLeft') { jump(+$('sn').value - 1); e.preventDefault(); }
 });
-$('run').addEventListener('click', function () { if (S.dirty || S.a < 0) run(); else newPair(); });
-['sa', 'sb'].forEach(function (id) { $(id).addEventListener('keydown', function (e) { if (e.key === 'Enter') run(); }); $(id).addEventListener('input', function () { S.dirty = true; $('run').textContent = 'walk both seeds'; }); });
+$('run').addEventListener('click', function () { run(true); });
+$('rnd').addEventListener('click', function () { newPair(true); });
+['sa', 'sb'].forEach(function (id) { $(id).addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.target.blur(); run(true); } }); $(id).addEventListener('input', function () { S.dirty = true; }); });
 $('back').addEventListener('click', function (e) { if (history.length > 1 && document.referrer && !/kiosk=1/.test(location.search)) { e.preventDefault(); history.back(); } });
 
-function sizeUp() { MAP.resize(); draw(); }
+function placeKey() {
+  var box = document.querySelector('.wk-leg'), ul = document.querySelector('ul.read'), side = $('side'); if (!box || !ul) return;
+  if (window.innerWidth <= 900) { if (ul.parentNode !== side) side.insertBefore(ul, side.firstChild); box.style.display = 'none'; }
+  else { if (ul.parentNode !== box) box.insertBefore(ul, box.querySelector('.wk-fams')); box.style.display = ''; }
+}
+function sizeUp() { placeKey(); MAP.resize(); draw(); }
 WK.boot([]).then(function (b) {
   D = b.D; M = b.M; FIT = b.FIT; LOOP = b.LOOP; K = FIT.queue.K;
   // same neighborhood = within the median distance from an artist to its own sixth-nearest neighbor
@@ -262,13 +287,18 @@ WK.boot([]).then(function (b) {
   ds.sort(function (x, y) { return x - y; }); R = ds[ds.length >> 1];
   $('def').textContent = 'same neighborhood: two stops within ' + (R / M.RH).toFixed(2) + ' of one random hop in sound, the median distance from an artist to its sixth-nearest. rule: the auto-play rule matched to my log, ' + M.N.toLocaleString('en-US') + ' artists, 40 steps. a toy, not a prediction.';
   MAXPL = Math.log(1 + Math.max.apply(null, D.pl));
-  MAP = new WK.Map($('map'), $('cv'), D, M, { tap: function (i) {
-    if (S.a >= 0) { var ka = S.pa.indexOf(i), kb = S.pb.indexOf(i), t = ka >= 0 && kb >= 0 ? Math.min(ka, kb) : ka >= 0 ? ka : kb; if (t >= 0) { jump(t); playFrom(t); return; } }
+  MAP = new WK.Map($('map'), $('cv'), D, M, {}); MAP.resize();
+  // click, not pointerdown: a swipe that starts on the map scrolls the page and must not start a song. the nearest dot, the same one the hover chip names
+  $('cv').addEventListener('click', function (e) {
+    var r = $('cv').getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, i = -1, bd = 14 * 14, n, dx, dy, d;
+    for (n = 0; n < D.xy.length; n++) { dx = MAP.X(n) - x; dy = MAP.Y(n) - y; d = dx * dx + dy * dy; if (d < bd) { bd = d; i = n; } }
+    if (i < 0) return;
+    if (S.a >= 0) { var ka = S.pa.indexOf(i), kb = S.pb.indexOf(i), t = ka >= 0 && kb >= 0 ? Math.min(ka, kb) : ka >= 0 ? ka : kb; if (t >= 0) { if (WK.playing()) WK.stop(); jump(t); playFrom(t, t !== ka ? 1 : 0); return; } }
     WK.play([{ i: i, tag: 'tap' }], onst);
-  } }); MAP.resize();
+  });
   window.addEventListener('resize', sizeUp);
   WK.pv().catch(function () {});
   for (i = 0; i < 150; i++) if (D.n[M.order ? M.order[i] : i]) TOP.push(M.order[i]);
-  newPair();
+  newPair(); placeKey();
 });
 })();

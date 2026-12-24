@@ -8,7 +8,7 @@ html.atlas .atlas-photodock-standalone{position:fixed;top:calc(env(safe-area-ins
 
 html.atlas .atlas-photogroup{position:relative;display:flex;align-items:flex-start}
 
-html.atlas .atlas-chip{font:600 10.5px/1 var(--mono,"JetBrains Mono",monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);background:rgba(10,1,24,.55);border:1px solid var(--line);border-radius:3px;padding:9px 11px;min-height:38px;cursor:pointer;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+html.atlas .atlas-chip{font:600 12px/1 var(--mono,"JetBrains Mono",monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);background:rgba(10,1,24,.55);border:1px solid var(--line);border-radius:3px;padding:9px 11px;min-height:38px;cursor:pointer;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 html.atlas .atlas-chip:hover{color:var(--ink);border-color:rgba(134,203,254,.5)}
 html.atlas .atlas-chip:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
 html.atlas .atlas-chip[aria-pressed="true"]{color:var(--ice);border-color:rgba(134,203,254,.6);background:rgba(134,203,254,.12)}

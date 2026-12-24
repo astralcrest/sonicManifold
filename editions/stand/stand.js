@@ -1,8 +1,8 @@
 (function () {
 'use strict';
 var $ = WK.$, P = WK.P, PAL = P.PAL, D, MAP, cv = $('cv'), EX = {}, IDX = {}, FN = [];
-var S = { picks: [], mark: null, near: [], cur: null, k: -1, k0: 0, miss: [] };
-var IDLE = 'sound: tap any shape or name to hear it, only when sound is on.';
+var S = { picks: [], mark: null, near: [], cur: null, k: -1, last: -1, k0: 0, miss: [], t0: 0 };
+var IDLE = 'tap any dot or name to hear it.';
 var CH = [], HIT = 20;
 
 function fam(i) { return D.fam[D.f[i]]; }
@@ -20,7 +20,8 @@ function flag(k, why) {
   if (why) a.setAttribute('aria-invalid', 'true'); else a.removeAttribute('aria-invalid');
   m.textContent = why || ''; m.hidden = !why;
 }
-function place(hear) {
+function same() { var seen = {}, o = [], i; for (var k = 0; k < 5; k++) { i = find($('a' + k).value); if (i >= 0 && !seen[i]) { seen[i] = 1; o.push(i); } } return o.join(); }
+function place(hear, human) {
   var seen = {}, picks = [], k, miss = [], v, i;
   for (k = 0; k < 5; k++) {
     v = $('a' + k).value; if (!v.trim()) { flag(k, ''); continue; }
@@ -29,7 +30,8 @@ function place(hear) {
     flag(k, '');
     if (!seen[i]) { seen[i] = 1; picks.push(i); }
   }
-  S.picks = picks; S.miss = miss; S.mark = null; S.near = []; S.k = -1; S.cur = null;
+  if (hear && human && !picks.length && !miss.length) flag(0, 'type an artist here first.');
+  S.picks = picks; S.miss = miss; S.mark = null; S.near = []; S.k = -1; S.last = -1; S.cur = null;
   if (picks.length) {
     var mx = 0, my = 0, m = [0, 0, 0], n = picks.length;
     picks.forEach(function (i) { mx += D.xy[i][0]; my += D.xy[i][1]; for (var c = 0; c < 3; c++) m[c] += D.p[i][c] / n; });
@@ -39,16 +41,24 @@ function place(hear) {
     d.sort(function (a, b) { return a[0] - b[0]; });
     S.near = d.slice(0, 10).map(function (x) { return x[1]; });
   }
-  WK.stop(); WK.still(); draw(); out(); hearLabel();
-  if (hear && S.near.length) walkFrom(0);
-  else if (hear && !miss.length) { $('a0').closest('fieldset').scrollIntoView({ block: 'nearest' }); $('a0').focus({ preventScroll: true }); }
+  WK.stop(); WK.still(); draw(); out();
+  if (hear && S.near.length) { walkFrom(0); show($('res')); }
+  // inside the front the wall presses its own button on a timer: only a real press points at the boxes
+  else if (hear && human) { var bad = document.querySelector('.ins input[aria-invalid="true"]') || $('a0'); if (bad.closest('details')) bad.closest('details').open = true; bad.focus({ preventScroll: true }); }
+}
+// scrolls the page, never scrollIntoView, which would also move the front around a framed wall. only moves if the block is not already in view under the pinned map
+function show(el) {
+  var m = $('map').getBoundingClientRect(), nh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nh')) || 52;
+  var top = getComputedStyle($('map')).position === 'sticky' && innerWidth <= 900 ? nh + m.height + 8 : nh + 8;
+  var r = el.getBoundingClientRect();
+  if (r.top >= top && r.top < innerHeight - 320) return;
+  scrollTo({ top: scrollY + r.top - top, behavior: 'smooth' });
 }
 function walkFrom(k0) {
   if (!S.near.length) { $('now').textContent = 'place yourself first.'; return; }
   S.k0 = k0;
   WK.play(S.near.slice(k0).map(function (i) { return { i: i, tag: 'near' }; }), onst).then(function () {
     if (!WK.playing()) { $('now').textContent = 'no clip for ' + D.n[S.near[k0]] + ' or the ones after it.'; }
-    hearLabel();
   });
 }
 function jump(i) {
@@ -103,7 +113,7 @@ function tagDraw(t, fg) {
 function onst(k, info) {
   if (info) {
     var tap = info.tag === 'tap', tot = S.near.length, kk = S.k0 + k;
-    S.cur = { i: info.i, col: tap ? PAL.mint : PAL.ice }; S.k = tap ? -1 : kk;
+    S.cur = { i: info.i, col: tap ? PAL.ink : PAL.ice }; S.k = tap ? -1 : kk; if (!tap) S.last = kk;
     if (tap) $('now').textContent = 'hearing ' + info.title + ' by ' + D.n[info.i] + ' (' + fam(info.i) + ').';
     else {
       var prev = kk > 0 ? fam(S.near[kk - 1]) : null, nx = kk + 1 < tot ? ', then ' + D.n[S.near[kk + 1]] : ', the last one';
@@ -111,7 +121,7 @@ function onst(k, info) {
     }
     WK.live(draw);
   } else { S.cur = null; S.k = -1; WK.still(); draw(); $('now').textContent = IDLE; }
-  marks(); hearLabel();
+  marks();
 }
 // the ten sit only a few pixels apart on the flat map, so each gets a numbered chip on a circle around the ring,
 // in the same turn order as the true spots, with a thin line back to where it really sits
@@ -199,48 +209,55 @@ function chipAt(e) {
   return best;
 }
 function out() {
-  var ul = $('near'), fm = {}, html = '', ctl = ['clear', 'hear', 'next'];
-  ctl.forEach(function (id) { $(id).hidden = !S.mark; });
+  var ul = $('near'), fm = {}, html = '', mf = {}, nf = 0, mfn = 0;
+  ['ctl', 'ctlnote'].forEach(function (id) { $(id).hidden = !S.mark; });
+  $('num').hidden = $('numlab').hidden = !S.mark;
+  var miss = S.miss.length ? 'no match: ' + S.miss.join(', ') + '.' : '';
+  if (D) WK.legend({ fams: S.mark ? { fam: D.fam, f: D.f, ids: S.near } : true });
   if (!S.mark) {
-    $('num').innerHTML = '<span class="c">not placed yet</span>'; ul.innerHTML = '';
-    $('say').textContent = S.miss.length ? 'no match: ' + S.miss.join(', ') + '. pick names from the list as you type.' : 'type one to five artists you like, then press place me.';
+    ul.innerHTML = '';
+    $('say').textContent = miss ? miss + ' pick names from the list as you type.' : 'your ten nearest show up here.';
     return;
   }
   S.near.forEach(function (i, q) {
     fm[D.f[i]] = 1;
     html += '<li><button type="button" class="nb" data-i="' + i + '" aria-label="hear ' + WK.esc(D.n[i]) + '"><b class="q">' + (q + 1) + '</b><span class="sw" style="background:' + fc(i) + '"></span><span class="tx"><span class="nm">' + WK.esc(D.n[i]) + '</span><span class="fm">' + WK.esc(fam(i)) + '</span></span></button></li>';
   });
+  S.picks.forEach(function (i) { mf[D.f[i]] = 1; });
+  nf = Object.keys(fm).length; mfn = Object.keys(mf).length;
   ul.innerHTML = html; marks();
-  $('num').innerHTML = '<span>' + Object.keys(fm).length + '</span>';
-  $('say').textContent = S.picks.length + ' placed' + (S.miss.length ? '; no match: ' + S.miss.join(', ') : '') + '. the white ring is the middle of your artists on my map. the ten nearest to it are numbered, nearest first, and play one after another. tap one to jump there.';
+  $('num').innerHTML = '<span>' + nf + '</span>';
+  var fw = function (n) { return n + ' genre ' + (n === 1 ? 'family' : 'families'); };
+  $('say').textContent = (S.picks.length > 1 ? 'your ' + S.picks.length + ' artists sit in ' + fw(mfn) + '. the ten nearest to their ring come from ' + nf + '.' : 'the ten nearest to your artist come from ' + fw(nf) + '.') + (miss ? ' ' + miss : '');
 }
 function marks() {
   var bs = $('near').querySelectorAll('.nb'), q;
   for (q = 0; q < bs.length; q++) bs[q].classList.toggle('on', q === S.k);
 }
-function hearLabel() {
-  var p = WK.playing(); $('hear').setAttribute('aria-pressed', p ? 'true' : 'false');
-  $('hear').textContent = p ? 'stop the walk' : 'hear the ten nearest';
-}
 
 // these buttons do not start with play/hear, so the shared auto sound-on misses them
-$('go').addEventListener('click', function () { WK.setSound(true); place(true); });
-document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target && e.target.tagName === 'INPUT') { WK.setSound(true); place(true); } });
+$('go').addEventListener('click', function (e) {
+  // the front's timed press with nothing typed does nothing at all
+  if (!e.isTrusted && !same() && !S.picks.length) return;
+  WK.setSound(true); place(true, e.isTrusted);
+});
+document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target && e.target.tagName === 'INPUT') { WK.setSound(true); place(true, true); } });
 for (var q = 0; q < 5; q++) {
-  $('a' + q).addEventListener('change', function (e) { if (find(e.target.value) >= 0) place(false); });
-  $('a' + q).addEventListener('input', function (e) { if (e.target.hasAttribute('aria-invalid')) flag(+e.target.id.slice(1), ''); });
+  // Enter fires change right after keydown: re-placing the same artists there would stop the walk Enter just started
+  $('a' + q).addEventListener('change', function (e) { if (find(e.target.value) >= 0 && same() !== S.picks.join()) place(false); });
+  $('a' + q).addEventListener('input', function (e) {
+    var v = e.target.value, k = +e.target.id.slice(1);
+    if (v.trim() && find(v) < 0 && D && !partial(v)) flag(k, 'not on my map'); else if (e.target.hasAttribute('aria-invalid')) flag(k, '');
+  });
 }
 $('clear').addEventListener('click', function () {
   for (var k = 0; k < 5; k++) $('a' + k).value = '';
   $('now').textContent = IDLE; place(false);
 });
-$('hear').addEventListener('click', function () {
-  if (WK.playing()) { WK.stop(); return; }
-  walkFrom(0);
-});
 $('next').addEventListener('click', function () {
   if (!S.near.length) return;
-  WK.setSound(true); walkFrom(S.k >= 0 ? (S.k + 1) % S.near.length : 0);
+  // after a stop, next goes on from the last stop heard instead of starting over
+  WK.setSound(true); walkFrom(((S.k >= 0 ? S.k : S.last) + 1) % S.near.length);
 });
 $('near').addEventListener('click', function (e) {
   var b = e.target.closest ? e.target.closest('.nb') : null; if (b) { WK.setSound(true); walkFrom(S.near.indexOf(+b.getAttribute('data-i'))); }
@@ -271,8 +288,7 @@ WK.boot().then(function (b) {
   D.n.forEach(function (n, i) { var f = fold(n); if (EX[n] == null) EX[n] = i; if (IDX[f] == null) IDX[f] = i; FN.push(f); html += '<option value="' + WK.esc(n) + '">'; });
   dl.innerHTML = html;
   $('cnt').textContent = D.n.length.toLocaleString('en-US');
-  WK.famKey($('fams'), D, D.fam.map(function (_, f) { return D.f.indexOf(f); }));
-  WK.pv(); draw(); out(); hearLabel();
+  WK.pv(); draw(); out();
   $('meta').textContent = 'data: ' + D.n.length + ' artists on my sound map.';
 }).catch(function () { $('say').textContent = 'the data did not load. reload the page.'; });
 })();

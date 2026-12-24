@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://astralcrest.github.io/sonicManifold/bridge-index.html">
 <meta property="og:title" content="your turn: the probe &middot; sonic manifold">
-<meta property="og:description" content="Drop your Spotify export; the probe runs locally and tells you how much more your taps cross than your queue's. Nothing leaves your machine.">
+<meta property="og:description" content="Drop your Spotify export; the probe runs locally and tells you how much more your presses cross than auto-play's. Nothing leaves your machine.">
 <meta property="og:image" content="https://astralcrest.github.io/sonicManifold/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="your turn: the probe &middot; sonic manifold">
@@ -36,9 +36,7 @@
   ::selection{background:rgba(134,203,254,.28);color:#fff}
   html,body{margin:0}
   body{
-    background:
-      radial-gradient(1200px 600px at 70% -10%, rgba(139,111,214,.14), transparent 60%),
-      var(--bg);
+    background:var(--bg);
     color:var(--ink); font-family:var(--sans);
     line-height:1.5; -webkit-font-smoothing:antialiased;
     padding:32px 20px 80px; letter-spacing:.1px;
@@ -49,15 +47,15 @@
     color:var(--ui);margin:0 0 10px; font-family:var(--mono);
   }
   h1{
-    font:italic 600 clamp(28px,5.5vw,42px)/1.16 ui-serif,"Iowan Old Style",Georgia,serif;
-    letter-spacing:-.01em;margin:0 0 18px;color:var(--ink);
+    font:700 clamp(28px,5.5vw,42px)/1.16 var(--sans);
+    letter-spacing:-.02em;margin:0 0 18px;color:var(--ink);
   }
   .sub{color:var(--dim);font-size:14px;margin:0 0 26px;max-width:60ch}
   .sub b{color:var(--ink);font-weight:600}
   .privacy{
     display:flex;gap:12px;align-items:flex-start;
     border:1px solid var(--ui-dk);border-radius:10px;
-    background:linear-gradient(180deg,rgba(134,203,254,.07),rgba(134,203,254,.02));
+    background:var(--panel);
     padding:13px 15px;margin:0 0 24px;font-size:13px;color:var(--ink);
   }
   .privacy .dot{color:var(--ui);font-size:16px;line-height:1.3}
@@ -91,11 +89,11 @@
   button.ghost{background:transparent;color:var(--dim);border:1px solid var(--line)}
   .bx-share{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
   a.bx-btn{font-family:var(--mono);font-size:12px;letter-spacing:.04em;padding:11px 16px;border-radius:8px;text-decoration:none;color:var(--ui);border:1px solid rgba(134,203,254,.45);background:rgba(134,203,254,.06)}
-  .bx-ask{color:var(--faint);font-size:11.5px;font-family:var(--mono);line-height:1.7;margin-top:10px}
+  .bx-ask{color:var(--faint);font-size:max(12px,11.5px);font-family:var(--mono);line-height:1.7;margin-top:10px}
   .status{font-family:var(--mono);font-size:12px;color:var(--dim)}
   .log{
-    font-family:var(--mono);font-size:11px;color:var(--faint);
-    white-space:pre-wrap;margin-top:14px;max-height:160px;overflow:auto;
+    font-family:var(--mono);font-size:max(12px,11px);color:var(--faint);
+    white-space:pre-wrap;overflow-wrap:anywhere;margin-top:14px;
     border-top:1px solid var(--line);padding-top:12px;display:none;
   }
   .log.show{display:block}
@@ -103,26 +101,26 @@
   #results{display:none}
   #results.show{display:block}
   .verdict{
-    font-size:19px;line-height:1.45;color:var(--ink);margin:0 0 4px;font-weight:500;
+    font-size:clamp(20px,2.6vw,24px);line-height:1.4;color:var(--ink);margin:0 0 6px;font-weight:600;
   }
-  .verdict .bi{color:var(--ui);font-weight:700;font-family:var(--mono)}
+  .verdict .bi{color:var(--ink);font-weight:700;font-family:var(--mono)}
   .verdict .fl{color:var(--dim);font-family:var(--mono)}
   .refline{font-size:13px;color:var(--dim);margin:0 0 22px}
   .refline b{color:var(--ink)}
   .hero{
     display:flex;align-items:baseline;gap:14px;margin:6px 0 20px;
-    padding:18px 20px;border:1px solid var(--ui-dk);border-radius:12px;
-    background:linear-gradient(180deg,rgba(134,203,254,.06),transparent);
+    padding:18px 20px;border:1px solid var(--line);border-radius:12px;
+    background:var(--panel);
   }
-  .hero .num{font-family:var(--mono);font-size:52px;font-weight:700;color:var(--ui);line-height:1}
+  .hero .num{font-family:var(--mono);font-size:52px;font-weight:700;color:var(--ink);line-height:1}
   .hero .lab{color:var(--dim);font-size:13px}
   .hero .ci{color:var(--faint);font-size:12px;font-family:var(--mono)}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:4px 0}
   .tile{border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:13px 14px}
-  .tile .k{font-size:11px;color:var(--dim);text-transform:lowercase;letter-spacing:.06em;font-family:var(--mono)}
+  .tile .k{font-size:max(12px,11px);color:var(--dim);text-transform:lowercase;letter-spacing:.06em;font-family:var(--mono)}
   .tile .v{font-size:22px;font-weight:600;color:var(--ink);font-family:var(--mono);margin-top:3px}
-  .tile .v.mint{color:var(--mint)}
-  .tile .x{font-size:11px;color:var(--dim);margin-top:2px}
+  .tile .v.mint{color:var(--mint)}.tile .v.violet{color:var(--violet)}
+  .tile .x{font-size:max(12px,11px);color:var(--dim);margin-top:2px}
   .barwrap{margin:20px 0 6px}
   .barwrap .lab{font-size:12px;color:var(--dim);font-family:var(--mono);margin-bottom:7px;display:flex;justify-content:space-between}
   .bar{height:9px;border-radius:5px;background:#1a1230;position:relative;overflow:hidden;margin-bottom:12px}
@@ -131,17 +129,17 @@
   .bar .algo{background:var(--violet)}
   .err{color:var(--bad);font-size:13px;font-family:var(--mono);margin-top:12px;display:none}
   .err.show{display:block}
-  .foot{color:var(--faint);font-size:11px;font-family:var(--mono);margin-top:34px;line-height:1.7}
+  .foot{color:var(--faint);font-size:max(12px,11px);font-family:var(--mono);margin-top:34px;line-height:1.7}
   .foot a{color:var(--dim)}
   details{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
   summary{font-family:var(--mono);font-size:12px;color:var(--dim);cursor:pointer}
-  pre{font-family:var(--mono);font-size:11px;color:var(--faint);overflow:auto;background:#0d0619;padding:12px;border-radius:8px}
+  pre{font-family:var(--mono);font-size:max(12px,11px);color:var(--faint);white-space:pre-wrap;overflow-wrap:anywhere;background:#0d0619;padding:12px;border-radius:8px}
 #bxMail{background:var(--ui);color:#0a0118;font-weight:700;border:none}#bxMail:hover{filter:brightness(1.1)}#bxCopy{background:transparent;border:1px solid rgba(164,155,189,.4);color:#a49bbd}
 
 /* heading structure */
 h2{
-  font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.2em;
-  text-transform:lowercase;color:var(--dim);margin:32px 0 12px;
+  font-family:var(--sans);font-size:clamp(20px,3vw,26px);font-weight:600;line-height:1.25;letter-spacing:-.01em;
+  text-transform:lowercase;color:var(--ink);margin:40px 0 12px;
 }
 section:first-of-type h2{margin-top:0}
 
@@ -152,25 +150,28 @@ section:first-of-type h2{margin-top:0}
 }
 
 /* runtime note */
-.note{font-family:var(--mono);font-size:11.5px;color:var(--faint);margin:10px 0 0;line-height:1.6}
+.note{font-family:var(--mono);font-size:max(12px,11.5px);color:var(--faint);margin:10px 0 0;line-height:1.6}
 
 /* demo button + badge */
 button.ghost.demo{border-color:rgba(134,203,254,.45);color:var(--ice)}
 button.ghost.demo:hover{background:rgba(134,203,254,.08)}
 .demo-badge{
-  display:none;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;
+  display:none;align-items:center;gap:7px;font-family:var(--mono);font-size:max(12px,11px);
   letter-spacing:.06em;text-transform:lowercase;color:var(--ice);
   border:1px solid rgba(134,203,254,.4);background:rgba(134,203,254,.06);
   border-radius:7px;padding:7px 12px;margin:0 0 16px;
 }
 .demo-badge.show{display:inline-flex}
+#results{scroll-margin-top:28px}@media(max-width:768px){#results{scroll-margin-top:90px}}
+.demo-badge.show~.hero .num{color:var(--dim)}
+.demo-badge.show~.hero .num::after{content:' sample';font:500 13px var(--mono);color:var(--ui);margin-left:8px}
 
 /* progress bar */
 .progress{margin-top:16px;display:none}
 .progress.show{display:block}
 .progress-track{height:8px;border-radius:5px;background:#1a1230;overflow:hidden}
 .progress-fill{height:100%;width:0%;background:var(--ui);border-radius:5px;transition:width .35s ease}
-.progress-stage{font-family:var(--mono);font-size:11.5px;color:var(--dim);margin-top:7px;display:flex;justify-content:space-between;gap:10px}
+.progress-stage{font-family:var(--mono);font-size:max(12px,11.5px);color:var(--dim);margin-top:7px;display:flex;justify-content:space-between;gap:10px}
 .progress-stage .pct{color:var(--faint);flex:0 0 auto}
 
 /* responsive: phones */
@@ -178,7 +179,7 @@ button.ghost.demo:hover{background:rgba(134,203,254,.08)}
   body{padding:22px 14px 64px}
   h1{font-size:clamp(26px,7.6vw,32px);letter-spacing:-.01em}
   .sub{font-size:13px}
-  h2{font-size:10.5px;margin:28px 0 10px}
+  h2{font-size:20px;margin:30px 0 10px}
   .card{padding:16px}
   .drop{padding:22px 14px}
   .row{flex-direction:column;align-items:stretch}
@@ -189,8 +190,8 @@ button.ghost.demo:hover{background:rgba(134,203,254,.08)}
   .grid{grid-template-columns:repeat(2,1fr)}
   .bx-share{flex-direction:column}
   .bx-share .bx-btn{width:100%;text-align:center}
-  .foot{font-size:10.5px}
-  .verdict{font-size:16.5px}
+  .foot{font-size:max(12px,10.5px)}
+  .verdict{font-size:19px}
   .progress-stage{flex-direction:column;gap:2px}
 }
 
@@ -212,40 +213,46 @@ button.ghost.demo:hover{background:rgba(134,203,254,.08)}
   button,input,select,button:disabled,button[aria-disabled=true]{color:#111;background:#fff;border-color:#999}
 }
   .turns{font:12px/1.6 var(--mono);color:var(--dim);margin:-12px 0 24px;max-width:62ch}
+  .need{font-size:15px;color:var(--ink);margin:-10px 0 26px;max-width:60ch}.need b{font-weight:600}
+  .steps{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px;font-size:15px;color:var(--ink)}
+  .steps li{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start}
+  .steps .st{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font:600 13px/26px var(--mono);text-align:center}
+  .wait{font-size:14px;color:var(--dim);margin:0}
+  .nf{font:12px var(--mono);color:var(--faint)}#go:not(:disabled)~.nf{display:none}
+  .drop{padding:18px}
+  @media(max-width:768px){.turns a{display:inline-flex;align-items:center;min-height:44px}}
   .turns b{color:var(--ink);font-weight:600}.turns a{color:var(--ui);white-space:nowrap}
   .nojs{font:12px/1.6 var(--mono);color:var(--ink);border:1px dashed var(--ui-dk);border-radius:10px;padding:14px 16px;margin:0}
   .nojs a{color:var(--ui)}
-  footer .sleeve{margin-top:40px}
+  .sm-doors{display:flex;flex-wrap:wrap;align-items:center;column-gap:1.4em;max-width:1280px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));border-top:1px solid var(--line,#2a2140);font:500 12px/1.4 "IBM Plex Mono",ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:lowercase;width:100%}.sm-doors a{display:inline-flex;align-items:center;min-height:44px;color:#a49bbd;text-decoration:none}.sm-doors a:hover,.sm-doors a:focus-visible{color:#cfc7e8}.sm-doors a[aria-current]{display:none}@media (max-width:559px){.sm-doors{display:grid;grid-template-columns:1fr 1fr;column-gap:1em}.sm-doors a{min-width:0;overflow-wrap:anywhere}}
+  .sm-doors{margin-top:40px}
   @media (min-width:900px){.wrap{max-width:820px}body{padding-top:48px}}
 </style>
 </head>
 <body id="top">
 <div class="wrap" role="main">
-  <a href="./" style="display:inline-block;margin-bottom:6px;padding:14px 10px 14px 0;min-height:44px;box-sizing:border-box;color:var(--dim,#7c808c);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:1.5px;text-transform:lowercase;text-decoration:none">&larr;&nbsp;sonic manifold</a>
+  <a href="./" style="display:inline-block;margin-bottom:6px;padding:14px 10px 14px 0;min-height:44px;box-sizing:border-box;color:var(--dim,#7c808c);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:max(12px,11px);letter-spacing:1.5px;text-transform:lowercase;text-decoration:none">&larr;&nbsp;sonic manifold</a>
   <p class="eyebrow">your turn &middot; the probe</p>
-  <h1>how much more do <em style="font-style:italic;color:var(--ui)">your</em> taps cross than your queue?</h1>
+  <h1>how much more do <em style="font-style:normal;color:var(--mint)">your</em> presses cross than auto-play?</h1>
   <p class="sub">
-    drop your own spotify <b>extended streaming history</b> and get one number: how much
-    more you cross between your listening communities when <b>you</b> pick the next track
-    versus when <b>the queue</b> plays on by itself. the path out of n&nbsp;=&nbsp;1:
-    each person computes their own index, on their own machine.
+    one number from your own Spotify log: how much more often the next song jumps to another
+    cluster of your artists (ones you play in the same sittings) when <b>you</b> press play,
+    than when <b>auto-play</b> picks it. it runs on your machine, so each person gets their own.
   </p>
-  <p class="turns">your turn, three ways: <b>the probe</b> measures (this page) &middot; <a href="yourturn.html">the guide</a> walks you through your export &middot; <a href="story.html#act-record">the record</a> lets you play with mine.</p>
+  <p class="turns">also: <a href="yourturn.html">the guide</a>, a first cut of your export &middot; <a href="story.html#act-record">the record</a>, to play with mine.</p>
 
   <section aria-labelledby="sec-howto">
-    <h2 id="sec-howto">&#9698;&#9700; how it works</h2>
+    <h2 id="sec-howto">start here</h2>
     <div class="card">
       <label class="drop" id="drop" role="button" tabindex="0" aria-label="Drop your Spotify Streaming History JSON files here, or press Enter to choose files from your device">
         <input type="file" id="picker" multiple accept=".json,application/json">
         <div class="big">drop <span class="mint">Streaming_History_Audio_*.json</span> here</div>
         <div class="small">or click to pick files &middot; select all the audio files at once &middot; video files are ignored</div>
-        <div class="small" style="margin-top:8px">no export yet? spotify.com &rarr; account &rarr; privacy &rarr; download your data &rarr; tick &ldquo;extended streaming history&rdquo;. it arrives by email, usually within days (spotify says up to 30). the short &ldquo;account data&rdquo; export is not enough: it has no <code>reason_start</code>.</div>
       </label>
-      <p class="note">a full multi-year export usually takes about <b style="color:var(--ink)">5&ndash;15s</b> in this tab: parsing and the community search run off the main thread, so the page stays responsive while it works.</p>
       <div class="files" id="files"></div>
       <div class="row">
-        <button id="go" disabled>compute my bridge index</button>
         <button id="demoBtn" class="ghost demo" type="button">try it with sample data</button>
+        <button id="go" disabled>compute my bridge index</button><span class="nf" id="nf">needs a file first</span>
         <span class="status" id="status" aria-live="polite"></span>
       </div>
       <div class="progress" id="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="compute progress">
@@ -258,8 +265,21 @@ button.ghost.demo:hover{background:rgba(134,203,254,.08)}
     </div>
   </section>
 
+  <section aria-labelledby="sec-steps">
+    <h2 id="sec-steps">how it works</h2>
+    <div class="card">
+      <ol class="steps">
+        <li><span class="st">1</span><span>drop your files in the box, or press <b>try it with sample data</b>.</span></li>
+        <li><span class="st">2</span><span>press <b>compute my bridge index</b> (the sample runs by itself).</span></li>
+        <li><span class="st">3</span><span>read your number below. above 1 means your presses cross more often.</span></li>
+      </ol>
+      <p class="note">a full multi-year export takes about <b style="color:var(--ink)">5 to 15 seconds</b> in this tab.</p>
+        <p class="note">no export yet? spotify.com &rarr; account &rarr; privacy &rarr; download your data &rarr; tick &ldquo;extended streaming history&rdquo;. it arrives by email, usually within days (spotify says up to 30). the short &ldquo;account data&rdquo; export is not enough: it has no <code>reason_start</code>.</p>
+    </div>
+  </section>
+
   <section aria-labelledby="sec-privacy">
-    <h2 id="sec-privacy">&#9698;&#9700; privacy</h2>
+    <h2 id="sec-privacy">privacy</h2>
     <div class="privacy">
       <span class="dot">&#9679;</span>
       <div>
@@ -272,7 +292,8 @@ button.ghost.demo:hover{background:rgba(134,203,254,.08)}
   </section>
 
   <section aria-labelledby="sec-results">
-    <h2 id="sec-results" tabindex="-1">&#9698;&#9700; your results</h2>
+    <h2 id="sec-results" tabindex="-1">your results</h2>
+    <p class="wait" id="wait">nothing yet. your number shows here after step 2, and stays.</p>
     <div id="results">
     <div class="demo-badge" id="demoBadge">an invented listener, not me and not you: sample data</div>
     <p class="verdict" id="verdict"></p>
@@ -283,24 +304,24 @@ button.ghost.demo:hover{background:rgba(134,203,254,.08)}
         <div class="num" id="biNum">–</div>
       </div>
       <div>
-        <div class="lab">your bridge index</div>
+        <div class="lab">your bridge index: press rate &divide; auto-play rate</div>
         <div class="ci" id="biCi"></div>
       </div>
     </div>
 
     <div class="barwrap">
-      <div class="bar-scale" aria-hidden="true" style="display:flex;justify-content:space-between;font:11px var(--mono);color:var(--faint);margin-bottom:4px"><span>0%</span><span>50%</span><span>100%</span></div>
-      <div class="lab"><span>when you tap the next track <span id="tapPct" style="color:var(--mint)"></span></span></div>
+      <div class="bar-scale" aria-hidden="true" style="display:flex;justify-content:space-between;font:12px var(--mono);color:var(--faint);margin-bottom:4px"><span>0%</span><span>50%</span><span>100%</span></div>
+      <div class="lab"><span style="color:var(--mint)">when you press play on the next song <span id="tapPct"></span></span></div>
       <div class="bar"><i class="tap" id="tapBar"></i></div>
-      <div class="lab"><span>when the queue plays on <span id="algoPct" style="color:var(--dim)"></span></span></div>
+      <div class="lab"><span style="color:var(--violet)">when auto-play picks the next song <span id="algoPct"></span></span></div>
       <div class="bar"><i class="algo" id="algoBar"></i></div>
     </div>
 
     <div class="grid">
       <div class="tile"><div class="k">qualified plays</div><div class="v" id="tPlays"></div><div class="x">&ge;30s, with artist</div></div>
       <div class="tile"><div class="k">sessions</div><div class="v" id="tSess"></div><div class="x">30-min gap splits</div></div>
-      <div class="tile"><div class="k">tap cross-rate</div><div class="v mint" id="tTap"></div><div class="x" id="tTapN"></div></div>
-      <div class="tile"><div class="k">queue cross-rate</div><div class="v" id="tAlgo"></div><div class="x" id="tAlgoN"></div></div>
+      <div class="tile"><div class="k">press cross-rate</div><div class="v mint" id="tTap"></div><div class="x" id="tTapN"></div></div>
+      <div class="tile"><div class="k">auto-play cross-rate</div><div class="v violet" id="tAlgo"></div><div class="x" id="tAlgoN"></div></div>
       <div class="tile" title="the bridge index you would get from pure chance, given your community sizes"><div class="k">mechanical floor</div><div class="v" id="tFloor"></div><div class="x">label-shuffle null &middot; what pure chance gives, for communities this size</div></div>
       <div class="tile" title="share of 200 label shuffles as extreme as yours"><div class="k">permutation p</div><div class="v" id="tP"></div><div class="x" id="tPx"></div><div class="x">share of label shuffles as extreme as yours</div></div>
       <div class="tile" title="how many distinct listening clusters your library split into"><div class="k">communities</div><div class="v" id="tComm"></div><div class="x" id="tMod"></div><div class="x">clusters of artists your library split into</div></div>
@@ -321,17 +342,17 @@ button.ghost.demo:hover{background:rgba(134,203,254,.08)}
   </section>
 
   <section aria-labelledby="sec-methods">
-    <h2 id="sec-methods">&#9698;&#9700; methods</h2>
+    <h2 id="sec-methods">methods</h2>
     <div class="foot">
       method: qualified plays = ms_played &ge; 30s with artist metadata &middot; sessions split on 30-min gaps &middot;
-      intent: tap = playbtn/clickrow/remote, algo = trackdone &amp; not shuffle &middot; partition = seeded louvain
+      intent: press = playbtn/clickrow/remote, auto-play = trackdone &amp; not shuffle &middot; partition = seeded louvain
       (res 1.0) on your session co-occurrence graph &middot; floor = size-preserving community-label shuffle &middot;
       a port of bridge_probe.py, self-contained, no dependencies.<br>
       reference listener = <b style="color:var(--dim)">astralcrest</b> (sonic manifold). your louvain differs by design; magnitudes compare probe-vs-probe.
     </div>
   </section>
 </div>
-<footer><nav class="sleeve" aria-label="sonic manifold, every room"><style>.sleeve{display:flex;flex-wrap:wrap;align-items:center;column-gap:.55em;max-width:1280px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));border-top:1px solid var(--sl-line,rgba(189,166,255,.19));font:500 11px/1.4 "IBM Plex Mono","SF Mono",ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:lowercase}.sleeve a{display:inline-flex;align-items:center;min-height:32px;color:var(--sl-fog,#a49bbd);text-decoration:none}.sleeve a:hover,.sleeve a:focus-visible,.sleeve a[aria-current]{color:var(--sl-on,#86cbfe)}.sleeve a[aria-current]{text-decoration:underline;text-underline-offset:4px}.sleeve span{display:inline-flex;align-items:center;column-gap:.55em;white-space:nowrap}.sleeve i{font-style:normal;color:var(--sl-fog,#a49bbd);opacity:.55}.sleeve .up{margin-left:auto;padding-left:1em}@media (max-width:559px){.sleeve{display:grid;grid-template-columns:1fr 1fr;column-gap:1em}.sleeve i{display:none}.sleeve .up{margin-left:0;padding-left:0}}@media (forced-colors:active){.sleeve a,.sleeve a[aria-current],.sleeve a:hover,.sleeve a:focus-visible{color:LinkText;-webkit-text-fill-color:LinkText}}@media (pointer:coarse){.sleeve a{min-height:44px}}</style><a href="./" data-p="index.html">sonic manifold</a><span><i aria-hidden="true">&middot;</i><a href="./#a-record" data-p="">the record</a></span><span><i aria-hidden="true">&middot;</i><a href="story.html" data-p="story.html">the story</a></span><span><i aria-hidden="true">&middot;</i><a href="lab.html" data-p="lab.html">the lab: every chart</a></span><span><i aria-hidden="true">&middot;</i><a href="researcher.html" data-p="researcher.html">the report: the method</a></span><span><i aria-hidden="true">&middot;</i><a href="yourturn.html" data-p="yourturn.html bridge-index.html">your turn: your own log</a></span><span><i aria-hidden="true">&middot;</i><a href="editions/walls/" data-p="editions walls">25 walls</a></span><span><i aria-hidden="true">&middot;</i><a href="colophon.html" data-p="colophon.html">how it was made</a></span><a class="up" href="#top">back to the top &uarr;</a><script>(function(){var p=location.pathname.split('/').pop()||'index.html',a=document.querySelectorAll('.sleeve a[data-p]');for(var i=0;i<a.length;i++)if((' '+a[i].getAttribute('data-p')+' ').indexOf(' '+p+' ')>-1)a[i].setAttribute('aria-current','page')})()</script></nav></footer>
+<footer class="sm-doors" aria-label="sonic manifold, every room"><a href="./">the front</a><a href="story.html">the story</a><a href="lab.html">the lab</a><a href="researcher.html">the report</a><a href="yourturn.html">your turn</a><a href="editions/walls/">25 walls</a><a href="editions/show/">the show</a><a href="colophon.html">how it was made</a></footer>
 
 <script id="bi-core">
 /* bi_tool_core.js — pure-JS Bridge Index probe.
@@ -751,7 +772,7 @@ button.ghost.demo:hover{background:rgba(134,203,254,.08)}
         error:
           "your export appears to lack the 'reason_start' field (present on " +
           Math.round((100 * q.n_with_reason) / q.n_raw) +
-          "% of rows). Without it the probe can't separate your taps from what the queue played on.",
+          "% of rows). Without it the probe can't separate your presses from what auto-play played on.",
       };
     }
     if (rows.length < cfg.MIN_PLAYS) {
@@ -855,10 +876,10 @@ button.ghost.demo:hover{background:rgba(134,203,254,.08)}
       }
     }
     if (tapA.length === 0 || algoA.length === 0) {
-      return { ok: false, error: "no usable tapped or queue transitions after partitioning." };
+      return { ok: false, error: "no usable press or auto-play transitions after partitioning." };
     }
     if (tapA.length < 500)
-      warnings.push("fewer than 500 deliberate (tap) transitions: expect a wide confidence interval");
+      warnings.push("fewer than 500 deliberate (press) transitions: expect a wide confidence interval");
 
     // cross indicators
     var tapCross = new Float64Array(tapA.length);
@@ -877,7 +898,7 @@ button.ghost.demo:hover{background:rgba(134,203,254,.08)}
     }
     var tapRate = tapCrossSum / tapA.length;
     var algoRate = algoCrossSum / algoA.length;
-    if (algoRate <= 0) return { ok: false, error: "queue cross-rate is zero, so BI is undefined." };
+    if (algoRate <= 0) return { ok: false, error: "auto-play cross-rate is zero, so the bridge index is undefined." };
     var biObs = tapRate / algoRate;
     var coverage = (tapA.length + algoA.length) / Math.max(nClass, 1);
 
@@ -1382,12 +1403,12 @@ button.ghost.demo:hover{background:rgba(134,203,254,.08)}
     var v=document.getElementById("verdict");
     var clears = r.BI > r.floor_CI95[1];
     v.innerHTML = clears
-      ? "your taps cross listening communities more often than your queue does: an in-log ratio of <span class='bi'>"+r.BI.toFixed(1)+"×</span>, clearing the <span class='fl'>"+r.floor_mean.toFixed(2)+"×</span> mechanical floor (what pure chance would give)."
+      ? "your presses cross listening communities more often than auto-play does: an in-log ratio of <span class='bi'>"+r.BI.toFixed(1)+"×</span>, clearing the <span class='fl'>"+r.floor_mean.toFixed(2)+"×</span> mechanical floor (what pure chance would give)."
       : "your bridge index is <span class='bi'>"+r.BI.toFixed(2)+"×</span>, which does <b>not</b> clear its <span class='fl'>"+r.floor_mean.toFixed(2)+"×</span> shuffle floor: no bridge signal on this log.";
 
     document.getElementById("refline").innerHTML = (isDemo ? "<b>an invented listener, not me.</b> " : "") +
       "for scale: my own probe reads about <b>1.9</b> by this same in-log method. the study&rsquo;s headline is 1.05 [1.03, 1.08], measured a stricter way (no embedding, same-artist moves dropped) and reported as a direction, not a size. compare probe to probe, not to 1.05. "+
-      (r.BI>1 ? "here, the picks cross communities more than the queue does." : "here, the picks do not cross more than the queue does.");
+      (r.BI>1 ? "here, the presses cross communities more than auto-play does." : "here, the presses do not cross more than auto-play does.");
 
     var tapW=Math.min(100,r.tap_cross_rate*100), algoW=Math.min(100,r.algo_cross_rate*100);
     document.getElementById("tapBar").style.width=tapW+"%";
@@ -1417,12 +1438,13 @@ button.ghost.demo:hover{background:rgba(134,203,254,.08)}
       +"&body="+encodeURIComponent(json+"\n\n(sent from the sonic manifold probe: aggregates only, no names, no timestamps)");
     var cbtn=document.getElementById("bxCopy");
     cbtn.onclick=function(){
-      function done(ok){ cbtn.textContent=ok?"copied.":"copy failed. use the json below"; setTimeout(function(){cbtn.textContent="copy aggregates";},1800); }
+      function done(ok){ cbtn.textContent=ok?"copied":"copy failed. use the json below"; }
       if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(json).then(function(){done(true);},function(){done(false);}); }
       else{ try{ var ta=document.createElement("textarea"); ta.value=json; document.body.appendChild(ta); ta.select(); done(document.execCommand("copy")); ta.remove(); }catch(e){ done(false); } }
     };
 
     results.classList.add("show");
+    var wt=document.getElementById("wait"); if(wt) wt.hidden=true;
     results.scrollIntoView({behavior:"smooth",block:"start"});
   }
 })();

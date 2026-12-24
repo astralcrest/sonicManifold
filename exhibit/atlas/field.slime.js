@@ -249,7 +249,7 @@ export function mount(ctx, deps) {
     const was = live; room = api.room = id; roomT = performance.now(); clearTimeout(capTm); lineDue(false);
     if (LIVE[id] && api.on) { lineDue(true); capTm = setTimeout(() => { lineDue(false); if (api.on && live) recap(); }, 6600); }
     H = null; Hk = ''; live = false; dom = null;
-    de.classList.remove('fs-live'); cv.style.opacity = T ? SUB : '0';
+    de.classList.remove('fs-live'); cv.style.opacity = T && LIVE[id] ? SUB : '0'; /* the veins stay in their own rooms: a soft ghost of them behind the next room read as blur */
     if (was) recap();
     if (!LIVE[id] || !api.on) return;
     loadNE().then((d) => {

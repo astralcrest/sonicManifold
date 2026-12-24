@@ -100,7 +100,7 @@
   }
 
   function set(side, s) {
-    S[side] = s; HOT = -1; if ($('t1')) $('t1').textContent = 'tap a shape to name it.';
+    S[side] = s; HOT = -1; if ($('t1')) $('t1').textContent = 'tap a dot to name it and hear it.';
     sqStop();
     var card = document.querySelector('.side[data-s="' + side + '"]');
     card.classList.toggle('owner', s.kind === 'owner');
@@ -242,6 +242,17 @@
   // where j falls among every artist by 3D distance from i (1 = i's nearest)
   function rankFrom(i, j) { var d = d3(i, j), n = 1; for (var t = 0; t < F.p.length; t++) if (t !== i && d3(i, t) < d) n++; return n; }
 
+  // the picked dot: a ring and its name drawn on the map itself
+  function mark(c) {
+    if (HOT < 0 || !F) return;
+    var g = c.g, d = c.d, x = c.X(F.xy[HOT][0]), y = c.Y(F.xy[HOT][1]), nmx = F.n[HOT];
+    g.save(); g.strokeStyle = COL.ink; g.lineWidth = 2 * d; g.beginPath(); g.arc(x, y, 12 * d, 0, 6.2832); g.stroke();
+    g.font = '600 ' + Math.round(14 * d) + 'px "Instrument Sans", sans-serif'; g.textBaseline = 'middle';
+    var w = g.measureText(nmx).width, pw = w + 14 * d, ph = 24 * d, W = g.canvas.width;
+    var bx = x + 18 * d + pw > W ? x - 18 * d - pw : x + 18 * d, by = Math.max(ph / 2 + 2 * d, y);
+    g.fillStyle = '#0b0620'; g.fillRect(bx, by - ph / 2, pw, ph); g.strokeStyle = COL.ink; g.lineWidth = 1 * d; g.strokeRect(bx, by - ph / 2, pw, ph);
+    g.fillStyle = '#efe9ff'; g.fillText(nmx, bx + 7 * d, by); g.restore();
+  }
   function li(html) { return '<li>' + html + '</li>'; }
   function swatch(color) { return '<span class="sw" style="background:' + color + '"></span>'; }
 
@@ -257,7 +268,7 @@
     var c1 = ctxOf('c1'); base(c1);
     dots(c1, A, ca, 3, 11); dots(c1, B, cb, 3, 11);
     both.forEach(function (i) { splitSq(c1, i, Math.max(sizeOf(A, i, 3, 11), sizeOf(B, i, 3, 11)), ca, cb); });
-    if (HOT >= 0) { c1.g.strokeStyle = COL.ink; c1.g.lineWidth = 1.5 * c1.d; c1.g.beginPath(); c1.g.arc(c1.X(F.xy[HOT][0]), c1.Y(F.xy[HOT][1]), 10 * c1.d, 0, 6.2832); c1.g.stroke(); }
+    mark(c1);
     $('f1').innerHTML = '<span style="color:' + ca + '">' + na + '</span>: <b>' + fmt(A.order.length) + '</b> artists placed, off this map: <b>' + fmt(A.off) + '</b>. ' +
       '<span style="color:' + cb + '">' + nb + '</span>: <b>' + fmt(B.order.length) + '</b> placed, off this map: <b>' + fmt(B.off) + '</b>.';
 
@@ -265,6 +276,7 @@
     var c2 = ctxOf('c2'); base(c2);
     dots(c2, A, COL.ad, 3, 5); dots(c2, B, COL.bd, 3, 5);
     both.forEach(function (i) { splitSq(c2, i, 12, ca, cb); });
+    mark(c2);
     var shared = both.slice().sort(function (x, y) { return (B.w.get(y) / B.max + A.w.get(y) / A.max) - (B.w.get(x) / B.max + A.w.get(x) / A.max); });
     $('nshared').textContent = fmt(both.length);
     $('f2').innerHTML = both.length ? 'you share <b>' + fmt(both.length) + '</b> artist' + (both.length > 1 ? 's' : '') + ' of the ' + fmt(new Set(A.order.concat(B.order)).size) + ' placed between you.' : 'you share no artist on this map.';
@@ -279,6 +291,7 @@
       g.strokeStyle = z[1]; g.lineWidth = 2 * d; g.beginPath(); g.arc(x, y, z[0].r * c3.sc, 0, Math.PI * 2); g.stroke();
       PK.glyph(g, 'star', x, y, 8 * d, z[1]);
     });
+    mark(c3);
     if (CA && CB) {
       var dist = Math.hypot(CA.x - CB.x, CA.y - CB.y), wide = CA.r >= CB.r ? 'a' : 'b';
       var ratio = Math.max(CA.r, CB.r) / Math.max(1, Math.min(CA.r, CB.r));
@@ -379,7 +392,7 @@
       if (tok !== MR.tok) return;
       var end = Math.min(grid.length, at + 6);
       for (; at < end; at++) { var g = L.gap(L.ruleStats(m, grid[at], starts, L.FIT_SEED), tgt); if (g < bg) { bg = g; best = grid[at]; } }
-      if (at < grid.length) { if (note) note.textContent = 'matching your habits: ' + Math.round(100 * at / grid.length) + '%'; setTimeout(chunk, 0); return; }
+      if (at < grid.length) { if (note) note.textContent = 'matching ' + mside() + '\'s habits: ' + Math.round(100 * at / grid.length) + '%'; setTimeout(chunk, 0); return; }
       MR.fits[sig] = { K: best, gap: bg, n: pairs.length }; if (note) note.textContent = ''; done(MR.fits[sig]);
     })();
   }
@@ -411,7 +424,7 @@
       var x = e.clientX - r.left, y = e.clientY - r.top, best = -1, bd = 24 * 24;
       m.path.concat(m.set.order).forEach(function (i) { var dx = pad + F.xy[i][0] * sc - x, dy = pad + F.xy[i][1] * sc - y, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = i; } });
       var el = $('t6');
-      if (best < 0) { el.textContent = 'nothing there. tap closer to a shape.'; return; }
+      if (best < 0) { el.textContent = 'nothing there. tap a pink or blue dot.'; return; }
       var st = m.path.indexOf(best), last = m.path.length - 1;
       el.innerHTML = '<b>' + esc(F.n[best]) + '</b>' + (st >= 0 ? ' · step ' + st + ' of ' + last + (st < last ? ', then ' + esc(F.n[m.path[st + 1]]) : ', the last stop') + ', playing it' : ' · on the list, not visited');
       if (st >= 0) seq6(st, id);
@@ -420,7 +433,7 @@
   function mrLine(el, who, w, set, whose) {
     var t = new Set(w.path.filter(function (i) { return set.set.has(i); }));
     var dist = new Set(w.path).size;
-    el.innerHTML = who + ': ' + (w.loopAt ? 'loops at step <b>' + w.loopAt + '</b>' : 'no loop in <b>40</b> steps') + ', visits <b>' + dist + '</b> distinct artists, <b>' + t.size + '</b> on ' + whose + ' list.';
+    el.innerHTML = who + ': ' + (w.loopAt ? 'loops at step <b>' + w.loopAt + '</b>' : 'no loop in <b>40</b> steps') + ', visits <b>' + dist + '</b> distinct artists, <b>' + t.size + '</b> on ' + whose + (whose === 'my top 200' ? '.' : ' list.');
   }
   // the mirror reads one visitor: side a, or side b when a holds my own log (never me against myself)
   function mside() { return S.a && S.a.kind === 'owner' ? 'b' : 'a'; }
@@ -433,19 +446,20 @@
     if (MR.st === 1) { f.textContent = 'loading the walk rule.'; return; }
     var L = MR.L, m = MR.M, mine = MR.FIT.queue.K.slice(), tok = MR.tok, cs = COL[ms];
     mine[4] = Math.min(1, 0.5 * HABIT);
+    $('cvl6b').textContent = ms + '\'s habits';
     var topA = A.order[0], topMe = MR.OWN.order[0];
     if (topA === undefined) { f.textContent = ms + ' has no placed artist, so there is nothing to start from.'; return; }
     var go = function (fit) {
       if (A !== S[mside()]) return;
       var w1 = L.walk(m, topA, mine, 20261105 + SEED);
       mrCanvas('c6a', A, w1.path, COL.o, COL[ms + 'd']);
-      mrLine($('l6a'), 'auto-play on your list', w1, A, 'your');
-      if (!fit) { $('l6b').textContent = 'matching your habits from your list.'; mrCanvas('c6b', MR.OWN, [topMe], cs, COL.mine); return; }
-      if (!fit.K) { $('l6b').textContent = 'your list is too short to match your habits.'; mrCanvas('c6b', MR.OWN, [topMe], cs, COL.mine); return; }
+      mrLine($('l6a'), 'auto-play on ' + ms + '\'s list', w1, A, ms + '\'s');
+      if (!fit) { $('l6b').textContent = 'matching ' + ms + '\'s habits from ' + ms + '\'s list.'; mrCanvas('c6b', MR.OWN, [topMe], cs, COL.mine); return; }
+      if (!fit.K) { $('l6b').textContent = ms + '\'s list is too short to match ' + ms + '\'s habits.'; mrCanvas('c6b', MR.OWN, [topMe], cs, COL.mine); return; }
       var K = fit.K.slice(); K[4] = Math.min(1, K[4] * HABIT);
       var w2 = L.walk(m, topMe, K, 20261106 + SEED);
       mrCanvas('c6b', MR.OWN, w2.path, cs, COL.mine);
-      mrLine($('l6b'), 'your habits on my list', w2, MR.OWN, 'my top 200');
+      mrLine($('l6b'), ms + '\'s habits on my list', w2, MR.OWN, 'my top 200');
       if (fit.gap > 0.5 || fit.n < 20) $('l6b').innerHTML += ' <b>weak fit</b> (' + fit.n + ' pairs, gap ' + fit.gap.toFixed(2) + ').';
     };
     f.textContent = 'the dial scales how hard each rule repeats pairs that already played. higher: tighter loops, fewer distinct artists. lower: wider drift.';
@@ -458,21 +472,27 @@
 
   // ---- tap to name (panel one) ----
   function rankIn(s, i) { return s && s.set.has(i) ? s.order.indexOf(i) + 1 : 0; }
-  function tap(e) {
-    if (!S.a || !S.b) return;
-    var c = $('c1'), r = c.getBoundingClientRect(), pad = 14, sc = (Math.min(r.width, r.height) - 2 * pad) / 1000;
-    var x = e.clientX - r.left, y = e.clientY - r.top, best = -1, bd = 22 * 22;
-    [S.a, S.b].forEach(function (s) {
-      s.order.forEach(function (i) { var dx = pad + F.xy[i][0] * sc - x, dy = pad + F.xy[i][1] * sc - y, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = i; } });
+  // pictures two to four: a tap names the nearest shape; on four, a tap on a crossing's end plays that pair
+  function tapNamer(id, outId) {
+    $(id).addEventListener('click', function (e) {
+      if (!S.a || !S.b || !F) return;
+      var c = $(id), r = c.getBoundingClientRect(), pad = 14, sc = (Math.min(r.width, r.height) - 2 * pad) / 1000;
+      var x = e.clientX - r.left, y = e.clientY - r.top, best = -1, bd = 40 * 40, pair = -1;
+      var near = function (i) { var dx = pad + F.xy[i][0] * sc - x, dy = pad + F.xy[i][1] * sc - y; return dx * dx + dy * dy; };
+      if (id === 'c4') LIST4.forEach(function (p, n) { [p[0], p[1]].forEach(function (i) { var d = near(i); if (d < bd) { bd = d; best = i; pair = n; } }); });
+      if (best < 0) [S.a, S.b].forEach(function (s) { s.order.forEach(function (i) { var d = near(i); if (d < bd) { bd = d; best = i; } }); });
+      var el = $(outId);
+      if (best < 0) { el.textContent = 'no dot near there. tap a pink or blue one.'; return; }
+      if (pair >= 0) { seq4(pair); return; }
+      HOT = best; draw();
+      var ra = rankIn(S.a, best), rb = rankIn(S.b, best), bits = [];
+      if (ra) bits.push('<span style="color:' + col('a') + '">' + nm('a') + '</span> #' + ra);
+      if (rb) bits.push('<span style="color:' + col('b') + '">' + nm('b') + '</span> #' + rb);
+      el.innerHTML = '<b>' + esc(F.n[best]) + '</b> · ' + esc(F.fam[F.f[best]] || '') + ' · ' + bits.join(', ') + (WK.sound() ? '' : ' · sound is off');
+      withPV(function () { var cl = clipFor(best); if (!cl || HOT !== best) return;
+        if (!SQ.au) { SQ.au = new Audio(); SQ.au.preload = 'auto'; SQ.au.volume = 0.25; if (WK.audio) WK.audio(SQ.au); }
+        SQ.au.src = cl[1]; var pr; try { pr = SQ.au.play(); } catch (x) { pr = null; } if (pr && pr.catch) pr.catch(function () {}); }, function () {});
     });
-    HOT = best;
-    var t1 = $('t1');
-    if (best < 0) { t1.textContent = 'nothing of yours there. tap closer to a shape.'; draw(); return; }
-    var ra = rankIn(S.a, best), rb = rankIn(S.b, best), bits = [];
-    if (ra) bits.push('<span style="color:' + col('a') + '">' + nm('a') + '</span> #' + ra);
-    if (rb) bits.push('<span style="color:' + col('b') + '">' + nm('b') + '</span> #' + rb);
-    t1.innerHTML = '<b>' + esc(F.n[best]) + '</b> · ' + esc(F.fam[F.f[best]] || '') + ' · ' + bits.join(', ');
-    draw();
   }
 
   // ---- hearing a path: one preview at a time, 8 s a stop, on to the end unless stopped ----
@@ -492,7 +512,7 @@
     if (SQ.au) { try { SQ.au.pause(); } catch (x) {} }
     WK.still();
     var v = SQ.view; SQ.view = null; SQ.k = -1; SQ.list = [];
-    if (v) { v.btn.textContent = v.idle; v.btn.setAttribute('aria-pressed', 'false'); if (v.frame0) v.frame0(); v.now.textContent = msg || ''; if (v.mark) v.mark(-1); }
+    if (v) { v.btn.textContent = v.idle; v.btn.setAttribute('aria-pressed', 'false'); if (v.frame0) v.frame0(); v.now.textContent = msg || v.hint || ''; if (WK.refresh) WK.refresh(); if (v.mark) v.mark(-1); }
   }
   function sqRun(view, list, k) {
     if (SQ.view) sqStop();
@@ -506,7 +526,7 @@
     var tok = ++SQ.tok, it = list[k], e = clipFor(it.i), before = 0, q, prev = k > 0 ? list[k - 1] : null;
     for (q = 0; q < k; q++) if (list[q].i === it.i) before++;
     clearTimeout(SQ.t); SQ.k = k;
-    if (!SQ.au) { SQ.au = new Audio(); SQ.au.preload = 'auto'; SQ.au.volume = 0.25; }
+    if (!SQ.au) { SQ.au = new Audio(); SQ.au.preload = 'auto'; SQ.au.volume = 0.25; if (WK.audio) WK.audio(SQ.au); }
     var au = SQ.au, off = before ? (before * 6) % 20 : 0;
     au.src = e[1]; au.onloadedmetadata = function () { try { if (off) au.currentTime = off; } catch (x) {} };
     var pr; try { pr = au.play(); } catch (x) { pr = null; }
@@ -515,8 +535,8 @@
     var fam = F.fam[F.f[it.i]] || '', pf = prev ? F.fam[F.f[prev.i]] || '' : '';
     var tail = ', ' + esc(fam) + '.' + (prev ? (pf !== fam ? ' the family changes from ' + esc(pf) + '.' : ' same family as the stop before.') : '') +
       (prev && prev.i === it.i ? ' same artist as the stop before, so a later part of its clip.' : before ? ' an artist heard earlier in this walk, so a later part of its clip.' : '') +
-      (miss.length ? ' (no clip for stop' + (miss.length > 1 ? 's ' : ' ') + miss.join(', ') + ')' : '') + (WK.sound() ? '' : ' sound is off: tap the sound chip at the top.');
-    view.btn.textContent = 'stop'; view.btn.setAttribute('aria-pressed', 'true');
+      (miss.length ? ' (no clip for stop' + (miss.length > 1 ? 's ' : ' ') + miss.join(', ') + ')' : '') + (WK.sound() ? '' : ' sound is off: press the sound button at the top to turn it on.');
+    view.btn.textContent = 'stop the sound'; view.btn.setAttribute('aria-pressed', 'true');
     view.now.innerHTML = view.head(k, it, list.length, e[0]) + tail;
     if (view.mark) view.mark(k, it);
     WK.live(function () { view.frame(k, it); });
@@ -531,7 +551,7 @@
   }
 
   var V4 = {
-    id: 4, btn: $('hear'), now: $('t4'), idle: 'hear the crossings',
+    id: 4, btn: $('hear'), now: $('t4'), hint: 'tap a pair in the list or a shape on the map to hear it (plays sound), or press hear the crossings.', idle: 'hear the crossings',
     head: function (k, it, n, title) { var p = LIST4[it.pair]; return 'pair ' + (it.pair + 1) + ' of ' + LIST4.length + ', stop ' + it.pos + ' of 2: <span style="color:' + col(it.side) + '">' + esc(F.n[it.i]) + '</span> (' + it.side + '), “' + esc(title) + '”'; },
     frame0: function () { if (!C4S) return; var g = C4C.g; g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(C4S, 0, 0); },
     frame: function (k, it) {
@@ -546,14 +566,14 @@
     LIST4.forEach(function (p, n) { out.push({ i: p[0], side: p[2], pair: n, pos: 1 }); out.push({ i: p[1], side: p[3], pair: n, pos: 2 }); });
     return out;
   }
-  function seq4(pair) { if (!LIST4.length) { V4.now.textContent = 'no crossing to hear yet.'; return; } sqRun(V4, list4(), 2 * pair); }
+  function seq4(pair) { if (!LIST4.length) { V4.now.textContent = 'no crossing to hear yet.'; return; } sqRun(V4, list4(), 2 * pair); var q = LIST4[pair]; if (q && SQ.view === V4) V4.now.textContent = 'playing: ' + F.n[q[0]] + ' to ' + F.n[q[1]] + '. loading the previews.'; }
   function next4() {
     var cur = SQ.view === V4 && SQ.k >= 0 ? SQ.list[SQ.k].pair : -1;
     seq4(cur + 1 >= LIST4.length ? 0 : cur + 1);
   }
 
   var V5 = {
-    id: 5, btn: $('hear5'), now: $('n5'), idle: 'hear the thick walks',
+    id: 5, btn: $('hear5'), now: $('n5'), hint: 'tap a ring on the map to hear the walk from there.', idle: 'hear the thick walks',
     head: function (k, it, n, title) { return it.side + '’s walk, stop ' + it.k + ' of ' + (it.len - 1) + ': <span style="color:' + it.col + '">' + esc(F.n[it.i]) + '</span>, “' + esc(title) + '”'; },
     frame0: function () { if (!C5S) return; var el = $('c5'), g = el.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(C5S, 0, 0); },
     frame: function (k, it) {
@@ -580,7 +600,7 @@
   };
   function list6() {
     var out = [];
-    [['c6a', 'auto-play on your list'], ['c6b', 'your habits on my list']].forEach(function (z) {
+    [['c6a', 'auto-play on ' + mside() + '\'s list'], ['c6b', mside() + '\'s habits on my list']].forEach(function (z) {
       var m = MC[z[0]]; if (!m) return;
       m.path.forEach(function (i, k) { out.push({ i: i, cv: z[0], label: z[1], color: m.color, k: k, len: m.path.length }); });
     });
@@ -627,12 +647,13 @@
     fetch('../../front/data/maps.json').then(function (r) { return r.json(); }),
     fetch('data/samples.json').then(function (r) { return r.json(); })
   ]).then(function (d) {
-    if ($('t4').textContent === 'loading my map') $('t4').textContent = '';
+    if ($('t4').textContent === 'loading my map') $('t4').textContent = V4.hint;
     F = d[0]; M = d[1]; SAMPLES = d[2];
     F.n.forEach(function (name, i) { var k = norm(name); if (!IDX.has(k)) IDX.set(k, i); });
     bind('a'); bind('b');
+    var mp = $('morepics'); if (mp) mp.addEventListener('toggle', function () { if (mp.open) draw(); });
     $('try').addEventListener('click', samples);
-    $('c1').addEventListener('click', tap);
+    tapNamer('c1', 't1'); tapNamer('c2', 't2'); tapNamer('c3', 't3'); tapNamer('c4', 't4');
     $('c6a').addEventListener('click', mrTap('c6a')); $('c6b').addEventListener('click', mrTap('c6b'));
     $('hear').addEventListener('click', function () {
       if (SQ.view === V4) { sqStop(); return; }
@@ -658,7 +679,8 @@
       if (SQ.view === V6 && SQ.k >= 0) { var l = SQ.list, k = SQ.k + 1 >= l.length ? 0 : SQ.k + 1; sqRun(V6, l, k); } else seq6(0, 'c6a');
     });
     var Q = new URLSearchParams((location.hash || '').slice(1)), KIOSK = /[?&]kiosk=1/.test(location.search);
-    var setHabit = function (v) { HABIT = v; $('habit').value = v; $('habit6').value = v; };
+    var setHabit = function (v) { HABIT = v; var w = v <= 0 ? 'off' : v >= 4 ? 'max' : v < 1.5 ? 'low' : v < 3 ? 'medium' : 'high'; ['habit', 'habit6'].forEach(function (id) { $(id).value = v; $('o-' + id).textContent = w; }); };
+    setHabit(HABIT);
     var keep = function () { try { history.replaceState(null, '', '#habit=' + HABIT + '&seed=' + SEED); } catch (e) {} };
     if (Q.has('habit') && isFinite(+Q.get('habit'))) setHabit(Math.max(0, Math.min(4, +Q.get('habit'))));
     if (Q.has('seed') && isFinite(+Q.get('seed'))) SEED = Math.max(0, +Q.get('seed') | 0);

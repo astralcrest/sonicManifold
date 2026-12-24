@@ -160,11 +160,12 @@ if (typeof document === 'undefined') return;
 
 /* ---------- the wall ---------- */
 var NIGHT = [6, 1, 15], WARM = [26, 18, 6], INK = '#efe9ff', MUTE = '#9a90b8', MINT = '#21f6bc', AMBER = '#f5a623', VIOLET = '#8b6fd6', ICE = '#bcd3ff';
-var FAMC = { 'ambient/lofi': '#3d8bff', 'classical': '#7fd37f', 'electronic': '#ff4fa3', 'experimental': '#b8ec4a', 'folk/country': '#d9a066', 'funk/disco': '#ffb3c6', 'hip-hop · r&b': '#ff5c7a', 'jazz': '#d9b8ff', 'other': '#9a90b8', 'pop': '#ff8fd6', 'rock/metal': '#c9c2ff', 'soundtrack': '#38c2d6', 'world/desi': '#ea5a2a', 'untagged': '#6f6790' };
+var FAMC0 = { 'ambient/lofi': '#3d8bff', 'classical': '#7fd37f', 'electronic': '#ff4fa3', 'experimental': '#b8ec4a', 'folk/country': '#d9a066', 'funk/disco': '#ffb3c6', 'hip-hop · r&b': '#ff5c7a', 'jazz': '#d9b8ff', 'other': '#9a90b8', 'pop': '#ff8fd6', 'rock/metal': '#c9c2ff', 'soundtrack': '#38c2d6', 'world/desi': '#ea5a2a', 'untagged': '#6f6790' };
+var FAMC = root.WK && root.WK.FAMC ? Object.assign({}, FAMC0, root.WK.FAMC) : FAMC0;
 // the pull's color is in no family's palette and no key's
 var PCOL = { queue: VIOLET, hand: MINT, feed: INK, siren: '#e040ff' };
 var PGLY = { queue: 'ring', hand: 'star', feed: 'dot', siren: 'dot' };
-var PDESC = { queue: 'auto-play: dials set to match auto-play\'s own next picks in my log.', hand: 'my press: dials set to match the plays i pressed myself.', feed: 'a feed: a rule that leans on popular, familiar artists.', siren: 'the pull: a rule that drags every walk to one corner, to show what a feed can do.' };
+var PDESC = { queue: 'auto-play: tuned to match its own real next picks.', hand: 'my press: tuned to match the songs i pressed myself.', feed: 'a feed: leans on popular, familiar artists.', siren: 'the pull: a toy that drags every walk to one corner.' };
 var DIALN = ['sounds alike', 'come back', 'popular', 'new ground', 'follow my habit', 'random hop'];
 // the three knobs that move time to loop most from the three rules (full 0 to 1 swing, 30 starts): the rest are set by the rule
 var LIVE = [1, 2, 3], FIXED = [0, 4, 5];
@@ -186,17 +187,20 @@ Promise.all([fetch('data/loop.json').then(function (r) { return r.json(); }), fe
   S.real = { queue: pairStats(M, D.q), hand: pairStats(M, D.r) };
   S.startsQ = fitStarts(D.q, LOOP.FIT_N, LOOP.FIT_SEED); S.startsH = fitStarts(D.r, LOOP.FIT_N, LOOP.FIT_SEED);
   buildUI();
+  if (root.WK && root.WK.legend) { var ids = []; D.fam.forEach(function (_, f) { var j = D.f.indexOf(f); if (j >= 0) ids.push(j); }); root.WK.legend({ fams: { fam: D.fam, f: D.f, ids: ids }, open: root.innerWidth > 900 }); var mp = document.getElementById('map'), kb = mp && mp.__wkleg;
+    if (kb) { var sm = kb.querySelector('summary'); if (sm) sm.textContent = root.innerWidth > 900 ? 'key' : 'key: shapes, closeness, ribbon';
+      if (kb.open) { if (root.innerHeight < 800) kb.classList.add('tight'); if (kb.offsetHeight > mp.clientHeight * 0.6) kb.open = false; } } }
   var H0 = new URLSearchParams(location.hash.slice(1));
   var get = function (k) { return H0.has(k) ? H0.get(k) : Q.get(k); };
   var st = parseInt(get('start'), 10), sd = parseInt(get('seed'), 10);
-  S.seed = isFinite(sd) ? sd : (Math.random() * 1e9) | 0;
+  S.seed = isFinite(sd) ? sd : KIOSK ? (Math.random() * 1e9) | 0 : 1;
   S.start = isFinite(st) && st >= 0 && st < M.N ? st : pickStart(rng(S.seed));
   var p0 = get('p') || get('preset') || 'queue', kk = (get('k') || '').split(',').map(Number);
   if (p0 === 'siren') setPreset('siren', true, parseFloat(get('s')));
   else if (p0 === 'free' && kk.length === 6 && kk.every(isFinite)) { setPreset('queue', true); S.K = kk.map(function (x) { return Math.max(0, Math.min(1, x)); }); S.preset = null; LIVE.forEach(function (k) { $('k' + k).value = S.K[k]; }); syncChips(); }
   else setPreset(p0, true);
   if (innerWidth >= 700) $('tabd').open = true;
-  resize(); newPath(true);
+  resize(); newPath(false);
   window.addEventListener('resize', function () { resize(); draw(); });
   if (KIOSK) ['pointerdown', 'keydown', 'input'].forEach(function (ev) { window.addEventListener(ev, arm, true); });
 });
@@ -212,8 +216,8 @@ function buildUI() {
   LIVE.forEach(function (k) {
     var nm = DIALN[k], d = document.createElement('div'); d.className = 'knob'; d.id = 'kn' + k;
     d.innerHTML = '<div class="kh"><label for="k' + k + '">' + nm + '</label><output id="o' + k + '"></output></div>' +
-      '<input type="range" id="k' + k + '" min="0" max="1" step="0.05">' +
-      '<div class="kg">' + GLOSS[k] + '</div><div class="kb"><i id="b' + k + '"></i></div>';
+      '<div class="dg"><input type="range" id="k' + k + '" min="0" max="1" step="0.05" aria-describedby="e' + k + '"></div>' +
+      '<div class="ends" id="e' + k + '"><span><b>&larr; off:</b> ' + ENDS[k][0] + '</span><span><b>max &rarr;</b> ' + ENDS[k][1] + '</span></div><div class="kb"><i id="b' + k + '"></i></div>';
     box.appendChild(d);
     var inp = d.querySelector('input');
     inp.addEventListener('input', function () {
@@ -226,8 +230,8 @@ function buildUI() {
   });
   var sd0 = document.createElement('div'); sd0.className = 'knob'; sd0.id = 'kns'; sd0.hidden = true;
   sd0.innerHTML = '<div class="kh"><label for="ks">the pull</label><output id="os"></output></div>' +
-    '<input type="range" id="ks" min="0" max="1" step="0.05" value="0.5">' +
-    '<div class="kg">higher: the walk sticks to the artists i play most and starts repeating within five steps.</div><div class="kb"><i id="bs"></i></div>' +
+    '<div class="dg"><input type="range" id="ks" min="0" max="1" step="0.05" value="0.5" aria-describedby="es"></div>' +
+    '<div class="ends" id="es"><span><b>&larr; off:</b> no pull</span><span><b>max &rarr;</b> sticks to my most played and repeats within five steps</span></div><div class="kb"><i id="bs"></i></div>' +
     '<div class="mh"><span>how tightly it repeats</span><output id="mv"></output></div><div class="m1"><i id="mf"></i></div>';
   box.appendChild(sd0);
   $('ks').addEventListener('input', function () {
@@ -247,7 +251,7 @@ function buildUI() {
   });
   $('fitnote').textContent = 'auto-play and my press: dials matched to ' + D.q.length.toLocaleString('en-US') + ' sampled pairs each of my log.\na feed is hand-set, not matched. the pull is a toy, hand-set, not matched.';
   // names only: a matched preset's weights are one good match among many, not the real weights
-  $('fixed').textContent = 'fixed by this rule: ' + FIXED.map(function (k) { return DIALN[k]; }).join(' · ');
+  $('fixed').textContent = 'three more settings come with whoever you chose in step 1 and stay fixed: ' + FIXED.map(function (k) { return DIALN[k]; }).join(' · ') + '.';
   var hb = function (nm, v, c) { return '<span style="color:' + c + '">' + nm + '</span><b><i style="width:' + Math.round(100 * Math.min(1, v)) + '%;background:' + c + '"></i></b><output>' + fmt(v, 2) + '</output>'; };
   $('m-hop').textContent = fmt(S.real.queue.hop, 2);
   $('hopbar').innerHTML = hb('auto-play', S.real.queue.hop, VIOLET) + hb('my press', S.real.hand.hop, MINT);
@@ -263,6 +267,11 @@ function buildUI() {
 // a press on a stop is a request to hear it; the shared hook only catches buttons labeled play / hear
 function soundOn() { if (root.WK && root.WK.setSound && !root.WK.sound()) root.WK.setSound(true); }
 
+// what each end of a slider means, in the words under it: [off, max]
+var ENDS = { 1: ['ignores where it has been', 'leans back to stops it already made'], 2: ['ignores how much i play an artist', 'leans to the artists i play most'], 3: ['ignores how far it has come', 'leans away from every stop so far'] };
+var LEVEL = ['off', 'low', 'medium', 'high', 'max'];
+function level(v) { return v <= 0.001 ? 'off' : v >= 0.999 ? 'max' : LEVEL[1 + Math.min(2, Math.floor(v * 3))]; }
+function fill(inp) { inp.style.setProperty('--p', Math.round(100 * +inp.value) + '%'); }
 var GLOSS = ['higher: it hops to artists that sound near the last one.', 'higher: it goes back to artists it already visited.',
   'higher: it picks the artists i play most.', 'higher: it heads for artists far from every stop so far.',
   'higher: it goes where my log usually went next.', 'higher: more random hops, like shuffle.'];
@@ -285,7 +294,7 @@ function setPreset(p, quiet, sv) {
   }
   S.preset = p;
   $('kn1').hidden = $('kn2').hidden = $('kn3').hidden = on; $('kns').hidden = !on;
-  $('kh2').textContent = on ? 'one dial: the pull' : 'three dials: the ones that change the walk most';
+  $('kh2').textContent = on ? 'drag the pull, watch the walk close up' : 'drag a slider, watch the ribbon move';
   document.documentElement.style.setProperty('--night', mix(on ? S.siren : 0));
   $('h1').textContent = on ? 'the pull: one dial drags every walk closed.' : H1;
   syncChips();
@@ -295,8 +304,9 @@ function syncChips() {
   var pc = PCOL[S.preset] || ICE; document.body.style.setProperty('--act', pc); document.body.style.setProperty('--acc', pc);
   [].forEach.call($('chips').children, function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-p') === S.preset ? 'true' : 'false'); });
   if ($('pdesc')) $('pdesc').textContent = PDESC[S.preset] || 'your own dial settings.';
-  LIVE.forEach(function (k) { $('o' + k).textContent = fmt(S.K[k], 2); });
-  if (S.siren != null) { $('os').textContent = nice(S.siren); document.documentElement.style.setProperty('--night', mix(S.siren)); }
+  LIVE.forEach(function (k) { $('o' + k).textContent = level(S.K[k]); fill($('k' + k)); });
+  fill($('ks'));
+  if (S.siren != null) { $('os').textContent = level(S.siren); document.documentElement.style.setProperty('--night', mix(S.siren)); }
 }
 
 function pushH() {
@@ -367,7 +377,7 @@ function pathList() {
   var o = $('path'), h = '';
   S.path.forEach(function (i, k) { h += '<span data-k="' + k + '" tabindex="0" role="button"><i style="background:' + (FAMC[D.fam[D.f[i]]] || MUTE) + '"></i><b>' + k + '</b> ' + esc(name(i)) + '</span> '; });
   o.innerHTML = h;
-  $('now').textContent = 'stop 0, ' + name(S.path[0]) + ', is where the walk starts. press hear it, or tap a shape on the map to start somewhere else.';
+  $('now').textContent = 'the walk starts at ' + name(S.path[0]) + '.';
 }
 function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -389,7 +399,7 @@ function slow() {
     $('b' + k).classList.toggle('hot', k === best && bv > 0.01);
   });
   var hl = $('hotline');
-  if (best >= 0 && bv > 0.01) { $('k' + best).parentNode.insertBefore(hl, $('k' + best).parentNode.querySelector('.kb').nextSibling); hl.hidden = false; } else hl.hidden = true;
+  if (best >= 0 && bv > 0.01) { $('kn' + best).appendChild(hl); hl.hidden = false; } else hl.hidden = true;
   if (S.siren != null) {
     var ls = [], i;
     for (i = 0; i < 30; i++) { var q = pathStats(M, walk(M, S.start, S.K, 1000 + i)); ls.push(q.loop > STEPS ? STEPS + 1 : q.loop); }
@@ -471,17 +481,23 @@ function draw() {
   }
   g.globalAlpha = 1;
   g.font = '500 11px "IBM Plex Mono", monospace'; g.textBaseline = 'middle';
-  var boxes = [];
-  for (k = 0; k < n; k++) {
-    var lx = X(p[k]), ly = Y(p[k]), lt = String(k), lw = g.measureText(lt).width, spots = [[7, -8], [7, 8], [-7 - lw, -8], [-7 - lw, 8]];
-    for (var q = 0; q < 4; q++) {
+  var boxes = [], order = [];
+  for (k = 0; k < n; k++) order.push(k);
+  order.sort(function (a, b) { var ra = a === 0 || a === n - 1 ? 0 : 1, rb = b === 0 || b === n - 1 ? 0 : 1; return ra - rb || a - b; });
+  for (var oi = 0; oi < order.length; oi++) {
+    k = order[oi];
+    var lx = X(p[k]), ly = Y(p[k]), lt = String(k), lw = g.measureText(lt).width, must = k === 0 || k === n - 1, done = false;
+    var spots = [[9, -9], [9, 9], [-9 - lw, -9], [-9 - lw, 9], [11, 0], [-11 - lw, 0], [-lw / 2, -17], [-lw / 2, 17], [14, -16], [14, 16], [-14 - lw, -16], [-14 - lw, 16]];
+    for (var q = 0; q < spots.length; q++) {
       var bx = lx + spots[q][0], by = ly + spots[q][1];
       if (bx < 2 || bx + lw > W - 2 || by < 7 || by > H - 7) continue;
-      var hit = false;
-      for (var bb = 0; bb < boxes.length && !hit; bb++) hit = bx < boxes[bb][0] + boxes[bb][2] + 2 && boxes[bb][0] < bx + lw + 2 && Math.abs(by - boxes[bb][1]) < 12;
+      var hit = false, bb, j2;
+      for (bb = 0; bb < boxes.length && !hit; bb++) hit = bx < boxes[bb][0] + boxes[bb][2] + 3 && boxes[bb][0] < bx + lw + 3 && Math.abs(by - boxes[bb][1]) < 13;
+      for (j2 = 0; j2 < n && !hit; j2++) { if (j2 === k) continue; var cx = pts[j2][0], cy = pts[j2][1]; hit = cx > bx - 9 && cx < bx + lw + 9 && cy > by - 14 && cy < by + 14; }
       if (hit) continue;
-      boxes.push([bx, by, lw]); g.fillStyle = k === 0 ? INK : PK ? PK.mix(col, end, n > 1 ? k / (n - 1) : 0) : col; g.fillText(lt, bx, by); break;
+      boxes.push([bx, by, lw]); done = true; g.fillStyle = k === 0 ? INK : PK ? PK.mix(col, end, n > 1 ? k / (n - 1) : 0) : col; g.fillText(lt, bx, by); break;
     }
+    if (!done && must) { g.fillStyle = k === 0 ? INK : col; g.fillText(lt, Math.max(2, Math.min(W - 2 - lw, lx + 9)), Math.max(7, Math.min(H - 7, ly - 9))); }
   }
   if (S.play >= 0 && S.play < n && root.WK) root.WK.pulse(g, X(p[S.play]), Y(p[S.play]), INK, 12);
 }
@@ -499,10 +515,11 @@ function hoverTip(e) {
 function tap(e) {
   var r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, best = -1, bd = 22 * 22;
   for (var i = 0; i < M.N; i++) { var dx = X(i) - x, dy = Y(i) - y, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = i; } }
-  if (best < 0) return;
+  if (best < 0) { if (root.WK && root.WK.hint) root.WK.hint($('map'), 'tap a shape to start a walk there', { x: x, y: y, ms: 1600 }); return; }
   var on = S.path ? S.path.indexOf(best) : -1;
   if (on >= 0 && on < Math.min(S.anim, S.path.length)) { soundOn(); withPV(function () { playStop(on); }); return; }
-  S.start = best; S.seed = (Math.random() * 1e9) | 0; newPath(true);
+  S.ghost = S.path ? S.path.slice() : null; S.start = best; S.seed = (Math.random() * 1e9) | 0; newPath(false);
+  if (root.WK && root.WK.hint) root.WK.hint($('map'), 'new walk starts here', { x: X(best), y: Y(best), ms: 1600 });
 }
 
 /* ---------- hear it: one preview at a time, each stop 10 s, the walk keeps going to its end ---------- */
@@ -525,7 +542,7 @@ function playStop(k) {
   var ai = S.path[k], t = PV[ai], before = 0, k2, prev = k > 0 ? S.path[k - 1] : -1;
   for (k2 = 0; k2 < k; k2++) if (S.path[k2] === ai) before++;
   clearTimeout(S.stopT);
-  if (!AU) { AU = new Audio(); AU.volume = 0.25; AU.addEventListener('ended', function () { if (S.play >= 0) playStop(S.play + 1); }); }
+  if (!AU) { AU = new Audio(); AU.volume = 0.25; if (root.WK && root.WK.audio) root.WK.audio(AU); AU.addEventListener('ended', function () { if (S.play >= 0) playStop(S.play + 1); }); }
   AU.src = t[1]; S.play = k;
   if (before) { var off = (before * 6) % 20, seek = function () { AU.removeEventListener('loadedmetadata', seek); try { AU.currentTime = off; } catch (e) {} }; AU.addEventListener('loadedmetadata', seek); }
   var pr = AU.play(); if (pr && pr.catch) pr.catch(function () {});
@@ -533,14 +550,9 @@ function playStop(k) {
   var fam = D.fam[D.f[ai]] || '', pf = prev >= 0 ? D.fam[D.f[prev]] : '';
   var same = prev === ai ? ' same artist as the stop before, so a later part of its clip.' : before ? ' back at an artist the walk already visited, so a later part of its clip.' : '';
   var chg = prev >= 0 && pf !== fam ? ' the family changes from ' + pf + '.' : prev >= 0 ? ' same family as the stop before.' : '';
-  $('hear').textContent = 'stop'; $('hear').setAttribute('aria-pressed', 'true');
-  $('now').textContent = 'stop ' + k + ' of ' + (S.path.length - 1) + ': \u201c' + t[0] + '\u201d by ' + name(ai) + ', ' + fam + '.' + chg + same + (miss.length ? ' (stop' + (miss.length > 1 ? 's ' : ' ') + miss.join(', ') + ' had no clip.)' : '') + (k < S.path.length - 1 ? ' next stop in 10 s, or press next stop.' : '') + (root.WK && !root.WK.sound() ? ' sound is off: tap the sound chip at the top.' : '');
-  // scroll only the stop list, never the page, so the map stays in view on a phone
-  [].forEach.call($('path').children, function (sp) {
-    var on = +sp.getAttribute('data-k') === k; sp.classList.toggle('on', on); if (!on) return;
-    var o = $('path'), a = o.getBoundingClientRect(), r = sp.getBoundingClientRect();
-    if (r.top < a.top) o.scrollTop += r.top - a.top; else if (r.bottom > a.bottom) o.scrollTop += r.bottom - a.bottom;
-  });
+  $('hear').textContent = 'stop the sound'; $('hear').setAttribute('aria-pressed', 'true');
+  $('now').textContent = 'stop ' + k + ' of ' + (S.path.length - 1) + ': \u201c' + t[0] + '\u201d by ' + name(ai) + ', ' + fam + '.' + chg + same + (miss.length ? ' (stop' + (miss.length > 1 ? 's ' : ' ') + miss.join(', ') + ' had no clip.)' : '') + (k < S.path.length - 1 ? ' next stop in 10 s, or press next stop.' : '');
+  [].forEach.call($('path').children, function (sp) { sp.classList.toggle('on', +sp.getAttribute('data-k') === k); });
   if (root.WK) root.WK.live(draw); else draw();
 }
 function stopHear(msg) {
@@ -548,7 +560,7 @@ function stopHear(msg) {
   if (AU) AU.pause();
   if (root.WK) root.WK.still();
   if (S.play < 0) return;
-  S.play = -1; $('hear').textContent = 'hear it'; $('hear').setAttribute('aria-pressed', 'false');
+  S.play = -1; $('hear').textContent = 'hear the walk'; $('hear').setAttribute('aria-pressed', 'false');
   [].forEach.call($('path').children, function (s) { s.classList.remove('on'); });
   if (msg) $('now').textContent = msg;
   draw();

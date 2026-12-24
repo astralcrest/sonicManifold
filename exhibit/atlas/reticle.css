@@ -9,7 +9,7 @@ html.atlas-idle .atlas-sight.on{opacity:.5}
 .atlas-sight u{left:24px;top:24px;width:8px;height:8px;box-sizing:border-box;border-radius:50%;border:1.5px solid var(--sight-mint);background:rgba(10,1,24,.8);transition:background .2s}
 .atlas-sight.hit u{background:var(--sight-mint)}
 .atlas-sight i{left:12px;top:30px;width:32px;height:14px;border-radius:50%;border-bottom:1px solid rgba(33,246,188,.4);opacity:.7}
-.atlas-sight s{left:50%;top:52px;transform:translateX(-50%);max-width:168px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:none;font:500 11px/1.4 var(--mono,monospace);letter-spacing:.06em;color:#86cbfe;padding:1px 6px;background:rgba(10,1,24,.72);opacity:0;transition:opacity .2s;background-clip:padding-box}
+.atlas-sight s{left:50%;top:52px;transform:translateX(-50%);max-width:168px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:none;font:500 12px/1.4 var(--mono,monospace);letter-spacing:.06em;color:#86cbfe;padding:1px 6px;background:rgba(10,1,24,.72);opacity:0;transition:opacity .2s;background-clip:padding-box}
 .atlas-sight.hit:not(.lab) s{opacity:1}
 @media (prefers-reduced-motion:reduce){.atlas-sight b,.atlas-sight u,.atlas-sight s{transition:none}}
 @media (forced-colors:active){.atlas-sight{color:CanvasText}

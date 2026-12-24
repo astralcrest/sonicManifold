@@ -69,7 +69,7 @@ function mount0(ctx) {
   let raf = 0, key = '', offTour = null, dead = false;
   const st = document.createElement('style');
   st.textContent = '#ai-end .vs-wrap{display:flex;gap:16px;align-items:flex-end;margin:8px 0 2px}#ai-end .vs-fig{margin:0;display:flex;flex-direction:column;align-items:center;gap:3px}' +
-    '#ai-end .vs-fig canvas{display:block;border-radius:50%;background:' + BG + '}#ai-end .vs-lab{font:500 10px/1 ' + MONO + ';letter-spacing:.08em;color:var(--ink,#cde)}' +
+    '#ai-end .vs-fig canvas{display:block;border-radius:50%;background:' + BG + '}#ai-end .vs-lab{font:500 12px/1 ' + MONO + ';letter-spacing:.08em;color:var(--ink,#cde)}' +
     '#ai-end .vs-line{margin:0 0 6px;font:italic 400 12px/1.4 var(--serif-voice,Georgia,serif);color:var(--ink,#cde)}' +
     '@media (max-width:600px){#ai-end .vs-wrap{gap:12px}}@media (forced-colors:active){#ai-end .vs-lab,#ai-end .vs-line{color:CanvasText}#ai-end .vs-fig canvas{background:Canvas}}';
   document.head.appendChild(st);

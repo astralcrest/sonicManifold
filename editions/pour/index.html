@@ -4,72 +4,130 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>the pour &middot; sonic manifold</title>
-<meta name="description" content="tilt to pour: your picks on one side, auto-play's on the other. a toy.">
-<meta property="og:title" content="wall 16 of 25: the pour"><meta property="og:description" content="tilt to pour: your picks on one side, auto-play&#x27;s on the other. a toy."><meta property="og:image" content="https://astralcrest.github.io/sonicManifold/editions/walls/pour.jpg"><meta property="og:image:width" content="960"><meta property="og:image:height" content="540"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="slide how many steps of a made-up 100-song night auto-play picks, then hear it on my sound map. a toy.">
+<meta property="og:title" content="wall 16 of 25: the pour"><meta property="og:description" content="slide how many steps of a made-up 100-song night auto-play picks, then hear it on my sound map. a toy."><meta property="og:image" content="https://astralcrest.github.io/sonicManifold/editions/walls/pour.jpg"><meta property="og:image:width" content="960"><meta property="og:image:height" content="540"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../wall.css">
+<link rel="stylesheet" href="../wall.css?v=3">
 <style>
 @media (min-width: 901px) { .wrap { grid-template-columns: minmax(0, 1fr) 520px; } }
-.big span.a { color: #a48cf0; } .big span.c { color: var(--mute); }
-.say { font: 500 15px/1.4 var(--sans); color: #d8d0ee; margin: 14px 0 0; min-height: 21px; }
-.ends { display: flex; justify-content: space-between; font: 500 12px var(--mono); margin: 0; }
-.ends .m { color: var(--ink); } .ends .a { color: #a48cf0; }
-.tickrow { position: relative; height: 18px; margin: -6px 11px 4px; font: 500 11px var(--mono); color: var(--ice); }
+#map canvas { touch-action: manipulation; }
+#map { --wk-leg-left: 60px; }
+#side section h2 { font: 600 17px/1.25 var(--sans); letter-spacing: -.005em; color: var(--ink); margin: 0 0 12px; border-left: 0; padding-left: 0; display: flex; align-items: center; gap: 10px; }
+#side section h2 .st { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--night); font: 600 13px/26px var(--mono); text-align: center; }
+.read { list-style: none; margin: 0 0 18px; padding: 0; font: 500 15px/1.4 var(--sans); color: var(--ink); }
+.read li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; margin: 0 0 6px; }
+.read svg { margin-top: 2px; }
+.read small { display: block; font: 12px/1.4 var(--mono); color: #b9b0d8; }
+.m { color: var(--mint); } .a { color: #a48cf0; } .s { color: var(--amber); }
+.big span.c { color: var(--mute); }
+#kl { font: 500 14px/1.4 var(--mono); color: var(--mute); margin: 10px 0 0; }
+.say { font: 500 16px/1.4 var(--sans); color: #d8d0ee; margin: 6px 0 0; min-height: 22px; }
+.say b { color: var(--ink); font-weight: 600; }
+.knob { padding: 4px 0 6px; }
+.kh { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.kh label { font: 600 16px var(--sans); color: var(--ink); }
+.kh output { font: 600 14px var(--mono); color: #a48cf0; white-space: nowrap; }
+.dg input[type=range] { height: 40px; }
+.dg input[type=range]::-webkit-slider-runnable-track { height: 10px; border-radius: 5px; background: linear-gradient(to right, var(--violet) var(--p, 64%), var(--line) var(--p, 64%)); }
+.dg input[type=range]::-webkit-slider-thumb { width: 28px; height: 28px; margin-top: -9px; border-radius: 50%; background: var(--ink); border: 3px solid var(--panel); }
+.dg input[type=range]::-moz-range-track { height: 10px; border-radius: 5px; background: var(--line); }
+.dg input[type=range]::-moz-range-progress { height: 10px; border-radius: 5px; background: var(--violet); }
+.dg input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--ink); border: 3px solid var(--panel); }
+.tickrow { position: relative; height: 26px; margin: -4px 14px 4px; font: 500 13px var(--mono); color: var(--ice); }
 .tickrow i { position: absolute; top: 0; width: 1px; height: 8px; background: var(--ice); }
 .tickrow span { position: absolute; top: 8px; transform: translateX(-50%); white-space: nowrap; }
-#tilt[hidden] { display: none; }
-#tilt, #pl { --acc: var(--violet); } #mylog { --acc: var(--mint); } #hear, #again { --acc: var(--ice); }
+.ends { display: flex; justify-content: space-between; gap: 16px; font: 500 13px/1.3 var(--mono); color: #b9afd6; }
+.ends > span:last-child { flex: none; text-align: right; }
+.ends b { font-weight: 600; color: var(--ink); } .ends .a b { color: #a48cf0; }
+#now { font: 500 15px/1.45 var(--sans); color: #d8d0ee; margin: 10px 0 0; min-height: 22px; }
+#now b { font: 600 15px/1.3 var(--mono); margin-right: 6px; }
+#tilt[hidden], .bt:has(#tilt[hidden]) { display: none; }
+.bt { flex: 1 1 150px; display: flex; flex-direction: column; gap: 6px; }
+.bt button { width: 100%; }
+.bt small { font: 500 13px/1.4 var(--mono); color: #b9afd6; }
+.now0 { margin: 14px 0 6px; font: 500 14px/1.45 var(--sans); color: #b9afd6; }
+@media (max-width: 600px) { #head h1 { font-size: 34px; } #head { padding: 14px 20px 12px; } }
+#tilt, #pl { --acc: var(--violet); } #mylog, #again { --acc: var(--line); }
+.hide { display: none !important; }
+.ins { font: 500 18px/1.4 var(--sans); color: #d8d0ee; margin: 8px 0 0; text-wrap: balance; }
+.ins b { font-weight: 600; color: var(--night); background: #a48cf0; padding: 0 7px; border-radius: 4px; white-space: nowrap; }
+#hear.prim { flex: 2 1 0; min-height: 64px; font: 600 20px/1.2 var(--sans); letter-spacing: -.01em; background: #a48cf0; border: 2px solid #a48cf0; color: var(--night); border-radius: 32px; }
+#hear.prim[aria-pressed="true"] { background: transparent; color: var(--ink); border-color: var(--ink); }
+.hearrow .row #next { flex: 1 1 0; min-height: 64px; border-radius: 32px; }
+#side > section { padding: 14px 0; }
+#side .key { margin-bottom: 4px; }
+details.more .row button { flex: 1 1 auto; }
+#map .wk-leg { max-width: min(330px, calc(100% - 72px)); }
+.now0 { font-size: 13px; }
+@media (min-width: 901px) { #side .key .big { font-size: 88px; } }
+@media (min-width: 901px) and (max-height: 820px) { #now { font-size: 14px; } #now b { font-size: 15px; } .tickrow { margin-bottom: 0; } .knob { padding: 0; } #side .key .big { font-size: 52px; } #kl { margin-top: 2px; } #side > section { padding: 4px 0; } #hear.prim, .hearrow .row #next { min-height: 52px; } #now { margin-top: 6px; } .say { margin: 6px 0 4px; } .now0 { display: none; } .lines .take { font-size: 16px; margin-bottom: 4px; } .dg input[type=range] { height: 32px; } #head .ins { font-size: 16px; margin-top: 4px; } #head { padding-top: 10px; padding-bottom: 10px; } }
+@media (max-width: 900px) { .ins { font-size: 16px; } #side .key .big { font-size: 56px; } #kl { margin-top: 6px; } }
 </style>
 </head>
-<body data-wall="16 of 18" data-line="a made-up hundred-step night: each step picked by auto-play, my press, or shuffle."
- data-do="press hear, then slide or tilt to change who picks." data-keys="press,auto,shuffle,alike" style="--act: var(--violet); --acc: var(--violet)">
+<body data-wall="16 of 25" data-strip="compact" data-flow data-tight data-map="short" data-eyebrow="0" data-line="a made-up night of 100 songs on my sound map. each step is picked by auto-play, my press, or shuffle."
+ data-do="press hear the night, then slide to give auto-play more or fewer of the 100 steps." data-keys="press,auto,shuffle,alike" style="--act: var(--violet); --acc: var(--violet)">
 <div class="wrap">
   <header id="head">
-    <p class="eyebrow"><a href="../../">sonic manifold</a><span>the pour</span><span class="tl">a toy</span></p>
     <h1>how much of a night is <em>auto-play's</em>?</h1>
+    <p class="ins">press <b>hear the night</b>, then slide to give auto-play more or less.</p>
   </header>
-  <div id="map"><canvas id="cv" role="img" aria-label="my sound map with a made-up hundred-step path. a column on the left shows each step by color: mint bars are my presses, violet bars auto-play picks, amber bars shuffle picks. the path draws as a ribbon with a mint star for each press, a violet ring for each auto-play pick and an amber diamond for each shuffle pick."></canvas></div>
+  <div id="map"><canvas id="cv" role="img" aria-label="my sound map with a made-up hundred-step path. a column on the left shows each step by color: mint bars are my presses, violet bars auto-play picks, amber bars shuffle picks. the path draws as a line with a mint star for each press, a violet ring for each auto-play pick and an amber diamond for each shuffle pick."></canvas></div>
   <main id="side">
+    <ul class="read" aria-label="how to read the picture">
+      <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="#efe9ff"/></svg><span>a dot = one artist i play<small>color = sound family. bigger = more plays.</small></span></li>
+      <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="6" cy="11" r="4" fill="#efe9ff"/><circle cx="14" cy="9" r="4" fill="none" stroke="#efe9ff" stroke-width="1.6"/></svg><span>close together = they sound alike</span></li>
+      <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M2 16L10 6" stroke="#8b6fd6" stroke-width="2.2"/><path d="M10 6L18 14" stroke="#21f6bc" stroke-width="2.2" stroke-dasharray="2.5 2.5"/></svg><span>the line = the night, in order<small><span class="a">solid violet = auto-play's pick.</span> <span class="m">dashed mint = my press.</span> <span class="s">dashed amber = shuffle.</span></small></span></li>
+      <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="14" height="3" fill="#8b6fd6"/><rect x="3" y="8.5" width="14" height="3" fill="#21f6bc"/><rect x="3" y="14" width="14" height="3" fill="#f5a623"/></svg><span>left bars = the 100 steps<small>color = who picked that step.</small></span></li>
+    </ul>
     <div class="key" aria-live="polite">
       <div class="big" id="num"><span class="a">64</span> <span class="c">of 100</span></div>
-      <span class="keylab" id="kl">64 auto-play, 19 my press, 17 shuffle</span>
-      <p class="say" id="say">loading the night.</p>
+      <p id="kl"><span class="a">64 auto-play</span> &middot; <span class="m">19 my press</span> &middot; <span class="s">17 shuffle</span></p>
+      <p class="say" id="say" aria-live="polite">loading the night.</p>
     </div>
-    <p class="fams" id="fams" aria-label="the sound families on this night"></p>
-    <div class="lines">
-      <p class="take"><b>takeaway:</b>in my log, the queue's own run of songs stays close in sound. when i broke the run the next song sat farther away, and when shuffle broke it, farther still. a direction, not a size.</p>
-      <p class="ask"><b>open question:</b>how much of your night do you let pour in?</p>
-    </div>
-    <section>
-      <div class="ends"><span class="m">no auto-play</span><span class="a">all auto-play</span></div>
-      <input type="range" id="pl" min="0" max="100" step="1" value="64" aria-label="how much of the hundred steps auto-play pours, from none to all">
-      <div class="tickrow" aria-hidden="true"><i style="left:64%"></i><span style="left:64%">64 = my log</span></div>
+    <section class="hearrow">
       <div class="row" style="margin-top:0">
-        <button type="button" id="tilt" hidden>allow tilt</button>
+        <button type="button" id="hear" class="prim" aria-pressed="false">hear the night</button>
+        <button type="button" id="next">next step</button>
+      </div>
+      <p id="now" aria-live="polite">tap a bar, or a dot on the line, to hear that step.</p>
+    </section>
+    <section>
+      <div class="knob">
+        <div class="kh"><label for="pl">steps auto-play picks</label><output id="plo" for="pl">64 of 100, my log</output></div>
+        <div class="dg"><input type="range" id="pl" min="0" max="100" step="1" value="64" aria-describedby="ple" aria-valuetext="64 of 100, my log"></div>
+        <div class="tickrow" aria-hidden="true"><i style="left:64%"></i><span style="left:64%">64 = my log</span></div>
+        <div class="ends" id="ple"><span><b>&larr; 0:</b> only <span class="m">my press</span> and <span class="s">shuffle</span></span><span class="a"><b>100 &rarr;</b> only auto-play</span></div>
+      </div>
+      <p class="fams hide" id="fams" aria-label="the sound families on this night"></p>
+    </section>
+    <details class="how more"><summary>more to try</summary>
+      <div class="row" style="margin:0 0 10px">
+        <button type="button" id="tilt" hidden>tilt the phone to slide</button>
         <button type="button" id="mylog">set to 64, my log</button>
         <button type="button" id="again">pour again, new picks</button>
-        <button type="button" id="hear" aria-pressed="false">hear the night</button>
-        <button type="button" id="next">play the next step</button>
       </div>
-      <p class="note" id="now">tap a step or a shape to hear it.</p>
-    </section>
-    <details class="how"><summary>how</summary>
-      <p>slide the line, or tilt the phone, to set auto-play's share. on a laptop: the slider, the left and right arrow keys, and n for the next step.</p>
-      <p>bar color = who picked the step: mint my press, violet auto-play, amber shuffle. the small dot beside each bar is the sound family; a bigger dot marks a change. pebble color is the family; a bigger pebble, more plays.</p>
+      <p>set to 64 = back to the setting that matches my log. pour again = same split, a new random set of steps. tilt: right = more auto-play.</p>
     </details>
-    <details class="fine"><summary>the fine print</summary>
+    <p class="now0">the picture is a toy. the takeaway is about my real log.</p>
+    <div class="lines">
+      <p class="take"><b>takeaway:</b>in my log, the queue's own run stays close in sound. my breaks land farther; shuffle's, farther still. a direction, not a size.</p>
+    </div>
+    <details class="how"><summary>how this was made</summary>
+      <p>this picture is a toy and changes with the slider. on the slider, left and right arrows move it one step; n plays the next step. the small dot beside each bar is that step's sound family; a bigger dot marks a change of family.</p>
+      <p>in my log, when i broke the queue's run the next song sat farther away in sound, and when shuffle broke it, farther still.</p>
       <p>a toy rule on this screen. a press of mine is a jump to one of my 60 most played artists, weighted by plays; a shuffle pick is any of those 60, evenly; an auto-play pick is the nearest artist in sound that the path has not just visited.</p>
       <p>64 of 100 is the setting that matches my log: the other 36 split 19 my press, 17 shuffle, and the slider keeps that ratio at every setting. any other setting is a toy, not a measurement of you.</p>
       <p>nothing is stored. the tilt reading stays on the phone and is never sent anywhere.</p>
       <p id="meta"></p>
+      <p>open question: how much of your night do you let pour in?</p>
     </details>
   </main>
 </div>
-<script src="../kiosk.js"></script>
-<script src="../wallkit.js"></script>
-<script src="pour.js"></script>
+<script src="../kiosk.js?v=2"></script>
+<script src="../wallkit.js?v=5"></script>
+<script src="pour.js?v=2"></script>
 </body>
 </html>

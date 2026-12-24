@@ -32,15 +32,15 @@ function hearRing(H, g, x, y, r0, lw, reduced, now) {
 const CSS = `@ .ch-hud{position:absolute;transform:translateY(-100%);box-sizing:border-box;padding:8px 10px;background:rgba(10,1,24,.8);border:1px solid rgba(134,203,254,.24);border-radius:12px;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 @ .ch-line{font:400 12px/1.45 var(--mono);color:var(--ink);margin:0 2px 3px;min-height:1.45em}
 @ .ch-line b{font-weight:600;color:var(--ice)}
-@ .ch-cue{font:400 10.5px/1.4 var(--mono);color:var(--mute);margin:0 2px 6px;min-height:2.8em}
+@ .ch-cue{font:400 12px/1.4 var(--mono);color:var(--mute);margin:0 2px 6px;min-height:2.8em}
 @ .ch-cue.act{color:var(--ice)}
 @ .ch-h{color:#21f6bc}
 @ .ch-q{color:#8b6fd6}
-@ .ch-path{font:400 10.5px/1.4 var(--mono);color:var(--mute);margin:0 2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:rtl;text-align:left}
+@ .ch-path{font:400 12px/1.4 var(--mono);color:var(--mute);margin:0 2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:rtl;text-align:left}
 @ .ch-path:empty,@ .ch-out[hidden],@ .ch-hud.cmp .ch-path{display:none}
-@ .ch-verbs{font:400 10px/1.35 var(--mono);color:var(--mute);margin:0 2px 6px;opacity:.9}
+@ .ch-verbs{font:400 12px/1.35 var(--mono);color:var(--mute);margin:0 2px 6px;opacity:.9}
 @ .ch-row{display:flex;flex-wrap:wrap;gap:5px}
-@ .ch-row button{font:600 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);background:rgba(134,203,254,.06);border:1px solid rgba(134,203,254,.26);border-radius:999px;padding:0 11px;min-height:44px;min-width:44px;cursor:pointer;white-space:nowrap}
+@ .ch-row button{font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);background:rgba(134,203,254,.06);border:1px solid rgba(134,203,254,.26);border-radius:999px;padding:0 11px;min-height:44px;min-width:44px;cursor:pointer;white-space:nowrap}
 @ .ch-row button:hover{color:var(--ink);border-color:var(--ice)}
 @ .ch-row button[aria-pressed="true"]{color:var(--ink);background:rgba(134,203,254,.18);box-shadow:inset 0 0 0 1px var(--ice)}
 @ .ch-row button[aria-disabled="true"]{opacity:.38;cursor:default}
@@ -49,12 +49,12 @@ const CSS = `@ .ch-hud{position:absolute;transform:translateY(-100%);box-sizing:
 @ .ch-hud.kb{outline:2px solid var(--ice);outline-offset:2px}
 @ .ch-row .ch-go{color:var(--ice);border-color:rgba(134,203,254,.6)}
 @ .ch-lb{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@ .ch-kb{display:none;font:400 10.5px/1.3 var(--mono);color:var(--ice);margin:0 2px 6px}
+@ .ch-kb{display:none;font:400 12px/1.3 var(--mono);color:var(--ice);margin:0 2px 6px}
 @ .ch-hud.kb .ch-kb,@ .ch-out{display:block}
-@ .ch-out{width:100%;box-sizing:border-box;margin:0 0 6px;font:400 11px/1.4 var(--mono);color:var(--ink);background:rgba(10,1,24,.9);border:1px solid rgba(134,203,254,.3);border-radius:6px;padding:6px}
-@ .ch-hud.cmp .ch-line{font-size:11px;line-height:1.38;margin-bottom:2px}
-@ .ch-hud.cmp .ch-cue{font-size:10px;margin-bottom:5px}
-@ .ch-hud.cmp .ch-verbs{font-size:9.5px;margin-bottom:4px}
+@ .ch-out{width:100%;box-sizing:border-box;margin:0 0 6px;font:400 12px/1.4 var(--mono);color:var(--ink);background:rgba(10,1,24,.9);border:1px solid rgba(134,203,254,.3);border-radius:6px;padding:6px}
+@ .ch-hud.cmp .ch-line{font-size:max(12px,11px);line-height:1.38;margin-bottom:2px}
+@ .ch-hud.cmp .ch-cue{font-size:max(12px,10px);margin-bottom:5px}
+@ .ch-hud.cmp .ch-verbs{font-size:max(12px,9.5px);margin-bottom:4px}
 @ .ch-hud.cmp .ch-row{gap:4px;flex-wrap:nowrap}
 @ .ch-hud.sd .ch-row{flex-wrap:wrap}
 @ .ch-hud.cmp .ch-row button{padding:0 9px;letter-spacing:.03em}

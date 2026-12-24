@@ -10,69 +10,123 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../wall.css">
+<link rel="stylesheet" href="../wall.css?v=3">
 <style>
 @media (min-width: 901px) { .wrap { grid-template-columns: minmax(0, 1fr) 520px; } }
 #map canvas { touch-action: manipulation; }
-#hear { width: 100%; min-height: 64px; border-radius: 32px; font: 600 18px var(--sans); --acc: var(--ice); }
-#hear.go { background: var(--ice); color: var(--night); }
-#gp { --acc: var(--mint); } #ga { --acc: #a48cf0; } #nxt, #again { --acc: var(--line); color: var(--mute); }
+#side { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.read { list-style: none; margin: 0 0 16px; padding: 0; font: 500 15px/1.4 var(--sans); color: var(--ink); }
+.read li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; margin: 0 0 6px; }
+.read svg { margin-top: 2px; }
+.read small { display: block; font: 12px/1.4 var(--mono); color: var(--dim); }
+#step { display: block; margin: 0 0 10px; font: 600 20px/1.25 var(--sans); letter-spacing: -.005em; color: var(--ink); }
+#step small { display: block; margin-top: 2px; font: 500 14px/1.4 var(--sans); color: var(--dim); }
+.wake { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 40px; margin: 12px 0 0; font: 600 17px/1.3 var(--sans); color: var(--dim); text-align: center; }
+.wake .t { font: 600 22px/1 var(--sans); color: var(--ink); font-variant-numeric: tabular-nums; min-width: 2.4em; }
+.wake.now { color: var(--ink); }
+.wake[hidden] { display: none; }
+.guess button:disabled { opacity: .4; border-style: dashed; }
+.guess.awake button { border-width: 2px; }
+#hear { width: 100%; min-height: 64px; border-radius: 32px; font: 600 19px var(--sans); background: var(--ice); color: var(--night); border-color: var(--ice); }
+#hear.go { background: transparent; color: var(--ice); border-color: var(--ice); }
+#hear:disabled { opacity: .4; }
+#head .sub { font: 500 18px/1.4 var(--sans); color: var(--ink); margin: 8px 0 0; max-width: 760px; } #head .sub b { color: var(--ice); font-weight: 600; }
+@media (max-width: 900px) { #head .sub { font-size: 16px; } }
+@media (hover: none) { .kb { display: none; } }
+.guess { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+#side .guess button { min-height: 56px; font: 600 16px var(--sans); gap: 8px; }
+#gp { border-color: var(--mint); color: var(--mint); }
+#ga { border-color: #a48cf0; color: #a48cf0; }
+#gp:not(:disabled):hover, #gp.picked { background: var(--mint); color: var(--night); }
+#ga:not(:disabled):hover, #ga.picked { background: #a48cf0; color: var(--night); }
+.guess button.picked { opacity: 1; }
+.guess button.picked svg path { fill: var(--night); }
+.guess button.picked svg circle { stroke: var(--night); }
+#now { font: 500 14px/1.45 var(--mono); color: #d8d0ee; margin: 12px 0 0; min-height: 20px; }
+#res { margin: 18px 0 0; padding: 18px 0 4px; border-top: 1px solid var(--line); }
+#res[hidden], button[hidden], .vd[hidden], .key[hidden] { display: none; }
+#res .keylab { margin: 0 0 8px; }
+.vk { display: flex; align-items: center; gap: 12px; margin: 0; font: 600 clamp(44px, 13cqi, 68px)/1 var(--sans); letter-spacing: -.03em; color: var(--c); }
+.vk svg { flex: none; width: .7em; height: .7em; }
+.vy { font: 500 20px/1.35 var(--sans); color: var(--ink); margin: 12px 0 0; }
+.vy b { font-weight: 600; }
+.vs { font: 13px/1.5 var(--mono); color: #d8d0ee; margin: 6px 0 0; }
+.vd { font: 500 18px/1.4 var(--sans); color: var(--ink); margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line); }
+#side #nxt, #side #again { min-height: 52px; padding: 0 28px; font: 600 16px var(--sans); border-color: var(--ink); }
+.key { margin: 14px 0 6px; padding-top: 14px; border-top: 1px solid var(--line); }
 .cnt { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 14px; margin: 10px 0 0; }
 .cnt div { min-width: 0; }
-.cnt dt { display: flex; align-items: center; gap: 7px; font: 500 12px var(--mono); color: var(--c); }
-.cnt dd { margin: 4px 0 0; font: 600 26px/1 var(--sans); color: var(--c); font-variant-numeric: tabular-nums; }
-.say { font: 500 15px/1.4 var(--sans); color: #d8d0ee; margin: 14px 0 0; min-height: 42px; }
-button[hidden] { display: none; }
-#big { font-size: clamp(40px, 16cqi, 88px); }
-@media (max-width: 900px) { #side .key { scroll-margin-top: calc(var(--nh, 44px) + min(100vw, 46vh) + 8px); } }
+.cnt dt { display: flex; align-items: center; gap: 7px; font: 500 13px var(--mono); color: var(--c); }
+.cnt dd { margin: 4px 0 0; font: 600 24px/1 var(--sans); color: var(--c); font-variant-numeric: tabular-nums; }
+#big { font-size: clamp(36px, 12cqi, 56px); }
+#big .c { font-size: 20px; }
+#numlab { font-size: 13px; color: var(--dim); }
+.lines { margin: 18px 0 8px; }
+.lines .take, .lines .ask { margin-bottom: 12px; }
+.take b, .ask b { display: inline; margin-right: .5em; }
+.take b::after, .ask b::after { content: ' '; }
+.foot { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.foot details { flex: 1 1 100%; }
+#play { scroll-margin: 16px 0; }
+@media (max-width: 900px) { #res, #play { scroll-margin-top: calc(var(--nh, 52px) + var(--map-h, min(88vw, 38vh)) + 12px); scroll-margin-bottom: 16px; } #res { padding-bottom: 24px; } }
+html.wk-framed #head { padding-top: 10px; padding-bottom: 8px; }
 </style>
 </head>
-<body data-wall="24" data-line="two plays in a row from my log. you hear both. who pressed play on the second: me, or auto-play?" data-do="hear both, then guess: my press or auto-play. ten pairs." data-keys="press,auto" style="--act: var(--mint); --acc: var(--ice)">
+<body data-wall="24" data-line="two plays in a row from my log. who started the second?" data-do="press hear both, then guess." data-keys="press,auto" data-flow data-tight data-strip="compact" data-eyebrow="0" data-map="short" style="--act: var(--mint); --acc: var(--ice)">
 <div class="wrap">
   <header id="head">
     <p class="eyebrow"><a href="../../">sonic manifold</a><span>whose finger</span><span class="tl">real plays</span></p>
     <h1>who pressed play on the <em>second song</em>?</h1>
+    <p class="sub">press <b>hear both</b>, then guess: my press or auto-play?</p>
   </header>
   <div id="map"><canvas id="cv" role="img" aria-label="the sound map with two plays from my log lit and joined by a dashed line: play 1 is named, play 2’s name is hidden until you guess whether i pressed it or auto-play did."></canvas></div>
   <main id="side">
-    <div class="key" aria-live="polite">
+    <ul class="read" aria-label="how to read the picture">
+      <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 1Q10 10 19 10Q10 10 10 19Q10 10 1 10Q10 10 10 1Z" fill="#21f6bc"/></svg><span>mint star = my press<small>i picked it.</small></span></li>
+      <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="#a48cf0" stroke-width="2.2"/></svg><span>violet ring = auto-play<small>it came on by itself.</small></span></li>
+      <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="6" cy="11" r="3.4" fill="#3d8bff"/><circle cx="13.5" cy="8" r="3.4" fill="#ff4fa3"/></svg><span>a dot = one artist i play<small>color = genre family. close = sound alike.</small></span></li>
+      <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 15L16 5" stroke="#bcd3ff" stroke-width="1.8" stroke-dasharray="3 3"/><circle cx="4" cy="15" r="3.2" fill="#efe9ff"/><circle cx="16" cy="5" r="3.2" fill="#efe9ff"/></svg><span>dashed line joins 1 and 2<small>two songs in a row in my log.</small></span></li>
+    </ul>
+    <div id="play">
+    <span id="step">pair 1 of 10</span>
+    <button type="button" id="hear">hear both</button>
+    <p class="wake" id="wake" aria-live="polite">guess once song 2 starts</p>
+    <div class="guess" role="group" aria-label="your guess: who started song 2">
+      <button type="button" id="gp" disabled><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 1Q10 10 19 10Q10 10 10 19Q10 10 1 10Q10 10 10 1Z" fill="#21f6bc"/></svg>my press</button>
+      <button type="button" id="ga" disabled><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="#a48cf0" stroke-width="2.4"/></svg>auto-play</button>
+    </div>
+    <p id="now" aria-live="polite"></p>
+    </div>
+    <div id="res" hidden aria-live="polite">
+      <span class="keylab">who started song 2</span>
+      <p class="vk" id="vk"></p>
+      <p class="vy" id="vy"></p>
+      <p class="vs" id="vs"></p>
+      <p class="vd" id="vd" hidden></p>
+      <div class="row"><button type="button" id="nxt">next pair</button><button type="button" id="again" hidden>start over</button></div>
+    </div>
+    <div class="key" hidden>
       <p class="big ink" id="big"><span class="c">no guesses yet</span></p>
       <span class="keylab" id="numlab">right guesses, out of the pairs you have answered</span>
       <dl class="cnt">
         <div style="--c:#21f6bc"><dt><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 1Q10 10 19 10Q10 10 10 19Q10 10 1 10Q10 10 10 1Z" fill="#21f6bc"/></svg>right when it was my press</dt><dd id="c-press">0 of 0</dd></div>
         <div style="--c:#a48cf0"><dt><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="#8b6fd6" stroke-width="2.4"/></svg>right when it was auto-play</dt><dd id="c-auto">0 of 0</dd></div>
       </dl>
-      <p class="say" id="say">press hear both. you get two clips, then you guess.</p>
-      <p class="note" id="step">pair 1 of 10</p>
     </div>
     <div class="lines">
       <p class="take"><b>takeaway:</b>most second songs were auto-play; how far apart they sound barely helps.</p>
       <p class="ask"><b>open question:</b>could you tell your own press from auto-play?</p>
     </div>
-    <section>
-      <button type="button" id="hear">hear both</button>
-      <div class="row">
-        <button type="button" id="gp" disabled>my press</button>
-        <button type="button" id="ga" disabled>auto-play</button>
-        <button type="button" id="nxt" hidden>next pair</button>
-        <button type="button" id="again" hidden>start over</button>
-      </div>
-      <p class="note" id="now"></p>
-    </section>
-    <details class="how"><summary>how</summary>
-      <p>tap hear both, or press h. clip 1 plays, then clip 2. turn sound on at the top.</p>
-      <p>then guess for play 2: my press (key 1) or auto-play (key 2). the guess buttons wake up once clip 2 starts.</p>
-      <p>the answer shows on the map. tap next pair (key n). after ten pairs you can start over.</p>
-    </details>
-    <details class="fine"><summary>the fine print</summary>
+    <details class="how"><summary>how this was made</summary>
+      <p class="kb">keys: h hears both, 1 = my press, 2 = auto-play, n = next pair.</p>
       <p>each pair is two plays in a row from one night in my log, where play 2 started by my press or by auto-play. shuffle plays are left out. only pairs where both artists have a public clip are used.</p>
-      <p>a clip is 12 seconds of a 30 second public preview of that artist, not always the song that played; the now line names the real one. if both plays are the same artist, you hear the same preview twice.</p>
+      <p>a clip is 12 seconds of a 30 second public preview of that artist, not always the song that played; the line under the buttons names the real one. if both plays are the same artist, you hear the same preview twice.</p>
       <p>ten pairs is a game, not a measurement.</p>
     </details>
   </main>
 </div>
-<script src="../kiosk.js"></script>
-<script src="../wallkit.js"></script>
-<script src="hand.js"></script>
+<script src="../kiosk.js?v=2"></script>
+<script src="../wallkit.js?v=5"></script>
+<script src="hand.js?v=2"></script>
 </body>
 </html>

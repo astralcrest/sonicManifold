@@ -5,7 +5,7 @@ const L2 = 'across the whole log, jumps across families read 1.05, likely 1.03 t
 const CSS = '#bridge-cv{position:fixed;inset:0;width:100vw;height:100vh;z-index:5;pointer-events:none}' +
   '.bridge-cap{position:fixed;left:0;top:0;z-index:5;margin:0;max-width:min(330px,92vw);text-align:center;pointer-events:none;color:var(--ink,#eaf6ff);padding:6px 10px;border-radius:4px;background:rgba(10,1,24,.78);opacity:0;transition:opacity .5s}' +
   '.bridge-cap.on{opacity:1}.bridge-cap span{display:block}' +
-  '.bridge-cap .bl2{margin-top:4px;font:500 10px/1.4 var(--mono,monospace);color:var(--mute,#b9c4d6)}' +
+  '.bridge-cap .bl2{margin-top:4px;font:500 12px/1.4 var(--mono,monospace);color:var(--mute,#b9c4d6)}' +
   '@media (forced-colors:active){.bridge-cap,.bridge-cap .bl2{color:CanvasText;background:Canvas}}';
 
 let inst = null;

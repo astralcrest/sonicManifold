@@ -1360,21 +1360,21 @@ export const postCSS = `
 .post-btn:hover{border-color:#86cbfe}.post-btn:focus-visible{outline:2px solid #86cbfe;outline-offset:3px}
 .post-btn[disabled]{opacity:.6;cursor:default}
 .post-btn.is-on{border-color:#86cbfe;box-shadow:0 0 0 1px rgba(134,203,254,.22),0 0 18px rgba(134,203,254,.16)}
-.post-ico{color:#86cbfe;font-size:10px}
-.post-note,.post-attr{display:block;margin:8px 2px 0;font:400 11.5px/1.5 ${MONO};color:#a49bbd;text-decoration:none}
+.post-ico{color:#86cbfe;font-size:max(12px,10px)}
+.post-note,.post-attr{display:block;margin:8px 2px 0;font:400 12px/1.5 ${MONO};color:#a49bbd;text-decoration:none}
 .post-attr:hover{color:#86cbfe}
 .post iframe{border-radius:12px;display:block}
 .exd{position:fixed;left:max(10px,env(safe-area-inset-left));right:calc(max(10px,env(safe-area-inset-right)) + 46px);bottom:calc(8px + env(safe-area-inset-bottom));z-index:6;max-width:540px;margin:0 auto;padding:7px 11px 10px;border-radius:14px;border:1px solid rgba(189,166,255,.3);background:rgba(10,1,24,.88);box-shadow:0 12px 40px rgba(0,0,0,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .34s ease,opacity .34s ease,visibility 0s}
 .exd.is-off{transform:translateY(135%);opacity:0;visibility:hidden;pointer-events:none;transition:transform .34s ease,opacity .34s ease,visibility 0s linear .34s}
 .exd-grab{display:none}
-.exd-bar{display:flex;align-items:center;gap:10px;margin:0 0 7px;font:600 10.5px/1.3 ${MONO};letter-spacing:.09em}
+.exd-bar{display:flex;align-items:center;gap:10px;margin:0 0 7px;font:600 12px/1.3 ${MONO};letter-spacing:.09em}
 .exd-act{display:contents}
 .exd-who{margin:0;flex:1 1 auto;min-width:0;overflow:hidden;color:#f0eaff}
 .exd-st,.exd-nm{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.exd-st{margin:0 0 1px;font:600 8.5px/1.3 ${MONO};letter-spacing:.1em;text-transform:uppercase;color:#a49bbd}
+.exd-st{margin:0 0 1px;font:600 12px/1.3 ${MONO};letter-spacing:.1em;text-transform:uppercase;color:#a49bbd}
 .exd-st:empty{display:none}
 .exd-nm{font:italic 400 14px/1.2 ${SERIF};letter-spacing:0;color:#f0eaff}
-.exd-tl{font:600 10.5px/1.3 ${MONO};font-style:normal;letter-spacing:.09em}
+.exd-tl{font:600 12px/1.3 ${MONO};font-style:normal;letter-spacing:.09em}
 .exd-tri{color:#86cbfe}
 .exd.is-playing .exd-st{color:#86cbfe}
 .exd.is-ask .exd-who{white-space:normal}
@@ -1384,7 +1384,7 @@ export const postCSS = `
 .exd-attr{flex:0 0 auto;color:#a49bbd;text-decoration:none;font-weight:500;letter-spacing:.06em}
 .exd-attr:hover{color:#86cbfe}
 #exdock .exd-attr[hidden]{display:none}
-.exd-x{flex:0 0 auto;font:600 10.5px/1 ${MONO};letter-spacing:.14em;text-transform:uppercase;color:#f0eaff;background:none;border:1px solid rgba(189,166,255,.34);border-radius:999px;padding:9px 13px;min-height:34px;cursor:pointer}
+.exd-x{flex:0 0 auto;font:600 12px/1 ${MONO};letter-spacing:.14em;text-transform:uppercase;color:#f0eaff;background:none;border:1px solid rgba(189,166,255,.34);border-radius:999px;padding:9px 13px;min-height:34px;cursor:pointer}
 .exd-x:hover{border-color:#86cbfe;color:#86cbfe}
 .exd-x:focus-visible,.exd-attr:focus-visible,.exd-app:focus-visible{outline:2px solid #86cbfe;outline-offset:3px}
 .exd-x.exd-yes{background:#86cbfe;border-color:#86cbfe;color:#0a0118}
@@ -1394,7 +1394,7 @@ export const postCSS = `
 .exd.is-void .exd-slot{display:none}
 .exd-attr-l,.exd-attr-s{pointer-events:none}
 .exd iframe{border-radius:10px;display:block;border:0}
-.exd-msg{margin:6px 2px 2px;font:400 11.5px/1.5 ${MONO};color:#a49bbd}
+.exd-msg{margin:6px 2px 2px;font:400 12px/1.5 ${MONO};color:#a49bbd}
 .exd-app{color:#86cbfe;text-decoration:underline;text-underline-offset:2px}
 /* R18 the record: ring = progress, grooves turn only while spotify reports playback, the label is the family colour */
 .exd-disc{position:relative;flex:0 0 auto;width:34px;height:34px;margin:0;padding:0;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -1435,7 +1435,7 @@ export const postCSS = `
 .exd.is-card .exd-bar{flex-wrap:wrap;row-gap:6px}
 #exdock.exd.is-card .exd-who{flex:1 1 0;width:auto;max-width:none;white-space:normal}
 #exdock.exd.is-card .exd-st,#exdock.exd.is-card .exd-nm{white-space:normal}
-#exdock.exd.is-card .exd-attr{order:5;flex:1 1 100%;display:flex;align-items:center;gap:10px;min-height:44px;box-sizing:border-box;margin:0;padding:6px 12px;border:1px solid rgba(134,203,254,.42);border-radius:10px;background:rgba(134,203,254,.06);color:#f0eaff;font:600 10.5px/1.3 ${MONO};letter-spacing:.06em}
+#exdock.exd.is-card .exd-attr{order:5;flex:1 1 100%;display:flex;align-items:center;gap:10px;min-height:44px;box-sizing:border-box;margin:0;padding:6px 12px;border:1px solid rgba(134,203,254,.42);border-radius:10px;background:rgba(134,203,254,.06);color:#f0eaff;font:600 12px/1.3 ${MONO};letter-spacing:.06em}
 #exdock.exd.is-card .exd-attr::before{content:'';flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:${REC};box-shadow:0 0 0 1px rgba(134,203,254,.35)}
 #exdock.exd.is-card .exd-attr:hover{border-color:#86cbfe;color:#86cbfe}
 #exdock.exd.is-card .exd-attr-l{display:inline}
@@ -1459,8 +1459,8 @@ export const postCSS = `
 .exd.is-quiet .exd-msg{display:none}
 #exdock.exd.is-quiet.is-ask,#exdock.exd.is-quiet.is-tap,#exdock.exd.is-quiet.is-fail,#exdock.exd.is-quiet.is-card,#exdock.exd.is-quiet.has-msg{border-radius:14px}
 #exdock.exd.is-quiet.is-ask,#exdock.exd.is-quiet.is-tap,#exdock.exd.is-quiet.is-fail,#exdock.exd.is-quiet.is-card{padding:6px 8px 7px 12px}
-.exd.is-quiet.is-ask .exd-msg{display:block;margin:4px 0 0;font-size:10.5px}
-#exdock.exd.is-quiet.has-msg:not(.is-ask) .exd-msg:not([hidden]){display:block;max-width:384px;margin:5px 2px 1px;font-size:10.5px}
+.exd.is-quiet.is-ask .exd-msg{display:block;margin:4px 0 0;font-size:max(12px,10.5px)}
+#exdock.exd.is-quiet.has-msg:not(.is-ask) .exd-msg:not([hidden]){display:block;max-width:384px;margin:5px 2px 1px;font-size:max(12px,10.5px)}
 #exdock.exd.is-quiet:not(.is-co).is-tap,#exdock.exd.is-quiet:not(.is-co).is-card{width:min(340px,calc(100vw - 16px))}
 .exd.is-quiet.is-tap .exd-slot{position:relative;left:auto;top:auto;width:auto;height:auto;min-height:80px;margin-top:6px;opacity:1;pointer-events:auto}
 @media (pointer:coarse){
@@ -1486,7 +1486,7 @@ html.atlas #exdock.exd.is-co{right:max(10px,env(safe-area-inset-right));bottom:c
 #exdock.exd.is-co .exd-who,#exdock.exd.is-co.is-ask .exd-who{flex:1 1 auto;width:auto;max-width:none}
 #exdock.exd.is-co .exd-slot{position:relative;left:auto;top:auto;width:auto;height:auto;min-height:80px;margin-top:6px;opacity:1;pointer-events:auto}
 #exdock.exd.is-co.is-ask .exd-slot{position:absolute;left:0;top:0;width:300px;height:80px;min-height:0;margin:0;overflow:hidden;opacity:.001;pointer-events:none}
-#exdock.exd.is-co .exd-msg:not([hidden]){display:block;margin:5px 0 0;font-size:11px}
+#exdock.exd.is-co .exd-msg:not([hidden]){display:block;margin:5px 0 0;font-size:max(12px,11px)}
 /* while the first player is on its way (or after a failure) the box keeps the player's height and the line sits in it,
    so the dock never grows under the room it just moved */
 #exdock.exd.is-co.is-msg:not(.is-ask) .exd-slot{opacity:.001;pointer-events:none}

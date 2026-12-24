@@ -210,12 +210,12 @@ section[data-room=yours] .y-pn.drag{background:rgba(33,246,188,.06);box-shadow:i
 section[data-room=yours] .y-intro{display:flex;flex-direction:column;gap:8px}
 section[data-room=yours] .y-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0}
 section[data-room=yours] .y-ask{margin:0;font:500 13px/1.45 var(--mono);color:var(--ink)}
-section[data-room=yours] .y-wait,section[data-room=yours] .y-priv,section[data-room=yours] .y-rule,section[data-room=yours] .y-not,section[data-room=yours] .y-tag{margin:0;font:400 11px/1.5 var(--mono);color:var(--mute)}
+section[data-room=yours] .y-wait,section[data-room=yours] .y-priv,section[data-room=yours] .y-rule,section[data-room=yours] .y-not,section[data-room=yours] .y-tag{margin:0;font:400 12px/1.5 var(--mono);color:var(--mute)}
 /* the privacy line is pinned to the bottom of the panel: whatever else scrolls, that sentence does not leave */
 section[data-room=yours] .y-priv{position:sticky;bottom:0;z-index:2;border-top:1px dotted rgba(189,166,255,.22);padding:8px 0 2px;background:#0a0118}
-section[data-room=yours] .y-more{align-self:flex-start;margin:0;padding:6px 0;border:0;background:none;color:var(--ice);font:500 11px/1.4 var(--mono);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+section[data-room=yours] .y-more{align-self:flex-start;margin:0;padding:6px 0;border:0;background:none;color:var(--ice);font:500 12px/1.4 var(--mono);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 section[data-room=yours] .y-card{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px}
-section[data-room=yours] .y-top{display:flex;gap:8px;align-items:center;font:400 11px/1.4 var(--mono);color:var(--mute);cursor:pointer}
+section[data-room=yours] .y-top{display:flex;gap:8px;align-items:center;font:400 12px/1.4 var(--mono);color:var(--mute);cursor:pointer}
 section[data-room=yours] .y-top input{margin:0;accent-color:#86cbfe}
 section[data-room=yours] .y-top input:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
 section[data-room=yours] .y-fine{display:flex;flex-direction:column;gap:6px}
@@ -225,14 +225,14 @@ section[data-room=yours] .y-live{margin:0;min-height:1.2em;font:600 12px/1.4 var
 section[data-room=yours] .y-err{margin:0;font:500 12px/1.5 var(--mono);color:var(--rose)}
 section[data-room=yours] .y-err:empty{display:none}
 section[data-room=yours] .y-line{margin:0;font:600 13px/1.5 var(--mono);color:var(--ink)}
-section[data-room=yours] .y-line b{font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:10.5px;color:var(--mute);margin-right:8px}
+section[data-room=yours] .y-line b{font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:max(12px,10.5px);color:var(--mute);margin-right:8px}
 section[data-room=yours] .y-line .t{color:var(--mint)}
 section[data-room=yours] .y-line .s{color:var(--amber)}
 section[data-room=yours] .y-line .v{color:var(--violet)}
 section[data-room=yours] .y-line .n{color:var(--mute);font-weight:400}
 section[data-room=yours] .y-say{margin:0;font:500 12.5px/1.5 var(--mono);color:var(--ink)}
 section[data-room=yours] .y-res{display:flex;flex-direction:column;gap:7px}
-section[data-room=yours] .y-probe{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ice);text-decoration:none;border-bottom:1px dotted rgba(134,203,254,.5);padding:10px 0}
+section[data-room=yours] .y-probe{font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ice);text-decoration:none;border-bottom:1px dotted rgba(134,203,254,.5);padding:10px 0}
 section[data-room=yours] .y-pick:focus-visible,section[data-room=yours] .y-demo:focus-visible,section[data-room=yours] .y-again:focus-visible,section[data-room=yours] .y-probe:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 section[data-room=yours] .y-pn.busy .y-intro{opacity:.4;pointer-events:none}
 /* once the result is on screen as text, the live region has said it already: keep it for a screen reader,
@@ -244,19 +244,19 @@ section[data-room=yours] .y-pn.squeeze.has .y-them,section[data-room=yours] .y-p
 section[data-room=yours] .y-pn.scrolls .y-priv{box-shadow:0 -12px 16px 4px rgba(10,1,24,.92)}
 section[data-room=yours] .y-pn.squeeze .y-priv,section[data-room=yours] .y-pn.scrolls .y-priv{position:static;box-shadow:none} /* sticky over a scrolling panel hid the line above it on phones */
 section[data-room=yours] .y-pn.squeeze .y-row{gap:8px;margin-top:0}
-section[data-room=yours] .y-pn.squeeze .y-again{padding:10px 12px;min-height:40px;font-size:10px;letter-spacing:.06em}
-section[data-room=yours] .y-pn.squeeze .y-probe{padding:7px 0;font-size:10px;letter-spacing:.06em}
-section[data-room=yours] .y-pn.squeeze .y-more,section[data-room=yours] .y-pn.squeeze .cd-b{padding:3px 0;font-size:10px}
+section[data-room=yours] .y-pn.squeeze .y-again{padding:10px 12px;min-height:40px;font-size:max(12px,10px);letter-spacing:.06em}
+section[data-room=yours] .y-pn.squeeze .y-probe{padding:7px 0;font-size:max(12px,10px);letter-spacing:.06em}
+section[data-room=yours] .y-pn.squeeze .y-more,section[data-room=yours] .y-pn.squeeze .cd-b{padding:3px 0;font-size:max(12px,10px)}
 section[data-room=yours] .y-pn.squeeze .y-priv{padding-top:6px}
 /* once there is a result, the invitation has done its job and gets out of the way of the numbers */
 section[data-room=yours] .y-pn.has .y-intro{display:none}
 @media (hover:hover){section[data-room=yours] .y-probe:hover{color:#b6e0ff}}
 @media (max-height:720px) and (max-aspect-ratio:115/100){
 section[data-room=yours] .y-pn{gap:6px}
-section[data-room=yours] .y-ask{font-size:11.5px}
-section[data-room=yours] .y-wait,section[data-room=yours] .y-priv,section[data-room=yours] .y-rule,section[data-room=yours] .y-not,section[data-room=yours] .y-tag{font-size:10.2px;line-height:1.4}
-section[data-room=yours] .y-line{font-size:11.5px}
-section[data-room=yours] .y-say{font-size:11.5px}
+section[data-room=yours] .y-ask{font-size:max(12px,11.5px)}
+section[data-room=yours] .y-wait,section[data-room=yours] .y-priv,section[data-room=yours] .y-rule,section[data-room=yours] .y-not,section[data-room=yours] .y-tag{font-size:max(12px,10.2px);line-height:1.4}
+section[data-room=yours] .y-line{font-size:max(12px,11.5px)}
+section[data-room=yours] .y-say{font-size:max(12px,11.5px)}
 section[data-room=yours] .y-res{gap:5px}
 section[data-room=yours] .btn{padding:11px 14px;min-height:44px}
 }
@@ -277,8 +277,8 @@ section[data-room=yours] .y-pn.compact .y-priv{position:static;box-shadow:none;b
 section[data-room=yours] .y-pn.compact .y-intro .y-row{flex-wrap:nowrap;gap:8px}
 section[data-room=yours] .y-pn.compact .y-intro .btn{flex:1 1 0;min-width:0;white-space:nowrap;padding:12px 8px;letter-spacing:.06em}
 section[data-room=yours] .y-pn.compact.has .y-them,section[data-room=yours] .y-pn.compact.has .y-mine{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-section[data-room=yours] .y-short{font:400 11px/1.4 var(--mono);color:var(--mute)}
-section[data-room=yours] .y-open{margin:0;padding:6px 0;border:0;background:none;color:var(--ice);font:500 11px/1.4 var(--mono);text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}
+section[data-room=yours] .y-short{font:400 12px/1.4 var(--mono);color:var(--mute)}
+section[data-room=yours] .y-open{margin:0;padding:6px 0;border:0;background:none;color:var(--ice);font:500 12px/1.4 var(--mono);text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}
 section[data-room=yours] .y-open:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 /* R1-e: the folded button sat 40x23 on touch. min-height on the flex item (its row centres it, nothing else moves) */
 @media (pointer:coarse){section[data-room=yours] .y-open{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}}

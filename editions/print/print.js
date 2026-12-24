@@ -226,8 +226,39 @@
     }
   };
 
+  // phone view of the taste card: same facts, stacked, text at 11px so it reads without zoom
+  function drawTasteNarrow(g, T, st) {
+    var w = 360, h = 640, s = 312, x = 24, R = st.R, c = R.filter(function (r) { return r.s; }).length, one = R.length === 1;
+    g.fillStyle = T.bg; g.fillRect(0, 0, w, h);
+    var f = field(g, T, 24, 24, s, { dim: T.paper ? 0.25 : 0.35, lat: 0.08 });
+    g.strokeStyle = T.line; g.lineWidth = 1; g.strokeRect(24.5, 24.5, s - 1, s - 1);
+    R.forEach(function (r) { rib(g, T, [[f.X(r.a), f.Y(r.a)], [f.X(r.b), f.Y(r.b)]], r.s ? T.ink : T.lat, r.s ? T.ink : T.lat, r.s ? 2.2 : 1.2); });
+    R.forEach(function (r) { [r.a, r.b].forEach(function (i, k) {
+      if (k === r.p) you(g, T, i, f.X(i), f.Y(i), 4.6); else P.peb(g, i, f.X(i), f.Y(i), 4.6, fc(i, T, 0));
+    }); });
+    tx(g, 'the taste card', x, 366, '500 11px ' + MONO, T.mute);
+    var big = one ? (c ? 'yes' : 'no') : String(c);
+    tx(g, big, x - 2, 438, '600 64px ' + SANS, T.ink);
+    g.font = '600 64px ' + SANS; var bw = g.measureText(big).width;
+    if (!one) tx(g, 'of ' + R.length, x + bw + 10, 438, '600 22px ' + SANS, T.ink);
+    var head = one ? (c ? 'the names changed your pick' : 'the names did not change your pick') : (c === 0 ? 'the names never changed your pick' : c === 1 ? 'time the names changed your pick' : 'times the names changed your pick');
+    g.font = '600 16px ' + SANS; wrapT(g, head, s).forEach(function (l, k) { tx(g, l, x, 464 + k * 20, '600 16px ' + SANS, T.ink); });
+    var y = 506;
+    R.forEach(function (r, n) {
+      var cx = x + (n % 2 ? 168 : 0), yy = one ? y : 506 + Math.floor(n / 2) * 26;
+      [r.a, r.b].forEach(function (i, k) { if (k === r.p) you(g, T, i, cx + (k ? 30 : 8), yy - 4, 5); else P.peb(g, i, cx + (k ? 30 : 8), yy - 4, 5, fc(i, T, 0)); });
+      if (r.s) { g.fillStyle = T.ink; g.fillRect(cx + 48, yy - 6, 24, 3); tx(g, 'changed', cx + 78, yy, '500 11px ' + MONO, T.ink); }
+      else { g.strokeStyle = T.lat; g.lineWidth = 1.4; g.beginPath(); g.moveTo(cx + 48, yy - 4.5); g.lineTo(cx + 72, yy - 4.5); g.stroke(); tx(g, 'same', cx + 78, yy, '500 11px ' + MONO, T.mute); }
+      if (one) { g.font = '500 11px ' + MONO; tx(g, fit(g, 'a: ' + nm(r.a), s), x, yy + 24, '500 11px ' + MONO, T.ink); tx(g, fit(g, 'b: ' + nm(r.b), s), x, yy + 40, '500 11px ' + MONO, T.ink); }
+    });
+    legend(g, T, x, 586, [['you', T.ink, '']], 8);
+    tx(g, 'your pick', x + 20, 586, '500 11px ' + MONO, T.mute);
+    g.font = '500 11px ' + MONO; wrapT(g, R.length + (one ? ' pair' : ' pairs') + ', a toy. it says nothing about taste. nothing was stored.', s).forEach(function (l, k) { tx(g, l, x, 610 + k * 14, '500 11px ' + MONO, T.mute); });
+  }
+
   // 3. the taste card
   PAGES.taste = {
+    narrowOk: true,
     mm: [152.4, 101.6], px: [576, 384],
     init: function (H) {
       var N = D.n.length, R = [];
@@ -241,7 +272,10 @@
       return { R: R.slice(0, 6) };
     },
     alt: function (st) { var c = st.R.filter(function (r) { return r.s; }).length; return 'the taste card: the names changed your pick ' + c + ' of ' + st.R.length + ' times.'; },
+    mmOf: function (st) { return st.narrow ? [95, 169] : [152.4, 101.6]; },
+    pxOf: function (st) { return st.narrow ? [360, 640] : [576, 384]; },
     draw: function (g, T, st) {
+      if (st.narrow) return drawTasteNarrow(g, T, st);
       var w = 576, h = 384, s = 336, R = st.R, c = R.filter(function (r) { return r.s; }).length, one = R.length === 1;
       g.fillStyle = T.bg; g.fillRect(0, 0, w, h);
       var f = field(g, T, 24, 24, s, { dim: T.paper ? 0.25 : 0.35, lat: 0.08 });
@@ -431,12 +465,14 @@
       (keys.length ? '<ul class="keys" aria-label="key">' + keys.map(function (k) { var d = KEYS[k]; return d ? '<li style="--c:' + d[1] + '"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">' + d[2] + '</svg>' + d[0] + '</li>' : ''; }).join('') + '</ul>' : '') +
       // each toggle keeps one label and aria-pressed says whether that look or size is on
       '<div class="ctl"><button type="button" class="go" id="pr-print">print</button><button type="button" id="pr-look" aria-pressed="false">paper look</button>' + (spec.toggle ? '<button type="button" id="pr-alt" aria-pressed="false">' + spec.toggle.label + '</button>' : '') + '<a class="btn" href="../walls/">back to the walls</a></div>' +
-      '<p class="where">take it home, ' + (spec.n || '') + ' of 5 &middot; <a href="./">all five</a> &middot; <a href="../../">sonic manifold</a></p>';
+      '<p class="where">take it home, ' + (spec.n || '') + ' of 5' + (spec.w ? ' <span class="dot" aria-hidden="true">&middot;</span> made at ' + spec.w.map(function (w) { return '<a href="../' + w[1] + '/" title="' + w[2] + '">wall ' + w[0] + '</a>'; }).join(' or ') : '') + ' <span class="dot" aria-hidden="true">&middot;</span> <a href="./">all five</a> <span class="dot" aria-hidden="true">&middot;</span> <a href="../../">sonic manifold</a></p>';
     b.insertBefore(bar, b.firstChild);
     cv.setAttribute('role', 'img');
     var st = spec.init(H), look = paper ? 'paper' : 'dark';
     var lookBtn = document.getElementById('pr-look'), altBtn = document.getElementById('pr-alt'), pageCss = document.createElement('style');
     document.head.appendChild(pageCss);
+    var printing = false, narrowMq = window.matchMedia('(max-width: 600px)');
+    if (narrowMq.addEventListener) narrowMq.addEventListener('change', function () { if (!printing) paint(); });
     function size() {
       var MM = spec.mmOf ? spec.mmOf(st) : spec.mm;
       sheet.style.setProperty('--w', MM[0] + 'mm'); sheet.style.setProperty('--h', MM[1] + 'mm');
@@ -444,6 +480,7 @@
       return spec.pxOf ? spec.pxOf(st) : spec.px;
     }
     function paint() {
+      st.narrow = !!spec.narrowOk && !printing && narrowMq.matches;
       var T = theme(look === 'paper'), g = cv.getContext('2d'), PX = size();
       cv.width = PX[0] * SC; cv.height = PX[1] * SC;
       g.setTransform(SC, 0, 0, SC, 0, 0); g.lineJoin = 'round'; g.lineCap = 'round';
@@ -463,8 +500,8 @@
     document.getElementById('pr-print').addEventListener('click', function () { window.print(); });
     lookBtn.addEventListener('click', function () { look = look === 'paper' ? 'dark' : 'paper'; paint(); });
     var prev = null;
-    window.addEventListener('beforeprint', function () { prev = look; var want = forceDark ? 'dark' : 'paper'; if (look !== want) { look = want; paint(); } });
-    window.addEventListener('afterprint', function () { if (prev && look !== prev) { look = prev; paint(); } prev = null; });
+    window.addEventListener('beforeprint', function () { printing = true; prev = look; var want = forceDark ? 'dark' : 'paper'; look = want; paint(); });
+    window.addEventListener('afterprint', function () { printing = false; if (prev) look = prev; prev = null; paint(); });
     paint();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(paint);
   }
@@ -477,5 +514,6 @@
     }).catch(function () { var p = document.createElement('p'); p.style.cssText = 'padding:24px 48px;font:13px "IBM Plex Mono",monospace;color:#efe9ff'; p.textContent = 'the map did not load. check your connection and reload.'; document.body.insertBefore(p, document.body.firstChild); });
   }
   PAGES.stub.n = 1; PAGES.chorus.n = 2; PAGES.taste.n = 3; PAGES.mirror.n = 4; PAGES.receipt2.n = 5;
+  PAGES.stub.w = [[1, 'loop', 'walk the loop'], [14, 'hold', 'hold to keep']]; PAGES.chorus.w = [[25, 'chorus', 'the chorus']]; PAGES.taste.w = [[7, 'blind', 'blind or named']]; PAGES.mirror.w = [[2, 'two', 'the two of you']]; PAGES.receipt2.w = [[11, 'telephone', 'telephone']];
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

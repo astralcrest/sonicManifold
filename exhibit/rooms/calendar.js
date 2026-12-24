@@ -56,7 +56,7 @@ const TPL = `<div class="cal-read" aria-hidden="true">
 <p class="cal-split"><span class="cal-c cal-t"></span><span class="cal-c cal-s"></span><span class="cal-c cal-v"></span></p>
 </div>
 <div class="cal-pad" aria-hidden="true"></div>
-<div class="cal-scrub"><span class="cal-bk" aria-hidden="true"></span><input class="cal-range" type="range" min="0" step="1" value="0"></div>`;
+<div class="cal-scrub"><span class="cal-bk" aria-hidden="true"></span><input class="cal-range" type="range" min="0" step="1" value="0"><div class="cal-ends" aria-hidden="true"><span class="cal-e0"></span><span>drag: pick a month</span><span class="cal-e1"></span></div></div>`;
 
 const CSS = `section[data-room=calendar] .cal-read{position:absolute;margin:0;display:flex;flex-direction:column;gap:3px;pointer-events:none}
 section[data-room=calendar] .cal-m{margin:0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
@@ -88,8 +88,17 @@ section[data-room=calendar] .cal-range::-webkit-slider-runnable-track{height:3px
 section[data-room=calendar] .cal-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:15px;height:15px;margin-top:-6px;border-radius:50%;background:currentColor;border:2px solid #0a0118;box-shadow:0 0 10px rgba(134,203,254,.45)}
 section[data-room=calendar] .cal-range::-moz-range-track{height:3px;border-radius:2px;background:rgba(134,203,254,.24);border:0}
 section[data-room=calendar] .cal-range::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:currentColor;border:2px solid #0a0118;box-shadow:0 0 10px rgba(134,203,254,.45)}
-@media (max-height:480px) and (min-aspect-ratio:115/100){section[data-room=calendar] .cal-m b{font-size:13.5px}section[data-room=calendar] .cal-c,section[data-room=calendar] .cal-n{font-size:10.5px}}
-@media (max-width:420px){section[data-room=calendar] .cal-split{gap:9px}section[data-room=calendar] .cal-c{font-size:10.5px}section[data-room=calendar] .cal-c::before{width:7px;height:7px;margin-right:5px}}`;
+section[data-room=calendar] .cal-ends{display:none}
+html.atlas section[data-room=calendar] .cal-scrub{flex-direction:column;align-items:stretch}
+html.atlas section[data-room=calendar] .cal-bk{top:22px}
+html.atlas section[data-room=calendar] .cal-range::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,var(--ice) var(--p,0%),rgba(134,203,254,.22) var(--p,0%))}
+html.atlas section[data-room=calendar] .cal-range::-moz-range-progress{height:4px;border-radius:2px;background:var(--ice)}
+html.atlas section[data-room=calendar] .cal-range::-webkit-slider-thumb{box-shadow:none;margin-top:-5.5px}
+html.atlas section[data-room=calendar] .cal-range::-moz-range-thumb{box-shadow:none}
+html.atlas section[data-room=calendar] .cal-ends{display:flex;justify-content:space-between;gap:10px;margin-top:-6px;font:500 12px/1.3 var(--mono);color:var(--mute);pointer-events:none}
+html.atlas section[data-room=calendar] .cal-ends span:nth-child(2){color:var(--ink)}
+@media (max-height:480px) and (min-aspect-ratio:115/100){section[data-room=calendar] .cal-m b{font-size:13.5px}section[data-room=calendar] .cal-c,section[data-room=calendar] .cal-n{font-size:max(12px,10.5px)}}
+@media (max-width:420px){section[data-room=calendar] .cal-split{gap:9px}section[data-room=calendar] .cal-c{font-size:max(12px,10.5px)}section[data-room=calendar] .cal-c::before{width:7px;height:7px;margin-right:5px}}`;
 
 export default {
   id: 'calendar', track: 'choose-me-whole', ready: false, cur: -1, demoT: 0, mt: 0, t0: 0, focusM: -1, walkT: 0,
@@ -165,6 +174,7 @@ export default {
     try { ctx.angle.onChange(syncRead); } catch (e) {}
     try { ctx.tour.onChange(syncRead); } catch (e) {}
     this.rng.max = String(this.nm - 1);
+    { const e0 = root.querySelector('.cal-e0'), e1 = root.querySelector('.cal-e1'); if (e0) e0.textContent = '‹ ' + shortM(this.months[0]); if (e1) e1.textContent = shortM(this.months[this.nm - 1]) + ' ›'; }
     this.rng.setAttribute('aria-label', 'scrub the months, ' + longM(this.months[0]) + ' to ' + longM(this.months[this.nm - 1]));
     this.rng.addEventListener('input', () => { this.stopDemo(); this.setMonth(+this.rng.value, ctx); });
     this.rng.addEventListener('pointerdown', () => this.stopDemo());
@@ -208,6 +218,7 @@ export default {
     }
   },
 
+  A0() { return document.documentElement.classList.contains('atlas'); },
   setMonth(m, ctx, quiet) {
     if (!this.ready) return;
     m = m < 0 ? 0 : m > this.nm - 1 ? this.nm - 1 : m;
@@ -215,6 +226,7 @@ export default {
     const was = this.cur; this.cur = m;
     this.tint(ctx, was, false); this.tint(ctx, m, true);
     if (this.rng && +this.rng.value !== m) this.rng.value = String(m);
+    if (this.rng) this.rng.style.setProperty('--p', (this.nm > 1 ? 100 * m / (this.nm - 1) : 0).toFixed(2) + '%');
     const key = this.months[m], t = this.tap[m], s = this.sh[m], v = this.sv[m], n = this.tot[m];
     const a = pct1(t, n), b = pct1(s, n), c = pct1(v, n);
     this.mEl.textContent = shortM(key);
@@ -235,7 +247,7 @@ export default {
 
     /* the room dots own the right margin they stand in. where they cross the scrubber's band the whole
        ribbon steps in with it, so a month column and the thumb under it still line up. */
-    const scrubH = 44, yearH = 20;
+    const scrubH = this.A0() ? 60 : 44, yearH = 20; /* atlas: the ends and the name sit under the track */
     let rw = s.w;
     const nav = document.getElementById('dots');
     if (nav) {

@@ -1789,15 +1789,15 @@ const CHIPCSS = 'html.atlas .atlas-topbar #mute.is-np{max-width:min(38ch,40vw);o
   '@media (min-width:760px){html.atlas #atlas-dock #mute.is-np::before{content:none}}' +
   'html.atlas .atlas-topbar #mute.is-hint{max-width:min(38ch,40vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
   '@media (max-width:759px){html.atlas #atlas-dock #mute.is-hint{flex-grow:2;min-width:0;overflow:hidden}html.atlas #atlas-dock #mute.is-hint::before{content:none}html.atlas #atlas-dock #mute.is-hint::after{content:attr(data-hint);content:attr(data-hint)/"";margin-top:0;max-width:100%;min-width:0;max-height:2.5em;overflow:hidden;white-space:normal;line-height:1.25;text-align:center}}' +
-  '@media (max-width:759px){html.atlas #atlas-dock #mute.np-fit.np-fit{flex-grow:1}html.atlas #atlas-dock #mute.is-hint.np-fit::after{content:attr(data-hint-s);content:attr(data-hint-s)/"";font-size:10px;letter-spacing:0}}' +
+  '@media (max-width:759px){html.atlas #atlas-dock #mute.np-fit.np-fit{flex-grow:1}html.atlas #atlas-dock #mute.is-hint.np-fit::after{content:attr(data-hint-s);content:attr(data-hint-s)/"";font-size:max(12px,10px);letter-spacing:0}}' +
   'html.atlas #np-list .np-lead{margin:0 0 12px;color:var(--mute);font:400 12px/1.5 var(--mono)}' +
   'html.atlas #np-list .np-ctl{display:flex;gap:8px;margin:0 0 10px}' +
-  'html.atlas #np-list .np-ctl button{flex:1 1 0;font:600 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ice);background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:3px;padding:10px 8px;min-height:44px;cursor:pointer}' +
+  'html.atlas #np-list .np-ctl button{flex:1 1 0;font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ice);background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:3px;padding:10px 8px;min-height:44px;cursor:pointer}' +
   'html.atlas #np-list .np-ctl button[hidden]{display:none}' +
   'html.atlas #np-list .np-rows{list-style:none;margin:0;padding:0}' +
   'html.atlas #np-list .np-rows button{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--ink);font:500 13px/1.3 var(--mono);padding:11px 4px;min-height:44px;cursor:pointer}' +
   'html.atlas #np-list .np-rows button:hover{background:rgba(255,255,255,.04)}' +
-  'html.atlas #np-list .np-rows .np-n,html.atlas #np-list .np-rows .np-k{color:var(--mute);font-size:11px;white-space:nowrap}' +
+  'html.atlas #np-list .np-rows .np-n,html.atlas #np-list .np-rows .np-k{color:var(--mute);font-size:max(12px,11px);white-space:nowrap}' +
   'html.atlas #np-list .np-rows button[aria-current="true"],html.atlas #np-list .np-rows button[aria-current="true"] .np-n{color:var(--ice)}' +
   'html.atlas #np-list button:focus-visible{outline:2px solid var(--ice);outline-offset:2px}';
 { const st = document.createElement('style'); st.id = 'np-css'; st.textContent = CHIPCSS; document.head.appendChild(st); }
@@ -2030,7 +2030,7 @@ function fnService(name, keepLast) {
   f.__land = (x) => { if (typeof x !== 'function' || x === impl) return; impl = x; if (last) { const a = last; last = null; try { impl(...a); } catch (e) { console.warn(name, e); } } };
   return f;
 }
-const SETTINGS0 = { detail: 'fine', travel: 'slow', dwell: 'normal', fade: true, glow: true, labels: true, twinkle: true, textSize: 'normal', pinch: 'atlas' };
+const SETTINGS0 = { detail: 'fine', travel: 'slow', dwell: 'normal', fade: true, glow: false, labels: true, twinkle: false, textSize: 'normal', pinch: 'atlas' };
 const TOUR0 = { id: null, k: 0, n: 0, playing: false, angleK: 0, angleN: 1, holding: 0, enRoute: false };
 const FAC = {
   caption: service('caption', { type: () => Promise.resolve(), set: noop, clear: noop }),

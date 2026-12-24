@@ -3,73 +3,127 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>undo the year &middot; sonic manifold</title>
+<title>undo a year &middot; sonic manifold</title>
 <meta name="description" content="take one year of artists out of the rule matched to my log and rerun it: which neighborhoods of the map does the walk stop entering.">
 <meta property="og:title" content="wall 6 of 25: undo a year"><meta property="og:description" content="take one year of artists out of the rule matched to my log and rerun it: which neighborhoods of the map does the walk stop entering."><meta property="og:image" content="https://astralcrest.github.io/sonicManifold/editions/walls/undo.jpg"><meta property="og:image:width" content="960"><meta property="og:image:height" content="540"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../wall.css">
+<link rel="stylesheet" href="../wall.css?v=3">
 <style>
-#years { display: flex; flex-wrap: wrap; gap: 8px; }
-#years button { min-width: 74px; }
-.key2 { display: flex; flex-wrap: wrap; gap: 4px 18px; font: 13px/1.6 var(--mono); color: var(--mute); margin: 0 0 18px; }
-.key2 span { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
-.key2 i { width: 22px; height: 0; border-top: 3px solid var(--violet); } .key2 i.d { border-top: 3px dashed var(--rose); }
-.key2 b { width: 9px; height: 9px; box-sizing: border-box; border: 1px solid rgba(239, 233, 255, .55); background: var(--night); border-radius: 50%; }
-.say { font: 500 15px/1.4 var(--sans); color: #d8d0ee; margin: 14px 0 0; }
+#side section h2 { font: 600 16px/1.25 var(--sans); letter-spacing: -.005em; color: var(--ink); margin: 0 0 8px; border-left: 0; padding-left: 0; display: flex; align-items: center; gap: 10px; }
+#side section h2 .st { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--night); font: 600 13px/24px var(--mono); text-align: center; }
+#side section { margin: 0 0 16px; padding: 0; }
+.read { list-style: none; margin: 0; padding: 0; font: 500 14px/1.4 var(--sans); color: var(--ink); }
+.read li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; margin: 0 0 6px; }
+.read svg { margin-top: 2px; }
+.read small { display: block; font: 12px/1.4 var(--mono); color: rgba(239,233,255,.72); }
+.read .v { color: #a48cf0; } .read .r { color: var(--rose); }
+#years { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+#years button { min-width: 0; padding-left: 4px; padding-right: 4px; }
+#years button[aria-checked="true"] { background: var(--rose); border-color: var(--rose); color: var(--night); }
+.res { margin: 10px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 16px; align-items: center; }
+.res .big { font-size: clamp(44px, 12cqi, 56px) !important; line-height: 1; white-space: nowrap; }
+.res .keylab { font: 500 14px/1.3 var(--sans); letter-spacing: 0; color: rgba(239,233,255,.85); margin: 0; }
+.say { font: 500 15px/1.4 var(--sans); color: #d8d0ee; margin: 8px 0 0; min-height: 63px; }
+.cnt { font: 13px/1.4 var(--sans); color: rgba(239,233,255,.75); margin: 6px 0 0; min-height: 34px; }
+.again { display: flex; align-items: center; gap: 12px; margin: 8px 0 0; }
+.again small { font: 13px/1.35 var(--sans); color: rgba(239,233,255,.75); }
+.again button { white-space: nowrap !important; flex: none; }
+#now { font: 500 14px/1.45 var(--sans); color: var(--ink); min-height: 62px; margin: 10px 0 0; }
+#now .wa, .duo .wa { color: #a48cf0; } #now .wb, .duo .wb { color: var(--rose); }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; margin: 0; }
+.duo > div { display: flex; align-items: center; gap: 10px; }
+.duo b { white-space: nowrap; display: block; font: 600 40px/1 var(--sans); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.duo small { display: block; font: 13px/1.35 var(--sans); color: rgba(239,233,255,.85); margin-top: 2px; }
+.h2s { font: 400 13px/1.3 var(--sans); color: rgba(239,233,255,.8); margin-left: 2px; }
+.lab3 { font: 500 14px/1.35 var(--sans); color: rgba(239,233,255,.85); margin: 0 0 6px; }
+.take { margin: 12px 0 8px; font-size: 16px; }
+.take b { display: inline; margin-right: 8px; letter-spacing: .12em; }
+.take .live { color: var(--ink); }
+.ask { font-size: 15px; margin: 0 0 8px; }
+.lines { margin: 0; }
+#side .note { font: 13px/1.4 var(--sans); color: rgba(239,233,255,.75); margin: 6px 0 0; }
+@media (max-width: 900px) { html body, html body[data-map] { --map-h: min(76vw, 34vh); } html { scroll-padding-top: calc(var(--map-h, 300px) + 64px); } #side section h2 { flex-wrap: wrap; } .h2s { flex-basis: 100%; margin: 2px 0 0 34px; } .mapkey { display: block !important; } #side section { margin: 0 0 22px; } .say, .cnt, #now { min-height: 0; } #years button { min-height: 44px; } }
+@media (min-width: 901px) { #years { grid-template-columns: repeat(8, 1fr); gap: 6px; } h1 { font-size: clamp(28px, 2.5vw, 36px); } #head { padding-top: 10px !important; padding-bottom: 10px !important; } body #side section { margin: 0 0 8px; padding: 10px 0 0; } body #side section:first-of-type { padding-top: 0; } .fine { margin-top: 4px; } .say { min-height: 0; } .cnt { min-height: 0; } #now { min-height: 66px; margin-top: 8px; } .take { margin: 8px 0 6px; } .take b { line-height: 1.3; } .ask { margin: 0; } }
+@media (min-width: 901px) { body #side { padding-bottom: 4px !important; padding-top: 12px !important; } #side .row { margin-top: 0 !important; } }
+@media (min-width: 901px) and (max-height: 760px) { #side section h2 { flex-wrap: wrap; } .h2s { flex-basis: 100%; margin: 0 0 0 34px; font-size: 12px; line-height: 1.2; } #head { padding-top: 6px !important; padding-bottom: 6px !important; } body #side section { margin: 0 0 4px; padding-top: 6px; } body #side section:first-of-type { padding-top: 0; } .cnt, .again small { display: none; } #now { min-height: 66px; margin-top: 4px; } .take { margin: 4px 0 2px; font-size: 15px; line-height: 1.35; } .res { margin-top: 6px; } .res .big { font-size: 40px !important; } #years button { min-height: 34px; padding-top: 4px; padding-bottom: 4px; } #side section h2 { margin-bottom: 4px; } .say { font-size: 14px; margin-top: 4px; } .again { margin-top: 4px; } .again button { min-height: 34px; padding-top: 4px; padding-bottom: 4px; } #side .row button { min-height: 36px; } #side .note { font-size: 12px; line-height: 1.3; margin-top: 2px; } #now { font-size: 13px; line-height: 1.35; min-height: 54px; } .duo b { font-size: 26px; } .ask { font-size: 14px; margin: 0; } body #side { padding-top: 6px !important; padding-bottom: 0 !important; } .fine { margin-top: 0; } }
+.mapkey { display: none; font: 12px/1.4 var(--sans); color: rgba(239,233,255,.8); margin: 0; padding: 8px 16px 0; }
+.wk-tip { max-width: min(300px, 90vw) !important; }
+
+/* hard pass */
+#head .sub { font: 500 17px/1.4 var(--sans); color: #b9b0d4; margin: 6px 0 0; max-width: 640px; }
+#head .sub b { color: var(--ink); font-weight: 600; }
+#side .r0 { margin-top: 14px !important; }
+#side .r0 #hear { flex: 1 1 100%; min-height: 58px; font: 600 18px/1.1 var(--sans); letter-spacing: 0; background: var(--violet); border-color: var(--violet); color: var(--night); border-radius: 29px; }
+#side .r0 #hear[aria-pressed="true"] { background: transparent; color: var(--ink); border: 2px solid var(--violet); }
+#side .r0 #prev, #side .r0 #step { flex: 1 1 40%; }
+details.fine > summary { font: 600 15px var(--sans); color: var(--ink); }
+details.fine .ask { font-size: 15px; margin: 4px 0 12px; }
+details.more .again { margin: 0 0 12px; }
+#side .r0 { margin-top: 10px !important; } #side .r0 ~ .key.res { margin-top: 14px; }
+@media (min-width: 901px) and (max-height: 760px) { #side p.note.tapnote { display: none; } #side .r0 { margin-top: 6px !important; } #side .r0 ~ .key.res { margin-top: 6px; } }
+@media (max-width: 900px) { #side .r0 { margin-top: 8px !important; } }
+@media (max-width: 900px) { #head .sub { font-size: 16px; } }
 </style>
 </head>
-<body data-wall="6" data-line="a rule matched to auto-play walks 40 steps, then again with one year of first-heard artists removed." data-do="press play to hear both walks, then pick a year to remove." data-keys="auto,alike" style="--act: var(--violet); --acc: var(--violet)">
+<body data-strip="compact" data-flow data-tight data-eyebrow="0" data-wall="6" data-line="every dot is an artist. two walks of 40 picks: all my years, and one year out." data-do="tap a year, then press play both walks." data-keys="auto,alike" style="--act: var(--violet); --acc: var(--violet)">
 <div class="wrap">
   <header id="head">
-    <p class="eyebrow"><a href="../../">sonic manifold</a><span>undo the year</span><span class="tl">a toy</span></p>
-    <h1>take a year out. what <em>grows</em> instead?</h1>
+    <p class="eyebrow"><a href="../../">sonic manifold</a><span>undo a year</span><span class="tl">a toy</span></p>
+    <h1>take a year out. which <em>neighborhoods</em> does the walk lose?</h1>
+    <p class="sub">tap a year to take it out, then press <b>play both walks</b>.</p>
   </header>
-  <div id="map"><canvas id="cv" role="img" aria-label="my sound map with the rule's 40-step walk in violet, the same rule rerun with one year of first-heard artists removed in dashed rose, and the removed artists as dark hollow dots"></canvas></div>
+  <div id="map"><canvas id="cv" role="img" aria-label="my sound map: every artist as a dot, the rule's 40-step walk with all years in violet, the same walk with one year taken out in dashed rose, and the artists taken out as hollow rings"></canvas></div>
+  <p class="mapkey">violet = all years, dashed rose = one year out, hollow ring = taken out.</p>
   <main id="side">
-    <p class="key2" aria-label="map key"><span><i></i>as it grew</span><span><i class="d"></i>with that year removed</span><span><b></b>an artist taken out</span><span><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M10 1Q10 10 19 10Q10 10 10 19Q10 10 1 10Q10 10 10 1Z" fill="#efe9ff"/></svg>the start</span></p>
-    <div class="key" aria-live="polite">
-      <div class="big violet" id="big"><span class="c">loading my map</span></div>
-      <span class="keylab">neighborhoods the walk no longer enters, of those it entered as it grew</span>
-      <p id="say" class="say">loading my map</p>
-    </div>
+    <ul class="read" aria-label="how to read the picture">
+      <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="#efe9ff"/></svg><span>a dot = one artist i play<small>color = family. close = sounds alike. bigger = more plays.</small></span></li>
+      <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M1 10H19" stroke="#8b6fd6" stroke-width="3"/></svg><span><span class="v">violet line</span> = all my years in<small>a rule matched to auto-play, from the white star. not my real history.</small></span></li>
+      <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M1 10H19" stroke="#ff5c7a" stroke-width="3" stroke-dasharray="5 3"/></svg><span><span class="r">dashed rose</span> = one year taken out<small>same start, same luck. splits at the first changed pick.</small></span></li>
+      <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="5" fill="#06010f" stroke="rgba(239,233,255,.55)" stroke-width="1.4"/></svg><span>hollow ring = an artist taken out</span></li>
+    </ul>
     <section>
-      <span class="k" id="yl">pick a year to remove</span>
+      <h2 id="yl">take out a year</h2>
       <div id="years" role="radiogroup" aria-labelledby="yl"></div>
-      <div class="row">
-        <button type="button" id="again">another start</button>
-        <a class="btn" href="../../" id="back">back</a>
-      </div>
-      <p class="note" id="more"></p>
-    </section>
-    <div class="lines">
-      <p class="take"><b>takeaway:</b>taking a year out moves the walk about as much as chance does; compare the two medians.</p>
-      <p class="ask"><b>open question:</b>which of my years still steer the rule that grows the rest?</p>
-    </div>
-    <section>
-      <div class="row">
-        <button type="button" id="hear" class="go" aria-pressed="false">play from step 0, both ways</button>
+      <div class="row r0">
+        <button type="button" id="hear" class="go" aria-pressed="false">play both walks</button>
         <button type="button" id="prev">back a step</button>
         <button type="button" id="step">next step</button>
       </div>
-      <p id="now" class="note" aria-live="polite"></p>
-      <p class="note">on a laptop, the left and right arrow keys step too. tap any dot on a walk to jump there.</p>
+      <p id="now" aria-live="polite"></p>
+      <p class="note tapnote">or tap a dot on a walk to jump there.</p>
+      <div class="key res" aria-live="polite">
+        <div class="big rose" id="big"><span class="c">loading my map</span></div>
+        <span class="keylab" id="bigl">neighborhoods the walk stops entering without that year</span>
+      </div>
+      <p id="say" class="say">loading my map</p>
+      <p class="cnt" id="cnt"></p>
     </section>
-    <details class="how"><summary>how</summary>
-      <p>press play: the walk is heard stop by stop, as it grew, then with the year removed. it keeps going to the end.</p>
-      <p>use next step, back a step, or tap a dot to jump. the bright line is the path so far.</p>
-      <p>then pick a year: its artists leave the rule's choices, and the number says how many neighborhoods the walk loses.</p>
+    <section>
+      <h2>is it more than luck? <span class="h2s">neighborhoods lost, median over 20 other starts</span></h2>
+      <div class="duo" aria-live="polite">
+        <div><b class="wb" id="medy">&hellip;</b><small id="medyl">with that year out</small></div>
+        <div><b class="wa" id="medn">&hellip;</b><small>nothing out, only new luck</small></div>
+      </div>
+    </section>
+    <div class="lines">
+      <p class="take"><b>takeaway:</b>taking a year out moves the walk about as much as chance does; compare the two medians.<span class="live" id="live"></span></p>
+    </div>
+    <details class="fine more"><summary>more to try</summary>
+      <div class="again"><button type="button" id="again" title="a new random start artist and seed, used by both walks">try another start</button><small>a new random start for both walks.</small></div>
     </details>
-    <details class="fine"><summary>the fine print</summary>
+    <details class="fine"><summary>how this was made</summary>
+      <p class="ask"><b>open question:</b>which of my years still steer the rule that grows the rest?</p>
+      <p>play starts at the step shown. each stop plays a preview: violet, then rose where they differ. arrow keys step too.</p>
       <p id="how"></p>
       <p>previews are Apple's 30 seconds, only after a tap, one at a time. nothing is stored but whether sound is on, in this browser.</p>
     </details>
   </main>
 </div>
-<script src="../kiosk.js"></script>
-<script src="../wallkit.js"></script>
-<script src="undo.js"></script>
+<script src="../kiosk.js?v=2"></script>
+<script src="../wallkit.js?v=5"></script>
+<script src="undo.js?v=6"></script>
 </body>
 </html>

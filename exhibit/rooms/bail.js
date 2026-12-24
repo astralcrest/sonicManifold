@@ -14,17 +14,17 @@ const CSS=`@ .bl-hud{position:absolute;box-sizing:border-box;padding:8px 10px;ba
 @ .bl-line{font:400 12.5px/1.45 var(--mono);color:var(--ink);margin:0 2px 6px;min-height:2.9em}
 @ .bl-line b{font-weight:600;color:var(--ice)}
 @ .bl-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
-@ .bl-hold{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ice);background:#86cbfe14;border:1px solid #86cbfe8c;border-radius:999px;padding:0 16px;min-height:44px;min-width:44px;cursor:pointer;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+@ .bl-hold{font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ice);background:#86cbfe14;border:1px solid #86cbfe8c;border-radius:999px;padding:0 16px;min-height:44px;min-width:44px;cursor:pointer;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 @ .bl-hold[aria-pressed="true"]{background:#86cbfe3d;color:var(--ink)}
 @ .bl-hold:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
-@ .bl-mine{margin:0;font:400 10.5px/1.4 var(--mono);color:var(--mute)}
-@ .bl-g{display:flex;align-items:center;gap:6px;font:400 10.5px/1 var(--mono);color:var(--mute)}
+@ .bl-mine{margin:0;font:400 12px/1.4 var(--mono);color:var(--mute)}
+@ .bl-g{display:flex;align-items:center;gap:6px;font:400 12px/1 var(--mono);color:var(--mute)}
 @ .bl-g[hidden]{display:none}
 @ .bl-g input{width:120px;min-height:44px;accent-color:#86cbfe}
-@ .bl-kb{display:none;margin:0 2px 4px;font:400 10.5px/1.3 var(--mono);color:var(--ice)}
+@ .bl-kb{display:none;margin:0 2px 4px;font:400 12px/1.3 var(--mono);color:var(--ice)}
 @ .bl-hud.kb .bl-kb{display:block}
-@ .bl-hud.cmp .bl-line{font-size:11px;line-height:1.38;margin-bottom:4px}
-@ .bl-tag{position:absolute;margin:0;padding:4px 7px;font:400 10.5px/1.35 var(--mono);color:var(--ink);background:#0a0118e6;border:1px solid #86cbfe59;border-radius:6px;pointer-events:none;white-space:nowrap}
+@ .bl-hud.cmp .bl-line{font-size:max(12px,11px);line-height:1.38;margin-bottom:4px}
+@ .bl-tag{position:absolute;margin:0;padding:4px 7px;font:400 12px/1.35 var(--mono);color:var(--ink);background:#0a0118e6;border:1px solid #86cbfe59;border-radius:6px;pointer-events:none;white-space:nowrap}
 @ .bl-tag[hidden]{display:none}@media (forced-colors:active){@ .bl-hud,@ .bl-tag{border:1px solid CanvasText}
 @ .bl-hold{forced-color-adjust:none;background:Canvas;color:CanvasText;border:1px solid CanvasText}
 @ .bl-hold[aria-pressed="true"]{background:Highlight;color:HighlightText}}`.replace(/@ /g,'html.atlas section[data-room="bail"] ');

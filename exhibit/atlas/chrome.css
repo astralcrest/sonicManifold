@@ -5,7 +5,7 @@ html.atlas{--ai-panel:rgba(10,1,24,.74);--ai-panel2:rgba(10,1,24,.9);--ai-line:r
 
 /* ------------------------------------------------------------------ #atlas-info: the stepper / info block
    rows: stop row · caption · angle bar · pill · tape counter · hud · tools (share · photo · more). 6px apart. */
-html.atlas #atlas-info{position:fixed;z-index:6;display:flex;flex-direction:column;gap:6px;font:600 11px/1.3 var(--mono);color:var(--ink);pointer-events:none}
+html.atlas #atlas-info{position:fixed;z-index:6;display:flex;flex-direction:column;gap:6px;font:600 12px/1.3 var(--mono);color:var(--ink);pointer-events:none}
 html.atlas #atlas-info>*{pointer-events:auto}
 html.atlas #atlas-info.ai-hidden{display:none}
 
@@ -26,8 +26,8 @@ html.atlas .ai-title{margin:0;font:500 clamp(22px,2.1vw,30px)/1.14 var(--mono);l
   transition:opacity .25s ease-out}
 
 html.atlas .ai-row1{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;transition:opacity .25s ease-out}
-html.atlas .ai-stop{font:600 11px/1 var(--mono);letter-spacing:.04em;color:var(--ice);white-space:pre;font-variant-numeric:tabular-nums}
-html.atlas .ai-chip{font:600 11px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;border-radius:3px;padding:7px 10px;min-height:30px;display:inline-flex;align-items:center;cursor:pointer;background:var(--ai-panel);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);white-space:nowrap;min-width:0}
+html.atlas .ai-stop{font:600 12px/1 var(--mono);letter-spacing:.04em;color:var(--ice);white-space:pre;font-variant-numeric:tabular-nums}
+html.atlas .ai-chip{font:600 12px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;border-radius:3px;padding:7px 10px;min-height:30px;display:inline-flex;align-items:center;cursor:pointer;background:var(--ai-panel);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);white-space:nowrap;min-width:0}
 html.atlas .ai-tourchip,html.atlas .ai-shuf{border:1px solid var(--ai-line);color:var(--ice);text-transform:none;letter-spacing:.03em}
 html.atlas .ai-shuf:hover{border-color:var(--ice);background:rgba(134,203,254,.1)}
 /* W16: never shrink the tour name below "90 SECONDS" — the widest of the short tour names — so it never
@@ -38,7 +38,7 @@ html.atlas .ai-camchip{border:1px solid var(--ai-line);color:var(--ice);cursor:d
 html.atlas .ai-camchip[data-state="locked"]{border-color:rgba(134,203,254,.55)}
 html.atlas .ai-camchip[data-state="free"]{background:none;border-color:transparent;color:var(--mint,#21f6bc);font-family:var(--serif-voice,Georgia,serif);font-style:italic;font-weight:400;font-size:13px;letter-spacing:0;text-transform:none}
 html.atlas .ai-row1-sp{flex:1 1 auto;min-width:2px}
-html.atlas .ai-mini{font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);background:none;border:0;padding:9px 4px;min-height:30px;cursor:pointer;white-space:nowrap;transition:opacity .25s ease-out}
+html.atlas .ai-mini{font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);background:none;border:0;padding:9px 4px;min-height:30px;cursor:pointer;white-space:nowrap;transition:opacity .25s ease-out}
 html.atlas .ai-mini:hover{color:var(--ink)}
 
 /* the caption: the full text is laid out invisibly (.ai-cap-ghost) and typed over it, so the box has its final size
@@ -80,7 +80,7 @@ html.atlas .ai-caption.ai-cap-cut,html.atlas .ai-caption.ai-cap-open{cursor:poin
   html.atlas .ai-caption.ai-cap-typing .ai-cap-ghost::after{visibility:hidden}
 }
 
-html.atlas .ai-angle{display:flex;align-items:center;gap:6px;font:500 11px/1 var(--mono);color:var(--mute);white-space:pre;transition:opacity .25s ease-out}
+html.atlas .ai-angle{display:flex;align-items:center;gap:6px;font:500 12px/1 var(--mono);color:var(--mute);white-space:pre;transition:opacity .25s ease-out}
 html.atlas .ai-angle-btn{background:none;border:0;color:var(--mute);font:600 13px/1 var(--mono);padding:8px 5px;min-height:30px;cursor:pointer;transition:opacity .25s ease-out}
 html.atlas .ai-angle-btn:hover{color:var(--ice)}
 html.atlas .ai-angle-bar{font-variant-numeric:tabular-nums;letter-spacing:0}
@@ -89,29 +89,29 @@ html.atlas .ai-enroute{color:var(--ice)}
 /* the pill has a row of its own: it is the primary "move on" control and must never be clipped or pushed around by
    the angle bar beside it (VERIFY r1: the pill clipped mid-name at 1440) */
 html.atlas .ai-go{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;transition:opacity .25s ease-out}
-html.atlas .ai-pill{font:600 11px/1 var(--mono);letter-spacing:.04em;text-transform:none;border-radius:999px;padding:9px 14px;min-height:32px;cursor:pointer;border:1px solid var(--ai-line);color:var(--ice);background:var(--ai-panel);white-space:nowrap;max-width:100%}
+html.atlas .ai-pill{font:600 12px/1 var(--mono);letter-spacing:.04em;text-transform:none;border-radius:999px;padding:9px 14px;min-height:32px;cursor:pointer;border:1px solid var(--ai-line);color:var(--ice);background:var(--ai-panel);white-space:nowrap;max-width:100%}
 html.atlas .ai-pill:hover{border-color:var(--ice)}
 html.atlas .ai-pill.ai-pill-back{background:none;border-color:transparent;border-radius:0;padding-left:2px;padding-right:2px;color:var(--ice);font-family:var(--serif-voice,Georgia,serif);font-style:italic;font-weight:400;font-size:13px;letter-spacing:0;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;overflow:hidden;text-overflow:ellipsis}
 
-html.atlas .ai-tplus{margin:0;font:500 11px/1.3 var(--mono);color:var(--ice);font-variant-numeric:tabular-nums;opacity:.92;transition:opacity .25s ease-out}
+html.atlas .ai-tplus{margin:0;font:500 12px/1.3 var(--mono);color:var(--ice);font-variant-numeric:tabular-nums;opacity:.92;transition:opacity .25s ease-out}
 html.atlas .ai-tplus-end{white-space:nowrap}
 /* R6 move 3: the tally strip, one glyph a stop in the arms' colours (the shape carries it without colour) */
-html.atlas .ai-served{margin:0;font:500 11px/1.3 var(--mono);letter-spacing:.14em;white-space:pre;color:var(--mute);transition:opacity .25s ease-out}
+html.atlas .ai-served{margin:0;font:500 12px/1.3 var(--mono);letter-spacing:.14em;white-space:pre;color:var(--mute);transition:opacity .25s ease-out}
 html.atlas .ai-served .sv-q{color:var(--violet)}html.atlas .ai-served .sv-t{color:var(--mint)}html.atlas .ai-served .sv-s{color:var(--amber)}
 html.atlas .ai-served .sv-n{color:var(--mute);letter-spacing:.04em}
-html.atlas .ai-end-served{margin:0 0 4px;font:500 11px/1.45 var(--mono);color:var(--ink)}
+html.atlas .ai-end-served{margin:0 0 4px;font:500 12px/1.45 var(--mono);color:var(--ink)}
 
-html.atlas .ai-hud{font:500 11.5px/1.42 var(--mono);color:var(--ice);opacity:.86;white-space:pre-line;transition:opacity .25s ease-out}
+html.atlas .ai-hud{font:500 12px/1.42 var(--mono);color:var(--ice);opacity:.86;white-space:pre-line;transition:opacity .25s ease-out}
 @media (max-aspect-ratio:115/100){html.atlas .ai-hud{max-height:4.6em;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}}
 
 /* tools row: share · photo (photo.js's dock, adopted into this row by chrome.js) · more, as small pills */
 html.atlas .ai-foot{display:flex;align-items:center;flex-wrap:wrap;gap:6px;transition:opacity .25s ease-out}
 html.atlas .ai-foot .atlas-photodock{gap:6px;flex-wrap:wrap}
-html.atlas .ai-more{font:600 10.5px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--mute);background:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px;min-height:24px;cursor:pointer;white-space:nowrap}
+html.atlas .ai-more{font:600 12px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--mute);background:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px;min-height:24px;cursor:pointer;white-space:nowrap}
 html.atlas .ai-more:hover{color:var(--ice);border-color:rgba(134,203,254,.5)}
-html.atlas .ai-foot .atlas-chip{border-radius:999px;padding:5px 11px;min-height:24px;font-size:10px}
+html.atlas .ai-foot .atlas-chip{border-radius:999px;padding:5px 11px;min-height:24px;font-size:max(12px,10px)}
 /* R18 INTUIT: on a desk the card's tool words were 10 px (FRESH_EYES #31) */
-@media (pointer:fine) and (min-aspect-ratio:115/100){html.atlas .ai-more,html.atlas .ai-foot .atlas-chip{font-size:11px}}
+@media (pointer:fine) and (min-aspect-ratio:115/100){html.atlas .ai-more,html.atlas .ai-foot .atlas-chip{font-size:max(12px,11px)}}
 
 html.atlas .ai-zoom{display:none;gap:8px;flex-shrink:0}
 html.atlas .ai-zbtn{width:44px;height:44px;flex:0 0 44px;border-radius:999px;border:1px solid var(--ai-line);background:var(--ai-panel);color:var(--ice);font:600 18px/1 var(--mono);cursor:pointer}
@@ -129,7 +129,7 @@ html.atlas .ai-zbtn:hover{border-color:var(--ice)}
   html.atlas #atlas-info .ai-tourchip::before,html.atlas #atlas-info .ai-shuf::before,html.atlas #atlas-info .ai-pill::before{content:"";position:absolute;z-index:-1;left:-1px;right:-1px;top:6px;bottom:6px;border:1px solid var(--ai-line);border-radius:inherit;background:var(--ai-panel)}
   html.atlas #atlas-info .ai-pill.ai-pill-back::before{background:none;border-color:transparent}
   html.atlas #atlas-info .ai-pill.ai-pill-back{font-size:13px;letter-spacing:0}
-  html.atlas #atlas-info .ai-pill{font-size:10px;letter-spacing:.06em;line-height:1.15;padding:0 14px}
+  html.atlas #atlas-info .ai-pill{font-size:max(12px,10px);letter-spacing:.06em;line-height:1.15;padding:0 14px}
 }
 /* upright, beside the 44px zoom pair the pill keeps one row whatever its text: a long destination ("back to the tour ·
    who pressed play? ›") breaks onto a second line inside the pill instead of wrapping the pill under the zoom buttons
@@ -153,7 +153,7 @@ html.atlas .ai-zbtn:hover{border-color:var(--ice)}
 }
 
 /* ------------------------------------------------------------------ show chip (after `hide`) */
-html.atlas #atlas-show{display:none;position:fixed;z-index:6;left:clamp(18px,6vw,80px);top:calc(env(safe-area-inset-top) + 76px);font:600 10.5px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--ice);background:var(--ai-panel);border:1px solid var(--ai-line);border-radius:3px;padding:9px 12px;min-height:36px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+html.atlas #atlas-show{display:none;position:fixed;z-index:6;left:clamp(18px,6vw,80px);top:calc(env(safe-area-inset-top) + 76px);font:600 12px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--ice);background:var(--ai-panel);border:1px solid var(--ai-line);border-radius:3px;padding:9px 12px;min-height:36px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 @media (pointer:coarse),(max-aspect-ratio:115/100){html.atlas #atlas-show{min-height:44px;min-width:44px}}
 @media (max-aspect-ratio:115/100){html.atlas #atlas-show{top:auto;bottom:160px;left:max(16px,env(safe-area-inset-left))}}
 html.atlas.atlas-hidden #atlas-show{display:inline-flex;align-items:center}
@@ -275,7 +275,7 @@ html.atlas #ai-topplay{order:-1}
 /* W13: lighter #top controls — 400 weight, 11.5px, lowercase, 31px tall, one case throughout; sound shows its
    state (off = --mute, on = --ice), matching the dock's own convention (panels.css #atlas-dock #mute). This
    reaches every button in #top (the M4 menu, #mute, #ai-topplay) since the whole row reads as one instrument. */
-html.atlas #top button{font:400 11.5px var(--mono);text-transform:none;height:31px;min-height:31px;letter-spacing:.08em}
+html.atlas #top button{font:400 12px var(--mono);text-transform:none;height:31px;min-height:31px;letter-spacing:.08em}
 html.atlas #top #mute[aria-pressed="true"]{color:var(--mute)}
 html.atlas #top #mute[aria-pressed="false"]{color:var(--ice)}
 
@@ -294,7 +294,7 @@ html.atlas #top #mute[aria-pressed="false"]{color:var(--ice)}
 /* ------------------------------------------------------------------ the bottom line (#atlas-onboard): first-visit
    onboarding and "tap anywhere for sound". landscape: one unboxed line under the stage, centred on it (left/bottom/
    max-width written by chrome.js). portrait: an opaque line just above #atlas-info. never over the stage's art. */
-html.atlas #atlas-onboard{position:fixed;z-index:4;left:50%;bottom:22px;transform:translateX(-50%);margin:0;width:max-content;font:500 11px/1.45 var(--mono);color:var(--mute);letter-spacing:.02em;text-align:center;text-wrap:balance;text-shadow:0 0 6px var(--bg),0 0 2px var(--bg);max-width:calc(100vw - 40px);pointer-events:none;transition:opacity .4s ease}
+html.atlas #atlas-onboard{position:fixed;z-index:4;left:50%;bottom:22px;transform:translateX(-50%);margin:0;width:max-content;font:500 12px/1.45 var(--mono);color:var(--mute);letter-spacing:.02em;text-align:center;text-wrap:balance;text-shadow:0 0 6px var(--bg),0 0 2px var(--bg);max-width:calc(100vw - 40px);pointer-events:none;transition:opacity .4s ease}
 /* R18 INTUIT: on the desk deck the line (z 4) sat under #top's fade (#top::before inside #top's z 5), so the first-visit line
    was drawn but never seen; level with #top it paints after it (later in the page), still under the post dock (z 6) */
 html.atlas.atlas-deck #atlas-onboard{z-index:5}
@@ -302,7 +302,7 @@ html.atlas #atlas-onboard .ai-line-snd{color:var(--ice);letter-spacing:.08em;whi
 html.atlas #atlas-onboard .ai-line-onb:not([hidden])+.ai-line-snd:not([hidden])::before{content:" · ";color:var(--mute);letter-spacing:.02em}
 html.atlas.ai-toast-on #atlas-onboard{opacity:0}
 @media (max-aspect-ratio:115/100){
-  html.atlas #atlas-onboard{background:var(--ai-panel2);border:1px solid var(--ai-line);border-radius:10px;padding:6px 12px;text-shadow:none;font-size:10.5px;letter-spacing:0;max-width:calc(100vw - 32px)}
+  html.atlas #atlas-onboard{background:var(--ai-panel2);border:1px solid var(--ai-line);border-radius:10px;padding:6px 12px;text-shadow:none;font-size:max(12px,10.5px);letter-spacing:0;max-width:calc(100vw - 32px)}
   html.atlas #atlas-onboard span{display:block}
   html.atlas #atlas-onboard .ai-line-onb:not([hidden])+.ai-line-snd:not([hidden])::before{content:none}
 }
@@ -394,7 +394,7 @@ html.atlas #atlas-show:focus-visible{outline:2px solid var(--ice);outline-offset
 }
 
 @media (max-width:640px){
-  html.atlas #atlas-info{font-size:10.5px}
+  html.atlas #atlas-info{font-size:max(12px,10.5px)}
   html.atlas .ai-caption{font-size:12px}
 }
 
@@ -425,7 +425,7 @@ html.atlas #atlas-show:focus-visible{outline:2px solid var(--ice);outline-offset
   /* the shared slot's other occupants: the hint line (onboarding/sound, reparented after the caption by
      chrome.js's wireSlot()) and the HUD (W17, first two lines only — it used to be display:none here) */
   html.atlas #atlas-info #atlas-onboard{position:static;left:auto;right:auto;bottom:auto;transform:none;width:auto;
-    max-width:none;margin:0 -8px;padding:6px 10px 8px;text-align:left;font-size:11px;color:var(--mute);
+    max-width:none;margin:0 -8px;padding:6px 10px 8px;text-align:left;font-size:max(12px,11px);color:var(--mute);
     background:linear-gradient(180deg,rgba(10,1,24,0) 0,rgba(10,1,24,.55) 40%,rgba(10,1,24,.7) 100%);
     text-shadow:none;border:0;border-radius:0}
   html.atlas #atlas-info #atlas-onboard .ai-line-snd{color:var(--ice)}
@@ -443,12 +443,12 @@ html.atlas #atlas-show:focus-visible{outline:2px solid var(--ice);outline-offset
   /* the label gets whatever the three fixed-size siblings (play/overflow/pill) leave — min-width is a floor,
      not a target, so it still ellipsises rather than push the row wider than the stage */
   html.atlas #atlas-info .ai-mrow-label{position:relative;flex:1 1 0;min-width:7ch;background:none;border:0;color:var(--ice);text-align:left;
-    font:600 11px/1.2 var(--mono);letter-spacing:.04em;text-transform:none;white-space:pre;overflow:hidden;
+    font:600 12px/1.2 var(--mono);letter-spacing:.04em;text-transform:none;white-space:pre;overflow:hidden;
     text-overflow:ellipsis;height:28px;padding:0;line-height:28px;cursor:pointer}
   html.atlas #atlas-info .ai-mrow-ov{flex:0 0 44px;width:44px;height:44px;background:none;border:0;color:var(--mute);
     font:600 18px/1 var(--mono);cursor:pointer}
   html.atlas #atlas-info .ai-mrow-ov:hover,html.atlas #atlas-info .ai-mrow-ov[aria-expanded="true"]{color:var(--ice)}
-  html.atlas #atlas-info .ai-mpill{position:relative;isolation:isolate;flex:0 1 auto;font:600 10.5px/1 var(--mono);letter-spacing:.03em;text-transform:none;
+  html.atlas #atlas-info .ai-mpill{position:relative;isolation:isolate;flex:0 1 auto;font:600 12px/1 var(--mono);letter-spacing:.03em;text-transform:none;
     border-radius:999px;padding:0 12px;height:44px;margin:-8px 0;min-width:44px;cursor:pointer;border:0;background:none;
     color:var(--ice);white-space:nowrap;max-width:7.5rem;overflow:hidden;text-overflow:ellipsis}
   html.atlas #atlas-info .ai-mpill::after{content:"";position:absolute;z-index:-1;inset:4px 0;border-radius:999px;
@@ -467,7 +467,7 @@ html.atlas #atlas-show:focus-visible{outline:2px solid var(--ice);outline-offset
   html.atlas #atlas-info .ai-overflow{position:fixed;z-index:8;right:8px;bottom:calc(var(--atlas-dockh,0px) + 52px);
     display:flex;flex-direction:column;min-width:9.5rem;background:var(--ai-panel2);border:1px solid var(--ai-line);
     border-radius:8px;padding:6px;box-shadow:0 12px 40px rgba(0,0,0,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-  html.atlas #atlas-info .ai-ov-btn{font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  html.atlas #atlas-info .ai-ov-btn{font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;
     color:var(--ink);background:none;border:0;border-radius:4px;padding:12px 10px;text-align:left;cursor:pointer;min-height:44px}
   html.atlas #atlas-info .ai-ov-btn:hover,html.atlas #atlas-info .ai-ov-btn:focus-visible{background:rgba(134,203,254,.1);outline:none}
   html.atlas #atlas-info .ai-ov-btn:focus-visible{outline:2px solid var(--ice);outline-offset:-2px}
@@ -488,11 +488,11 @@ html.atlas #atlas-show:focus-visible{outline:2px solid var(--ice);outline-offset
   html.atlas.ai-endcard-open #atlas-info .ai-caption,html.atlas.ai-endcard-open #atlas-info #atlas-onboard,
   html.atlas.ai-endcard-open #atlas-info .ai-hud{display:none!important}
   html.atlas #atlas-info .ai-end-h{margin:0 0 2px;font:600 12px/1.3 var(--mono);color:var(--ice);letter-spacing:.02em}
-  html.atlas #atlas-info .ai-end-btn{font:600 11px/1 var(--mono);letter-spacing:.03em;text-transform:none;
+  html.atlas #atlas-info .ai-end-btn{font:600 12px/1 var(--mono);letter-spacing:.03em;text-transform:none;
     color:var(--ink);background:rgba(134,203,254,.06);border:1px solid var(--ai-line);border-radius:4px;
     padding:12px 10px;text-align:left;cursor:pointer;min-height:44px}
   html.atlas #atlas-info .ai-end-btn:hover,html.atlas #atlas-info .ai-end-btn:focus-visible{border-color:var(--ice);color:var(--ice)}
-  html.atlas #atlas-info .ai-end-contact{margin:4px 0 0;font:500 10.5px/1.4 var(--mono);color:var(--mute)}
+  html.atlas #atlas-info .ai-end-contact{margin:4px 0 0;font:500 12px/1.4 var(--mono);color:var(--mute)}
 
   /* small-phone tier: the 44px row and ring stay */
   @media (max-height:700px){
@@ -511,10 +511,10 @@ html.atlas #atlas-show:focus-visible{outline:2px solid var(--ice);outline-offset
 @media (min-aspect-ratio:115/100){
   html.atlas .ai-end{display:flex;flex-direction:column;gap:6px;max-width:34ch}
   html.atlas .ai-end-h{margin:0 0 2px;font:600 12.5px/1.3 var(--mono);color:var(--ice)}
-  html.atlas .ai-end-btn{font:600 11px/1 var(--mono);letter-spacing:.03em;text-transform:none;color:var(--ink);
+  html.atlas .ai-end-btn{font:600 12px/1 var(--mono);letter-spacing:.03em;text-transform:none;color:var(--ink);
     background:var(--ai-panel);border:1px solid var(--ai-line);border-radius:4px;padding:9px 12px;text-align:left;cursor:pointer}
   html.atlas .ai-end-btn:hover,html.atlas .ai-end-btn:focus-visible{border-color:var(--ice);color:var(--ice);outline:none}
-  html.atlas .ai-end-contact{margin:4px 0 0;font:500 11px/1.4 var(--mono);color:var(--mute)}
+  html.atlas .ai-end-contact{margin:4px 0 0;font:500 12px/1.4 var(--mono);color:var(--mute)}
 }
 html.atlas .ai-end:focus-visible,html.atlas #atlas-info .ai-end-btn:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
 
@@ -543,11 +543,11 @@ html.atlas .ai-title{font-family:var(--serif-voice);font-style:italic;font-weigh
 html.atlas .ai-caption.ai-voice-p{font-family:var(--serif-voice);font-style:italic;font-weight:400;font-size:13.5px;line-height:1.39}
 html.atlas #atlas-toast.ai-voice-p{font-family:var(--serif-voice);font-style:italic;font-weight:400;font-size:13px;line-height:1.34}
 html.atlas #atlas-info .ai-end-h{font-family:var(--serif-voice);font-style:italic;font-weight:500;font-size:13.5px;line-height:1.2;letter-spacing:0}
-html.atlas #atlas-info .ai-end-served{font-family:var(--serif-voice);font-style:italic;font-weight:400;font-size:11.9px;line-height:1.34}
-html.atlas #atlas-info .ai-end-contact{font-family:var(--serif-voice);font-style:italic;font-weight:400;font-size:11.9px;line-height:1.29}
+html.atlas #atlas-info .ai-end-served{font-family:var(--serif-voice);font-style:italic;font-weight:400;font-size:max(12px,11.9px);line-height:1.34}
+html.atlas #atlas-info .ai-end-contact{font-family:var(--serif-voice);font-style:italic;font-weight:400;font-size:max(12px,11.9px);line-height:1.29}
 @media (max-aspect-ratio:115/100){
   html.atlas #atlas-info .ai-end-h{font-size:13px;line-height:1.2}
-  html.atlas #atlas-info .ai-end-contact{font-size:11.3px;line-height:1.3}
+  html.atlas #atlas-info .ai-end-contact{font-size:max(12px,11.3px);line-height:1.3}
   html.atlas.ai-less #atlas-info .ai-caption.ai-voice-p{font-size:13px;max-height:calc(4.17em + 4px)}
   html.atlas #atlas-toast.ai-voice-p{font-size:13px}
   html.atlas.ai-less #atlas-info .ai-caption{margin-bottom:6px}
@@ -559,7 +559,7 @@ html.atlas #atlas-info .ai-end-contact{font-family:var(--serif-voice);font-style
    (chrome.js writes --ai-linerh so the wall above it stops short), the machine's rows stay mono at the top */
 .ai-liner{display:contents}
 @media (min-width:1024px) and (min-aspect-ratio:115/100) and (min-height:560px){
-  html.atlas .ai-stop{position:fixed;left:calc(clamp(18px,6vw,80px)*.4);top:calc(var(--ai-top,76px) + 4px);writing-mode:vertical-rl;font:500 10.5px/1 var(--mono);letter-spacing:.24em;color:var(--mute)}
+  html.atlas .ai-stop{position:fixed;left:calc(clamp(18px,6vw,80px)*.4);top:calc(var(--ai-top,76px) + 4px);writing-mode:vertical-rl;font:500 12px/1 var(--mono);letter-spacing:.24em;color:var(--mute)}
   html.atlas .ai-stop::after{content:"";display:inline-block;inline-size:min(30vh,240px);block-size:1px;margin-inline-start:14px;vertical-align:middle;background:var(--ai-line)}
   html.atlas .ai-liner{position:fixed;left:clamp(18px,6vw,80px);bottom:30px;width:min(30rem,calc(40vw - 110px));display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:1px solid var(--ai-line);pointer-events:auto}
   html.atlas .ai-liner .ai-title{font-size:clamp(32px,3.2vw,48px);line-height:1}
@@ -580,7 +580,7 @@ html.atlas #atlas-info .ai-end-contact{font-family:var(--serif-voice);font-style
 html.atlas .wg label.ai-voice-p{font:italic 400 1.08em/1.38 var(--serif-voice);letter-spacing:0;text-transform:none}
 
 /* freshness chip (chrome.js): under the top bar, never over the dock or the play row */
-html.atlas #atlas-fresh{position:fixed;z-index:60;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 46px);display:flex;align-items:stretch;max-width:calc(100vw - 24px);border:1px solid rgba(134,203,254,.5);border-radius:3px;background:rgba(10,1,24,.92);font:600 11px/1 var(--mono);letter-spacing:.06em}
+html.atlas #atlas-fresh{position:fixed;z-index:60;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 46px);display:flex;align-items:stretch;max-width:calc(100vw - 24px);border:1px solid rgba(134,203,254,.5);border-radius:3px;background:rgba(10,1,24,.92);font:600 12px/1 var(--mono);letter-spacing:.06em}
 html.atlas #atlas-fresh button{font:inherit;letter-spacing:inherit;color:var(--ice);background:none;border:0;min-height:44px;padding:0 12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 html.atlas #atlas-fresh .af-x{color:var(--mute);min-width:44px;padding:0;border-left:1px solid rgba(134,203,254,.2);font-size:16px}
 html.atlas #atlas-fresh button:focus-visible{outline:2px solid var(--ice);outline-offset:-2px}
@@ -599,11 +599,11 @@ html.atlas #atlas-info .ai-meter i{flex:1 1 0;min-width:2px;border-radius:1px;ba
 html.atlas #atlas-info .ai-meter i.past{background:rgba(134,203,254,.5)}
 html.atlas #atlas-info .ai-meter i.on{background:var(--ice);box-shadow:0 0 6px rgba(134,203,254,.75)} /* R18 INTUIT: the current stop in ice, not mint */
 html.atlas #top .a-count{display:none}
-html.atlas.atlas-deck #top .a-count{display:inline-block;flex:none;margin:0 8px 0 2px;font:600 11px/32px var(--mono);letter-spacing:.06em;color:var(--ice);white-space:nowrap}
+html.atlas.atlas-deck #top .a-count{display:inline-block;flex:none;margin:0 8px 0 2px;font:600 12px/32px var(--mono);letter-spacing:.06em;color:var(--ice);white-space:nowrap}
 
 /* R9 GUIDE: in the records sheet the same tracklist shows every stop, numbered and named, the one playing lit */
 html.atlas #atlas-tours .a-tracks.a-tracks-all{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px 10px;margin:0 0 14px;padding:0 0 12px;list-style:none;border-bottom:1px solid var(--ai-line);-webkit-mask-image:none;mask-image:none;overflow:visible}
-html.atlas #atlas-tours .a-tracks-all .a-rec{grid-column:1/-1;margin:0 0 4px;font:600 10px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ice)}
+html.atlas #atlas-tours .a-tracks-all .a-rec{grid-column:1/-1;margin:0 0 4px;font:600 12px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ice)}
 html.atlas #atlas-tours .a-tracks-all button{display:flex;gap:8px;align-items:center;width:100%;min-height:44px;padding:6px 4px;background:none;border:0;border-radius:4px;text-align:left;font:500 12px/1.3 var(--mono);color:var(--mute);cursor:pointer}
 html.atlas #atlas-tours .a-tracks-all b{flex:0 0 3.2ch;font-weight:600;color:var(--ice)}
 html.atlas #atlas-tours .a-tracks-all span{color:var(--ink)}
@@ -614,7 +614,7 @@ html.atlas #atlas-tours .a-tracks-all button:focus-visible{outline:2px solid var
 
 /* R9 GUIDE: each room's own box carries its track on its top edge, like an index tab (chrome.js writes --ai-trk) */
 html.atlas{--ai-trk:none}
-html.atlas section[data-room].is-active :is(.ch-hud,.bl-hud,.ar-hud,.lp-hud,.wh-hud,.gd-card)::before{content:var(--ai-trk);position:absolute;z-index:1;top:0;left:12px;transform:translateY(-50%);padding:0 6px;border:1px solid var(--ai-line);border-radius:3px;background:#0a0118;font:600 9px/14px var(--mono);letter-spacing:.14em;color:var(--ice);white-space:pre;pointer-events:none;text-transform:none}
+html.atlas section[data-room].is-active :is(.ch-hud,.bl-hud,.ar-hud,.lp-hud,.wh-hud,.gd-card)::before{content:var(--ai-trk);position:absolute;z-index:1;top:0;left:12px;transform:translateY(-50%);padding:0 6px;border:1px solid var(--ai-line);border-radius:3px;background:#0a0118;font:600 12px/14px var(--mono);letter-spacing:.14em;color:var(--ice);white-space:pre;pointer-events:none;text-transform:none}
 /* R13: the arrivals' side card scrolls (overflow:auto), which cut the tab off at its top edge; there it rides inside, pinned to the top */
 html.atlas section[data-room].is-active .ar-hud.side::before{position:sticky;display:table;top:0;left:auto;transform:none;margin:0 0 6px}
 
@@ -632,7 +632,7 @@ html.atlas .ai-coach p{margin:0}
 html.atlas .atlas-ladder-chip.al-coach-off{visibility:hidden}
 /* R13: a phone on its side has ~250 px between the masthead and the stage foot; the full coach (144 px) found no slot clear of the room's own panel */
 @media (min-aspect-ratio:115/100) and (max-height:480px){html.atlas .ai-coach{padding:9px 12px 10px;width:min(400px,calc(100vw - 32px))}html.atlas .ai-coach-k{margin-bottom:5px!important}html.atlas .ai-coach-l{min-height:24px;font-size:12px;line-height:1.3;gap:10px}html.atlas .ai-coach-g{flex-basis:18px;height:18px}}
-html.atlas .ai-coach-k{font:600 10px/1.2 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ice);margin-bottom:10px!important}
+html.atlas .ai-coach-k{font:600 12px/1.2 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ice);margin-bottom:10px!important}
 html.atlas .ai-coach-l{display:flex;align-items:center;gap:12px;min-height:30px;font:500 13px/1.4 var(--mono);color:var(--ink);opacity:0;transform:translateX(-6px)}
 html.atlas .ai-coach.on .ai-coach-l{animation:ai-coach-in .45s ease-out forwards;animation-delay:calc(.15s + var(--i) * .35s)}
 html.atlas .ai-coach-g{position:relative;flex:0 0 22px;height:22px;border-radius:50%}

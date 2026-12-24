@@ -10,10 +10,10 @@ const S = 'html.atlas section[data-room="listeners"] ';
 const CSS = [
   '.hd-hear{touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}',
   '.hd-hear[aria-pressed="true"]{border-color:var(--ice);background:rgba(134,203,254,.14)}',
-  '.hd-ear{position:absolute;z-index:2;margin:0;font:400 11px/1.45 var(--mono);color:var(--ink);background:rgba(10,1,24,.9);border:1px solid rgba(134,203,254,.35);border-radius:6px;padding:7px 10px;pointer-events:none}',
+  '.hd-ear{position:absolute;z-index:2;margin:0;font:400 12px/1.45 var(--mono);color:var(--ink);background:rgba(10,1,24,.9);border:1px solid rgba(134,203,254,.35);border-radius:6px;padding:7px 10px;pointer-events:none}',
   '.hd-ear[hidden]{display:none}',
   '.hd-ear b{font-weight:400;color:var(--ice)}',
-  '.hd.nr .hd-ear{font-size:10.5px}',
+  '.hd.nr .hd-ear{font-size:max(12px,10.5px)}',
   '.hd.nr .hd-play{order:-1}',
   '.hd.nr .hd-r{flex:1 1 100%}',
   '.hd.bs .hd-play{padding:0 10px;gap:5px;letter-spacing:.06em}',

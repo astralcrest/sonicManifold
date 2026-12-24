@@ -4,7 +4,7 @@ body.paper { --stagebg: #e6e2ef; --edge: #b9b1cf; }
 * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 html, body { margin: 0; background: var(--night); color: var(--ink); }
 body { font-family: var(--sans); font-size: 17px; line-height: 1.5; min-height: 100vh; }
-body.paper { background: var(--stagebg); }
+body { display: flex; flex-direction: column; background: var(--stagebg); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding: 16px 48px; background: var(--night); color: var(--ink); border-bottom: 1px solid var(--line); }
@@ -18,12 +18,15 @@ body.paper { background: var(--stagebg); }
 .bar .where { flex-basis: 100%; margin: 0; font: 500 12px var(--mono); color: var(--mute); }
 .bar .where a { color: var(--ice); display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0 4px; }
 
-.stage { display: flex; justify-content: center; padding: 40px 24px 64px; background: var(--stagebg); }
+.stage { flex: 1 1 auto; display: flex; justify-content: center; align-items: center; padding: 32px 24px 48px; background: var(--stagebg); }
 .sheet { width: min(var(--w, 148mm), 100%); border: 1px solid var(--edge); background: var(--night); }
 body.paper .sheet { background: #fff; }
 .sheet canvas { display: block; width: 100%; height: auto; }
 
+body[data-page=taste] .sheet { width: min(92vw, 860px, max(var(--w, 148mm), calc((100vh - 230px) * 1.5))); }
+
 @media (max-width: 700px) { .bar { padding: 16px 24px; } .bar .ctl { margin-left: 0; } .stage { padding: 24px 16px 48px; } }
+@media (max-width: 600px) { .stage { align-items: flex-start; } body[data-page=taste] .sheet { width: min(100%, 380px); } .bar .where .dot { display: none; } .bar .where a { margin-right: .9em; } }
 
 @media print {
   html, body { background: #fff !important; min-height: 0; }

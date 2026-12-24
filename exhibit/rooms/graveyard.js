@@ -90,7 +90,7 @@ html:not(.atlas) section[data-room=graveyard] .gv-card[disabled],html:not(.atlas
 html:not(.atlas) section[data-room=graveyard] .gv-status:focus{outline:none}
 html:not(.atlas) section[data-room=graveyard] .gv-status:focus-visible{outline:2px solid var(--ice);outline-offset:3px;border-radius:2px}
 html:not(.atlas) section[data-room=graveyard] .gv-card span{flex:1}
-html:not(.atlas) section[data-room=graveyard] .gv-null,html:not(.atlas) section[data-room=graveyard] .gv-x,html:not(.atlas) section[data-room=graveyard] .gv-rule,html:not(.atlas) section[data-room=graveyard] .gv-stoneline,html:not(.atlas) section[data-room=graveyard] .gv-caveat{margin:0;font:400 11.5px/1.55 var(--mono);color:var(--mute)}
+html:not(.atlas) section[data-room=graveyard] .gv-null,html:not(.atlas) section[data-room=graveyard] .gv-x,html:not(.atlas) section[data-room=graveyard] .gv-rule,html:not(.atlas) section[data-room=graveyard] .gv-stoneline,html:not(.atlas) section[data-room=graveyard] .gv-caveat{margin:0;font:400 12px/1.55 var(--mono);color:var(--mute)}
 /* the plume falls through this copy: 11.5px mono with amber dots scattered through the glyphs was unreadable.
    the loose lines get the same dark pill the cards and the listeners cue already use. */
 html:not(.atlas) section[data-room=graveyard] .gv-null,html:not(.atlas) section[data-room=graveyard] .gv-result,html:not(.atlas) section[data-room=graveyard] .gv-buried,html:not(.atlas) section[data-room=graveyard] .gv-caveat{background:rgba(10,1,24,.74);border-radius:10px;padding:8px 12px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
@@ -104,16 +104,16 @@ html:not(.atlas) section[data-room=graveyard] .gv-card.on{border-color:var(--ice
 html:not(.atlas) section[data-room=graveyard] .gv-pn.ran .gv-null{display:none}
 html:not(.atlas) section[data-room=graveyard] .gv-pn.ran .gv-card:not(.on){display:none}
 html:not(.atlas) section[data-room=graveyard] .gv-buried{margin-top:4px}
-html:not(.atlas) section[data-room=graveyard] .gv-sixteen{margin:-12px 0 -14px -8px;padding:0 8px;min-height:44px;min-width:44px;border:0;background:none;color:var(--ice);font:500 11.5px/1.4 var(--mono);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+html:not(.atlas) section[data-room=graveyard] .gv-sixteen{margin:-12px 0 -14px -8px;padding:0 8px;min-height:44px;min-width:44px;border:0;background:none;color:var(--ice);font:500 12px/1.4 var(--mono);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 html:not(.atlas) section[data-room=graveyard] .gv-sixteen:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
 html:not(.atlas) section[data-room=graveyard] .gv-sixteen-list{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:5px 16px}
-html:not(.atlas) section[data-room=graveyard] .gv-sixteen-list li{font:400 11px/1.4 var(--mono);color:var(--mute)}
+html:not(.atlas) section[data-room=graveyard] .gv-sixteen-list li{font:400 12px/1.4 var(--mono);color:var(--mute)}
 @media (max-height:720px) and (max-aspect-ratio:115/100){
 html:not(.atlas) section[data-room=graveyard] .gv-pn{gap:5px}
 html:not(.atlas) section[data-room=graveyard] .gv-cards{display:grid;grid-template-columns:1fr 1fr;gap:5px}
-html:not(.atlas) section[data-room=graveyard] .gv-card{font-size:10.6px;line-height:1.2;padding:5px 8px;min-height:34px}
-html:not(.atlas) section[data-room=graveyard] .gv-null,html:not(.atlas) section[data-room=graveyard] .gv-stoneline,html:not(.atlas) section[data-room=graveyard] .gv-caveat{font-size:10.2px;line-height:1.38}
-html:not(.atlas) section[data-room=graveyard] .gv-x,html:not(.atlas) section[data-room=graveyard] .gv-rule{font-size:10.2px;line-height:1.32}
+html:not(.atlas) section[data-room=graveyard] .gv-card{font-size:max(12px,10.6px);line-height:1.2;padding:5px 8px;min-height:34px}
+html:not(.atlas) section[data-room=graveyard] .gv-null,html:not(.atlas) section[data-room=graveyard] .gv-stoneline,html:not(.atlas) section[data-room=graveyard] .gv-caveat{font-size:max(12px,10.2px);line-height:1.38}
+html:not(.atlas) section[data-room=graveyard] .gv-x,html:not(.atlas) section[data-room=graveyard] .gv-rule{font-size:max(12px,10.2px);line-height:1.32}
 html:not(.atlas) section[data-room=graveyard] .gv-status{font-size:12.5px}
 html:not(.atlas) section[data-room=graveyard] .gv-result{gap:4px}
 /* after a run, the one surviving card no longer needs to share a row — give it the full width back,
@@ -153,11 +153,11 @@ const CSS_A = [
   S_ + '.gv-off,' + S_ + '.gv-off *{visibility:hidden!important;pointer-events:none!important}',
   /* the fine print under the verdict: what the test found, then the rule it was judged by (a thin ice rule marks it) */
   S_ + '.gv-fine{display:flex;flex-direction:column;gap:4px;margin-top:5px;padding-top:6px;border-top:1px solid var(--line)}',
-  S_ + '.gv-fine p{margin:0;font:400 11px/1.45 var(--mono);color:var(--mute)}',
+  S_ + '.gv-fine p{margin:0;font:400 12px/1.45 var(--mono);color:var(--mute)}',
   S_ + '.gv-fine .gv-rule{padding-left:8px;border-left:1px solid rgba(134,203,254,.5)}',
-  S_ + '.gv-result.gv-narrow .gv-fine p{font-size:10.5px;line-height:1.42}',
+  S_ + '.gv-result.gv-narrow .gv-fine p{font-size:max(12px,10.5px);line-height:1.42}',
   S_ + '.gv-result.gv-tiny .gv-fine{margin-top:3px;padding-top:4px;gap:2px}',
-  S_ + '.gv-result.gv-tiny .gv-fine p{font-size:10px;line-height:1.38}',
+  S_ + '.gv-result.gv-tiny .gv-fine p{font-size:max(12px,10px);line-height:1.38}',
   S_ + '.gv-status{margin:0;font:600 13px/1.35 var(--mono)}',
   S_ + '.gv-status.k{color:var(--rose)}',
   S_ + '.gv-status.s{color:var(--mint)}',
@@ -167,23 +167,23 @@ const CSS_A = [
      the ring goes round the plate (desktop's HEAD box has the room for the line's own ring) */
   S_ + '.room-body:not(.gv-hg) .gv-status:focus-visible{outline:none}',
   S_ + '.room-body:not(.gv-hg) .gv-result:has(.gv-status:focus-visible){outline:2px solid var(--ice);outline-offset:2px}',
-  S_ + '.gv-nums{margin:0;font:500 11.5px/1.35 var(--mono);color:var(--ink)}',
+  S_ + '.gv-nums{margin:0;font:500 12px/1.35 var(--mono);color:var(--ink)}',
   S_ + '.gv-result.gv-narrow .gv-status{font-size:12px}',
-  S_ + '.gv-result.gv-narrow .gv-nums{font-size:10.5px}',
+  S_ + '.gv-result.gv-narrow .gv-nums{font-size:max(12px,10.5px)}',
   S_ + '.gv-result.gv-tiny{padding:4px 6px;gap:1px}',
-  S_ + '.gv-result.gv-tiny .gv-status{font-size:10.5px}',
-  S_ + '.gv-result.gv-tiny .gv-nums{font-size:10px}',
+  S_ + '.gv-result.gv-tiny .gv-status{font-size:max(12px,10.5px)}',
+  S_ + '.gv-result.gv-tiny .gv-nums{font-size:max(12px,10px)}',
   /* the foot: the rest, in mono, in the wall column; the chrome's more ▾ folds it (.say.dim) */
   S_ + '.wall .gv-more{display:flex;flex-direction:column;gap:6px;margin:12px 0 4px;max-width:34rem}',
-  S_ + '.gv-more p{margin:0;font:400 11.5px/1.5 var(--mono);color:var(--mute)}',
+  S_ + '.gv-more p{margin:0;font:400 12px/1.5 var(--mono);color:var(--mute)}',
   S_ + '.gv-more.ran .gv-null,' + S_ + '.gv-more.ran .gv-rulepre,' + S_ + '.gv-more:not(.ran) .gv-x,' + S_ + '.gv-more:not(.ran) .gv-rule{display:none}',
   S_ + '.gv-fine:empty{display:none}',
   S_ + '.gv-buried{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px}',
-  S_ + '.gv-sixteen{margin:-12px 0 -14px -8px;padding:0 8px;min-height:44px;min-width:44px;border:0;background:none;color:var(--ice);font:500 11px/1.45 var(--mono);text-decoration:underline;text-underline-offset:2px;cursor:pointer}',
+  S_ + '.gv-sixteen{margin:-12px 0 -14px -8px;padding:0 8px;min-height:44px;min-width:44px;border:0;background:none;color:var(--ice);font:500 12px/1.45 var(--mono);text-decoration:underline;text-underline-offset:2px;cursor:pointer}',
   'html.atlas.ai-less section[data-room=graveyard] .gv-more{display:none}',
   S_ + '.gv-sixteen-list{position:absolute;list-style:none;margin:0;padding:10px 12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:5px 16px;overflow-y:auto;overscroll-behavior:contain;background:rgba(10,1,24,.92);border:1px solid var(--line);border-radius:6px;pointer-events:auto}',
   S_ + '.gv-sixteen-list[hidden]{display:none}',
-  S_ + '.gv-sixteen-list li{font:400 11px/1.4 var(--mono);color:var(--mute)}',
+  S_ + '.gv-sixteen-list li{font:400 12px/1.4 var(--mono);color:var(--mute)}',
   S_ + '.gv-sixteen-list li.gv-mark{color:var(--ice)}',
   /* desktop (.gv-hg): the plate takes HEAD's verdict box, padding, gaps and type, so every line of it lands where ?atlas=0
      prints it; no border (a hairline would move the text by a pixel), a scrim that fades out to the right instead of a slab */
@@ -191,7 +191,7 @@ const CSS_A = [
   S_ + '.gv-hg .gv-status{font:600 13.5px/1.4 var(--mono);align-self:flex-start}',
   S_ + '.gv-hg .gv-nums{font:500 12px/1.4 var(--mono)}',
   S_ + '.gv-hg .gv-fine{display:contents}',
-  S_ + '.gv-hg .gv-fine p{font:400 11.5px/1.55 var(--mono)}',
+  S_ + '.gv-hg .gv-fine p{font:400 12px/1.55 var(--mono)}',
   S_ + '.gv-hg .gv-fine .gv-rule{position:relative;padding-left:0;border-left:0}',
   S_ + '.gv-hg .gv-fine .gv-rule::before{content:"";position:absolute;left:-8px;top:4px;bottom:4px;width:1px;background:rgba(134,203,254,.5)}',
 ].join('\n');

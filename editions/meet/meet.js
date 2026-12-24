@@ -27,11 +27,13 @@ function path(a, b) {
 }
 function fam(i) { return D.fam[D.f[i]]; }
 function fcol(i) { return WK.FAMC[fam(i)] || PAL.ice; }
-// before two spots there is no number and no label: the strip's you: line and the map caption say what to do
+// the big answer (yes / no) and its question; before two spots, neither: the strip's you: line and the map caption say what to do
 function setNum(t) { $('num').textContent = t == null ? '' : String(t); $('numlab').hidden = t == null; }
-function soundHint() { return WK.sound() ? '' : ' sound is off: tap the sound chip at the top.'; }
-// #say is its words plus the sound hint, so a press that turns sound on rewrites it
-function setSay(t) { S.say = t; $('say').textContent = t ? t + soundHint() : ''; }
+function soundHint() { return WK.sound() ? '' : ' sound is off. tap the button at the top to turn it on.'; }
+// #say is its words (escaped html) plus the sound hint, so a press that turns sound on rewrites it
+function setSay(t) { S.say = t; $('say').innerHTML = t ? t + WK.esc(soundHint()) : ''; }
+function steps(n) { return n + (n === 1 ? ' step' : ' steps'); }
+function famTag(i) { return '<span style="color:' + fcol(i) + '">' + WK.esc(fam(i)) + '</span>'; }
 function nearest(x, y, needClip) {
   var best = -1, bd = 1e18, i, d;
   for (i = 0; i < M.N; i++) {
@@ -50,28 +52,42 @@ function hit(p) {
 }
 function setPt(k, p) { S[k] = [clamp(p[0]), clamp(p[1])]; update(); }
 
+// a mouse drags a spot. a finger only taps: a swipe scrolls the page and never moves a spot.
+// with two spots down, a tap near one picks it up (ringed), the next tap puts it down there
+var GRAB = 44;
+function tapAt(p) {
+  if (!S.a) { S.sel = null; setPt('a', p); return; }
+  if (!S.b) { S.sel = null; setPt('b', p); return; }
+  if (S.sel) { var k = S.sel; S.sel = null; setPt(k, p); return; }
+  var h = hit(p);
+  if (h.d <= GRAB) { S.sel = h.k; draw(); return; }
+  S.miss = Date.now(); draw(); setTimeout(draw, 2100);
+}
 cv.addEventListener('pointerdown', function (e) {
   var p = toMap(e), h;
+  if (e.pointerType !== 'mouse') { S.tp = { id: e.pointerId, x: e.clientX, y: e.clientY, p: p }; return; }
   e.preventDefault();
-  if (!S.a) S.drag = { id: e.pointerId, k: 'a' }, setPt('a', p);
-  else if (!S.b) S.drag = { id: e.pointerId, k: 'b' }, setPt('b', p);
+  if (!S.a || !S.b || S.sel) { tapAt(p); S.drag = { id: e.pointerId, k: !S.b ? 'a' : S.sel || hit(p).k }; S.sel = null; draw(); }
   else { h = hit(p); S.drag = { id: e.pointerId, k: h.k }; setPt(h.k, p); }
   try { cv.setPointerCapture(e.pointerId); } catch (x) {}
-  if (e.pointerType === 'touch') { S.touch = S.touch || {}; S.touch[e.pointerId] = S.drag.k; }
 });
 cv.addEventListener('pointermove', function (e) {
-  var k = S.touch && S.touch[e.pointerId] || (S.drag && S.drag.id === e.pointerId ? S.drag.k : null);
-  if (!k || !(e.buttons || e.pointerType === 'touch')) return;
-  setPt(k, toMap(e));
+  if (S.tp && S.tp.id === e.pointerId) { if (Math.hypot(e.clientX - S.tp.x, e.clientY - S.tp.y) > 10) S.tp = null; return; }
+  if (!S.drag || S.drag.id !== e.pointerId || !e.buttons) return;
+  setPt(S.drag.k, toMap(e));
 });
-function up(e) { if (S.touch) delete S.touch[e.pointerId]; if (S.drag && S.drag.id === e.pointerId) S.drag = null; }
+function up(e) {
+  if (e.type === 'pointerup' && S.tp && S.tp.id === e.pointerId) tapAt(S.tp.p);
+  if (S.tp && S.tp.id === e.pointerId) S.tp = null;
+  if (S.drag && S.drag.id === e.pointerId) S.drag = null;
+}
 cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
 
 function update() {
   if (S.a && S.b) {
     var mx = (S.a[0] + S.b[0]) / 2, my = (S.a[1] + S.b[1]) / 2, m = nearest(mx, my, true);
     var na = nearest(S.a[0], S.a[1], false), nb = nearest(S.b[0], S.b[1], false);
-    var sa = bfs(m, na), sb = bfs(m, nb);
+    var sa = bfs(m, na), sb = bfs(m, nb), sd = bfs(na, nb);
     S.mx = mx; S.my = my; S.steps = [sa, sb, na, nb];
     var r1 = path(na, m), r2 = path(m, nb);
     S.route = r1.length && r2.length ? r1.concat(r2.slice(1)) : [];
@@ -84,34 +100,52 @@ function update() {
       // the throttle above can skip the last pick of a drag: once the pick holds still, play it if it is not the one heard
       clearTimeout(S.mt); S.mt = setTimeout(settle, 300);
     }
-    var mxs = Math.max(sa, sb);
-    setNum(sa < 0 || sb < 0 ? '?' : mxs);
-    setSay(sa < 0 || sb < 0 ? 'out of reach in the graph.' : D.n[m] + ' is ' + sa + (sa === 1 ? ' step' : ' steps') + ' from your first spot and ' + sb + (sb === 1 ? ' step' : ' steps') + ' from your second. nearest on the map to the point halfway between your spots. the route has ' + S.route.length + ' stops.');
+    var out = sa < 0 || sb < 0;
+    S.vw = out || na === nb || sd < 0 ? '' : sa + sb === sd ? 'yes' : 'no';
+    setNum(S.vw || null);
+    setSay(out ? 'out of reach in the graph.' : '<b>' + WK.esc(D.n[m]) + '</b> is nearest halfway on the map.');
+    $('vd').innerHTML = out ? '' : verdict(m, na, nb, sa, sb, sd);
   } else {
-    setNum(null); S.route = [];
-    setSay('');
+    setNum(null); S.route = []; S.vw = '';
+    setSay(''); $('vd').innerHTML = '';
   }
+  // the top play button follows the next thing to do: pick two spots, then walk the route
+  var pk = S.a && S.b ? '#walk' : '#rnd';
+  if (pk !== S.pk) { S.pk = pk; WK.primary(pk); }
+  var two = !!(S.a && S.b); $('rnd').classList.toggle('prim', !two); $('walk').classList.toggle('prim', two); $('s2').hidden = !two; $('rs').style.display = S.a ? '' : 'none';
+  $('lines').hidden = !(S.a && S.b);
   var rk = S.route.join(',');
-  if (rk !== S.rk) { S.rk = rk; WK.famKey($('fams'), D, S.route); }
+  if (rk !== S.rk) { S.rk = rk; WK.famKey($('fams'), D, S.route); WK.legend({ fams: { fam: D.fam, f: D.f, ids: S.route } }); }
   draw();
 }
 
+// the takeaway for this one pair: is the halfway artist on a shortest route between the artists at your two spots
+function verdict(m, na, nb, sa, sb, sd) {
+  if (na === nb) return 'both spots stand for one artist. drag one away.';
+  if (sd < 0) return '';
+  return 'shortest way from spot 1 to spot 2: ' + steps(sd) + '. through ' + WK.esc(D.n[m]) + ': <span class="nw">' + sa + ' + ' + sb + ' = ' + steps(sa + sb) + '</span>.';
+}
 function settle() { if (S.a && S.b && S.mid >= 0 && S.wk < 0 && S.hear !== S.mid) { S.lastPlay = Date.now(); playList([{ i: S.mid, tag: 'mid' }], false); } }
 function playList(list, walking) {
-  var my = ++S.tok;
+  var my = ++S.tok, last = -1;
   WK.play(list, function (k, info) {
     if (my !== S.tok) return;
     if (info) {
+      last = k;
       var ri = walking ? parseInt(info.tag.slice(1), 10) : -1, line;
       S.wk = ri; S.hear = info.i;
-      line = (walking ? 'stop ' + (ri + 1) + ' of ' + S.route.length + ': ' : 'halfway: ') + info.title + ' by ' + D.n[info.i] + ' (' + fam(info.i) + ').';
+      line = (walking ? 'stop ' + (ri + 1) + ' of ' + S.route.length + ': ' : 'halfway: ') + WK.esc(info.title) + ' by ' + WK.esc(D.n[info.i]) + ' (' + famTag(info.i) + ').';
       if (walking && ri > 0) {
         var pr = S.route[ri - 1];
-        line += fam(pr) !== fam(info.i) ? ' family change from ' + fam(pr) + '.' : ' same family as the last stop.';
+        line += fam(pr) !== fam(info.i) ? ' family change from ' + famTag(pr) + '.' : ' same family as the last stop.';
       }
-      $('now').textContent = line + (walking && ri < S.route.length - 1 ? ' next stop: ' + D.n[S.route[ri + 1]] + '.' : '');
+      $('now').innerHTML = line + (walking && ri < S.route.length - 1 ? ' next stop: ' + WK.esc(D.n[S.route[ri + 1]]) + '.' : '');
       WK.live(draw);
-    } else { S.hear = -1; WK.still(); draw(); if (walking && my === S.tok) $('now').textContent = 'end of the route. tap walk the route to hear it again.'; }
+    } else {
+      S.hear = -1; WK.still(); draw();
+      // stopped from the top mid-route is not the end: say where it stopped, next stop goes on from there
+      if (walking) $('now').textContent = last >= list.length - 1 ? 'end of the route. tap walk the route to hear it again.' : 'stopped at stop ' + (S.wk + 1) + ' of ' + S.route.length + '. next stop goes on from there.';
+    }
   });
 }
 function walkFrom(from) {
@@ -147,14 +181,31 @@ function drawRoute(g) {
   } else if (S.hear >= 0 && WK.playing() && S.hear === S.mid) WK.pulse(g, MAP.X(S.mid), MAP.Y(S.mid), PAL.ink, 16);
 }
 // your spot: a crosshair with its number, a mark nothing else on the map uses
-function spot(g, x, y, n) {
-  g.save(); g.setLineDash([]); g.globalAlpha = 1; g.strokeStyle = g.fillStyle = PAL.ink; g.lineWidth = 2; g.lineCap = 'round';
+function spot(g, x, y, n, on) {
+  g.save();
+  // picked up: a thick ring and an inverted number, until the next tap puts it down
+  if (on) { g.lineWidth = 3; g.strokeStyle = PAL.ink; g.beginPath(); g.arc(x, y, 24, 0, 6.2832); g.stroke(); } g.setLineDash([]); g.globalAlpha = 1; g.strokeStyle = g.fillStyle = PAL.ink; g.lineWidth = 2; g.lineCap = 'round';
   g.beginPath(); g.moveTo(x, y - 16); g.lineTo(x, y - 6); g.moveTo(x, y + 6); g.lineTo(x, y + 16); g.moveTo(x - 16, y); g.lineTo(x - 6, y); g.moveTo(x + 6, y); g.lineTo(x + 16, y); g.stroke();
   g.beginPath(); g.arc(x, y, 2.5, 0, 6.2832); g.fill();
-  g.font = '600 11px "IBM Plex Mono", monospace'; g.textBaseline = 'middle'; g.textAlign = 'center';
-  var tx = x + 19 > MAP.W ? x - 19 : x + 7, ty = y - 21 < 0 ? y + 7 : y - 21;
-  g.fillStyle = PAL.night; g.fillRect(tx, ty, 12, 14); g.fillStyle = PAL.ink; g.fillText(n, tx + 6, ty + 7.5);
+  g.font = '600 13px "IBM Plex Mono", monospace'; g.textBaseline = 'middle'; g.textAlign = 'center';
+  // the number sits up and to the left: the name chip under the pointer opens up and to the right
+  var tx = x - 23 < 0 ? x + 7 : x - 23, ty = y - 25 < 0 ? y + 7 : y - 25;
+  if (on) { tx = x - 23 < 0 ? x + 18 : x - 34; ty = y - 36 < 0 ? y + 18 : y - 36; }
+  g.fillStyle = on ? PAL.ink : PAL.night; g.fillRect(tx, ty, 16, 18); g.fillStyle = on ? PAL.night : PAL.ink; g.fillText(n, tx + 8, ty + 9.5);
   g.restore();
+}
+// the line at the foot of the map (what to do, then the pair's answer) on its own dark box, so no shape sits under the words
+function cap(g, t, col) {
+  g.save(); g.font = '600 14px "IBM Plex Mono", monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  var w = Math.round(g.measureText(t).width + 24), x = Math.round(MAP.W / 2 - w / 2), y = Math.round(MAP.H - 22), L = WK.legendRect();
+  if (L && x < L.right + 12 && x + w > L.left - 12 && y + 15 > L.top - 6) {
+    var rx = Math.round(L.right + 12);
+    if (rx + w <= MAP.W - 8) x = rx; else { x = Math.max(8, Math.min(x, MAP.W - w - 8)); y = Math.round(L.top - 24); }
+  }
+  g.textAlign = 'left';
+  g.fillStyle = PAL.night; g.fillRect(x, y - 15, w, 30);
+  g.strokeStyle = col; g.lineWidth = 1; g.strokeRect(x + 0.5, y - 14.5, w - 1, 29);
+  g.fillStyle = col; g.fillText(t, x + 12, y + 0.5); g.restore();
 }
 function draw() {
   MAP.begin();
@@ -173,35 +224,38 @@ function draw() {
     }
     P.glyph(g, 'dot', mp[0], mp[1], 5, PAL.ice);
   }
-  if (pa) spot(g, pa[0], pa[1], '1');
-  if (pb) spot(g, pb[0], pb[1], '2');
+  if (pa) spot(g, pa[0], pa[1], '1', S.sel === 'a');
+  if (pb) spot(g, pb[0], pb[1], '2', S.sel === 'b');
+  // the pair's answer stays on the picture too, so it is in view at any scroll
+  if (S.sel) cap(g, 'tap where spot ' + (S.sel === 'a' ? '1' : '2') + ' should go.', PAL.ink);
+  else if (S.a && S.b && S.miss && Date.now() - S.miss < 2000) cap(g, 'tap near spot 1 or 2 to move it.', PAL.ink);
+  else if (S.a && S.b && S.vw) cap(g, 'halfway in sound too? ' + S.vw + '.', PAL.ice);
+  else if (!S.a || !S.b) cap(g, S.a ? 'now tap for spot 2.' : 'tap the map for spot 1.', PAL.ink);
   // names last, so no mark ever sits on a name
   if (S.a && S.b && m >= 0) tagAt(g, MAP.X(m), MAP.Y(m), D.n[m], PAL.ink);
   if (S.a && S.b && S.wk >= 0 && S.wk < S.route.length) MAP.tag(S.route[S.wk], (S.wk + 1) + '/' + S.route.length + ' ' + D.n[S.route[S.wk]], PAL.ink);
-  if (!S.a || !S.b) {
-    g.save(); g.font = '500 13px "IBM Plex Mono", monospace'; g.fillStyle = PAL.ink; g.textAlign = 'center';
-    g.fillText(S.a ? 'now the second spot.' : 'tap two spots.', MAP.W / 2, MAP.H - 16); g.restore();
-  }
 }
 
-$('rs').addEventListener('click', function () { S.tok++; S.route = []; S.wk = -1; WK.stop(); S.a = S.b = null; S.mid = -1; S.steps = null; S.hear = -1; $('now').textContent = ''; update(); });
+$('rs').addEventListener('click', function () { S.sel = null; S.tok++; S.route = []; S.wk = -1; WK.stop(); S.a = S.b = null; S.mid = -1; S.steps = null; S.hear = -1; $('now').textContent = ''; update(); });
 $('walk').addEventListener('click', function () { walkFrom(0); });
 $('nxt').addEventListener('click', function () { walkFrom(S.wk < 0 ? 0 : S.wk + 1); });
 $('again').addEventListener('click', function () { if (!(S.a && S.b)) { $('now').textContent = 'place two spots first.'; return; } S.mid = -1; S.lastPlay = 0; update(); });
 $('rnd').addEventListener('click', function () {
   var pool = M.order.slice(0, 300).filter(function (i) { return PV[i]; }), a = pool[Math.floor(Math.random() * pool.length)], b, t = 0;
   do { b = pool[Math.floor(Math.random() * pool.length)]; t++; } while ((b === a || Math.hypot(D.xy[a][0] - D.xy[b][0], D.xy[a][1] - D.xy[b][1]) < 250) && t < 60);
-  S.tok++; S.a = D.xy[a].slice(); S.b = D.xy[b].slice(); S.mid = -1; S.lastPlay = 0; S.wk = -1; update();
+  S.sel = null; S.tok++; S.a = D.xy[a].slice(); S.b = D.xy[b].slice(); S.mid = -1; S.lastPlay = 0; S.wk = -1; update();
 });
 addEventListener('keydown', function (e) { if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA/.test((e.target || {}).tagName || '')) return; if (e.key === 'n') walkFrom(S.wk < 0 ? 0 : S.wk + 1); else if (e.key === 'r') $('rnd').click(); });
 var rt;
 addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { MAP.resize(); draw(); }, 80); });
-
 Promise.all([WK.boot(), WK.pv()]).then(function (a) {
   D = a[0].D; M = a[0].M; LOOP = a[0].LOOP; PV = a[1];
-  MAP = new WK.Map($('map'), cv, D, M, { dim: 0.6 }); MAP.resize(); update();
+  MAP = new WK.Map($('map'), cv, D, M, { dim: 0.6, tapTag: false, hover: matchMedia("(hover:hover)").matches }); MAP.resize();
+  WK.legend({ note: 'color = genre family. bigger = more plays.', items: ['alike', { label: '1 and 2 = your two spots', svg: '<svg viewBox="0 0 20 20" width="18" height="18"><path d="M10 1V6M10 14V19M1 10H6M14 10H19" stroke="#efe9ff" stroke-width="2" stroke-linecap="round"/></svg>' }, { label: 'ringed = halfway artist, plays first', svg: '<svg viewBox="0 0 20 20" width="18" height="18"><circle cx="10" cy="10" r="7" fill="none" stroke="#efe9ff" stroke-width="2"/></svg>' }, { label: 'ice line = the route, neighbor to neighbor', svg: '<svg viewBox="0 0 20 20" width="18" height="18"><path d="M2 16L8 9L13 12L18 4" fill="none" stroke="#bcd3ff" stroke-width="1.8"/></svg>' }] });
+  var lg = $('map').querySelector('.wk-leg'); if (lg) lg.addEventListener('toggle', function () { draw(); });
+  update();
 }).catch(function () { S.say = ''; $('say').textContent = 'the data did not load. reload the page.'; });
-// the chip, the strip's play button, or any play-shaped button can turn sound on: rewrite the hint after the press lands
+// the top play button, a tap on the map, or any button here can turn sound on: rewrite the hint after the press lands
 document.addEventListener('click', function () { setTimeout(function () { if (S.say) setSay(S.say); }, 0); }, true);
 addEventListener('message', function (e) { if (e.data && e.data.sm === 'front') setTimeout(function () { if (S.say) setSay(S.say); }, 0); });
 })();

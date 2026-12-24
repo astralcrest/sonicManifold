@@ -14,54 +14,86 @@
 :root{--night:#06010f;--panel:#0a0517;--ink:#efe9ff;--mute:#9a90b8;--line:#241b3a;--mint:#21f6bc;--amber:#f5a623;--violet:#8b6fd6;--rose:#ff5c7a;--ice:#bcd3ff;--act:var(--ice);--sans:"Instrument Sans",-apple-system,"Helvetica Neue",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--night);color-scheme:dark}
-body{font-size:17px;line-height:1.5;background:var(--night);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
-#head{padding:24px 48px 22px;border-bottom:1px solid var(--line)}
-.eyebrow{font:11px var(--mono);letter-spacing:.14em;color:var(--mute);margin:0 0 10px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+body{font-size:17px;line-height:1.5;background:var(--night);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh;padding-bottom:env(safe-area-inset-bottom);display:flex;flex-direction:column}
+body>*{flex:none}
+body>.tw{flex:1 0 auto}
+#head{padding:16px 48px 14px;border-bottom:1px solid var(--line)}
+.ht{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+.eyebrow{font:12px var(--mono);letter-spacing:.14em;color:var(--mute);margin:0 0 10px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
 .eyebrow a{color:var(--mute);text-decoration:none;border-bottom:1px solid var(--line)}
-.tl{display:inline-block;font:600 10px/1.6 var(--mono);letter-spacing:.14em;border:1px solid var(--ice);color:var(--ice);padding:1px 8px}
+.tl{display:inline-block;font:600 12px/1.6 var(--mono);letter-spacing:.14em;border:1px solid var(--ice);color:var(--ice);padding:1px 8px}
 h1{font:600 clamp(28px,3.6vw,48px)/1.08 var(--sans);letter-spacing:-.025em;text-wrap:balance}
 h1 em{font-style:normal;color:var(--act)}
-#lede{font-size:16px;line-height:1.4;color:var(--mute);margin:10px 0 0;max-width:60ch}#lede b{color:var(--ink);font-weight:500}
-.fams{display:flex;flex-wrap:wrap;gap:4px 12px;margin:10px 0 0;font:500 11px/1.2 var(--mono);color:var(--ink);letter-spacing:.04em}.fams span{display:inline-flex;align-items:center;gap:6px;min-height:20px}.fams i{display:block;width:10px;height:10px;border-radius:50%;flex:none}.fams:empty{display:none}
-.tw{display:grid;grid-template-columns:minmax(0,1fr) clamp(380px,32vw,480px);min-height:calc(100vh - var(--sh,0px) - 140px)}
+#lede{font-size:16px;line-height:1.4;color:var(--mute);margin:6px 0 0;max-width:64ch}#lede b{color:var(--ink);font-weight:500}
+.steps{list-style:none;display:flex;flex-wrap:wrap;gap:8px 28px;margin:10px 0 0;font:500 15px/1.3 var(--sans);color:var(--mute);min-height:26px}
+.steps li[hidden]{display:none}
+.steps li{display:flex;align-items:center;gap:10px}
+.steps .st{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid #4a4066;font:600 13px/23px var(--mono);text-align:center}
+.steps li.on{color:var(--ink)}.steps li.on .st{background:var(--ink);border-color:var(--ink);color:var(--night)}
+.read{list-style:none;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:4px 14px;font:500 12px/1.3 var(--mono);color:var(--mute)}
+.read li{display:inline-flex;align-items:center;gap:6px}
+.read svg{flex:none}
+.phkey{display:none}
+.fams{display:flex;flex-wrap:wrap;gap:4px 12px;margin:8px 0 0;font:500 12px/1.2 var(--mono);color:var(--ink);letter-spacing:.04em}.fams span{display:inline-flex;align-items:center;gap:6px;min-height:20px}.fams i{display:block;width:10px;height:10px;border-radius:50%;flex:none}.fams:empty{display:none}
+@media(max-height:760px) and (min-width:701px){.steps{display:none}#head{padding-top:10px;padding-bottom:8px}.eyebrow{margin-bottom:6px}#stage{padding-top:12px}#pv{max-width:min(100%,calc(100vh - 425px))}#stage{padding-bottom:10px}.pvcap{margin-top:6px}.read{margin-top:6px}#next{margin-top:10px}}
+.tw{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,25vw,480px);flex:1 0 auto}
 @media(max-width:700px){#head{padding:20px 24px 16px}#stage{padding:24px}#side{padding:24px 24px 48px}}
-#stage{padding:32px 48px 48px;display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:40px;align-items:start;min-width:0}
+#stage{padding:18px 48px 40px;display:grid;grid-template-columns:minmax(0,clamp(440px,38vw,560px)) minmax(0,1fr);gap:clamp(24px,3vw,40px);align-items:start;min-width:0}
 .play{min-width:0}
-#side{background:var(--panel);border-left:1px solid var(--line);padding:32px 40px 48px;container-type:inline-size;min-width:0}
-.k{font:11px/1 var(--mono);letter-spacing:.14em;color:var(--mute);margin:0 0 14px}
+#side{background:var(--panel);border-left:1px solid var(--line);padding:24px clamp(24px,3vw,40px);container-type:inline-size;min-width:0}
+.k{font:12px/1 var(--mono);letter-spacing:.14em;color:var(--mute);margin:0 0 14px}
+.k.rk{font:600 15px/1 var(--mono);letter-spacing:.06em;color:var(--ink);margin:0 0 8px}
 h2{font:600 clamp(22px,2.4vw,30px)/1.15 var(--sans);letter-spacing:-.015em}
 .how{font:12px/1.55 var(--mono);color:var(--mute);margin:14px 0 0}
 .how b{color:var(--ink);font-weight:500}
 .honest{font-size:15px;line-height:1.45;margin:16px 0 0;color:var(--ink)}
-#status{font:500 18px/1.35 var(--sans);min-height:50px;margin:0 0 16px}
+#status{font:500 18px/1.35 var(--sans);min-height:58px;margin:0 0 8px}
 #status .a{color:var(--ice)}
-#primer{border:1px solid var(--ice);padding:14px;margin:0 0 16px;display:none}
-#primer.on{display:block}
-#primer .lab{font:11px/1 var(--mono);letter-spacing:.14em;color:var(--ice)}
+body:has(#primer.on) #status{min-height:0}
+#status .v{display:block;font:600 clamp(26px,2.2vw,32px)/1.1 var(--sans);letter-spacing:-.02em;color:var(--ink);margin:0 0 4px}
+#status .v.with{color:var(--ice)}
+#primer{border:1px solid var(--ice);padding:9px 12px;margin:0 0 10px;display:none;grid-template-columns:minmax(150px,1fr) max-content;gap:6px 16px;align-items:center}
+#primer.on{display:grid}
+#primer .lab{font:12px/1.2 var(--mono);letter-spacing:.1em;color:var(--ice)}
+#primer .pm{min-width:0}
+#primer .btns1{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;grid-row:1;grid-column:2}
 .meter{height:6px;background:var(--line);margin-top:10px;position:relative;overflow:hidden}
 .meter i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--ice);display:block}
 #primer .meter i{background:var(--ice)}
-#cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.card{border:1px solid var(--line);background:#0d0720;padding:16px 14px;display:flex;flex-direction:column;gap:12px;min-height:250px}
-.card.won{border-color:var(--ink)}
-.card .L{font:600 clamp(64px,7vw,104px)/.85 var(--sans);letter-spacing:-.04em;color:var(--ink)}
+#primer .meter{margin-top:8px}
+#primer .btns1 button{width:auto;flex:none;padding:0 14px}
+#primer .note{margin:0;grid-column:1 / -1}
+#cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
+.card{border:1px solid var(--line);background:#0d0720;padding:12px;display:flex;flex-direction:column;gap:10px}
+.card.won{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.card .L{font:600 56px/.8 var(--sans);letter-spacing:-.04em;color:var(--ink);flex:none;width:34px}
 .card.won .L{color:var(--ink)}
-.card .nm{font-size:13px;line-height:1.3;color:var(--mute);min-height:34px}
-.card .nm b{color:var(--ink);font-weight:600;display:block;font-size:16px}
-button{appearance:none;background:transparent;color:var(--ink);border:1px solid var(--ice);border-radius:22px;padding:0 16px;font:500 13px/1 var(--mono);cursor:pointer;min-height:44px}
+.top{display:flex;align-items:flex-start;gap:10px;min-height:58px}
+.tg{display:flex;flex-wrap:wrap;gap:6px;min-height:26px}.tg:empty{display:flex}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tg span{font:600 12px/1 var(--mono);padding:6px 9px;border-radius:13px;border:1.5px solid var(--ink);background:var(--ink);color:var(--night)}
+.tg span.nr{background:transparent;border-color:var(--ice);color:var(--ice)}
+.card .nm{font-size:14px;line-height:1.3;color:var(--mute);min-width:0;flex:1;overflow-wrap:anywhere}
+.card .nm b{color:var(--ink);font-weight:600;display:block;font-size:18px;line-height:1.2}
+button{appearance:none;background:transparent;color:var(--ink);border:1px solid var(--ice);border-radius:22px;padding:0 10px;font:500 13px/1 var(--mono);cursor:pointer;min-height:44px}
 #stage button{width:100%}
 button:hover:not(:disabled){background:rgba(188,211,255,.12)}
 button:disabled{color:#4a4066;border-color:var(--line);cursor:default}
+button.wait{color:#4a4066;border-color:var(--line)}
 button.pick:not(:disabled){border-color:var(--ink);color:var(--night);background:var(--ink)}
+button.go:not(:disabled){background:var(--ice);border-color:var(--ice);color:var(--night)}
 button.playing{border-color:var(--ice);background:var(--ice);color:var(--night)}
 button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-#next{margin:20px 0 0;border-color:var(--ink);background:var(--ink);color:var(--night);max-width:560px}
+#next{margin:14px 0 0;border-color:var(--ink);background:var(--ink);color:var(--night);max-width:560px}
 #next:disabled{background:transparent;color:#4a4066;border-color:var(--line)}
 #slip{display:none;margin:18px 0 0;border-color:var(--ink);color:var(--ink)}body.done #slip{display:block}
 #round,#result{display:none}
 body.r #round{display:block}
-body.done #round{display:none}body.done #result{display:block}
-body.done #pvbox{display:none}body.done #stage{grid-template-columns:minmax(0,640px)}
+body.done #round{display:none}body.done #result{display:grid}
+body.done #pvbox{display:none}body.done #stage{grid-template-columns:minmax(0,1fr);padding:22px 40px 40px}
+body.nop .bar.p,body.nop .chance,body.done .steps{display:none}
+body.r .take{display:none}
+#sent em{font-style:normal;color:var(--ice);white-space:nowrap}#sent em.n{color:inherit}#sent small{display:block;font:500 15px/1.4 var(--sans);letter-spacing:0;color:var(--mute);margin-top:8px}
 .bars{margin:20px 0 0;display:grid;gap:14px}
 .bar .t{display:flex;justify-content:space-between;font:12px/1.2 var(--mono);color:var(--mute);margin-bottom:6px;gap:12px;align-items:flex-end}
 .bar .t span{flex:1;min-width:0}.bar .t b{color:var(--ink);font-weight:500;white-space:nowrap}
@@ -70,89 +102,123 @@ body.done #pvbox{display:none}body.done #stage{grid-template-columns:minmax(0,64
 .track u{position:absolute;top:-4px;bottom:-4px;left:50%;border-left:1px dashed var(--mute)}
 .bar.p .track i{background:var(--ice)}
 .bar.u .track i{background:var(--mute)}
-.chance{font:11px/1.2 var(--mono);color:var(--mute);margin-top:6px}
-#mapbox{margin:26px 0 0;border-top:1px solid var(--line);padding-top:4px}
-#mapbox .k{margin-top:20px}
+.chance{font:12px/1.3 var(--mono);color:var(--mute);margin-top:2px}
+body.done #result{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px;align-items:start}
+.rl{min-width:0}
+#mapbox{grid-column:2;grid-row:1;position:sticky;top:64px;min-width:0}
+#mapbox .k{margin-top:0}
 #map{display:block;width:100%;aspect-ratio:1/1;background:var(--night);border:1px solid var(--line);margin-top:10px}
 .cap{font-size:14px;line-height:1.35;margin-top:4px}
-.leg{display:flex;flex-wrap:wrap;gap:8px 16px;font:12px/1.2 var(--mono);color:var(--mute);margin-top:10px}
-.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font:12px/1.2 var(--mono);color:var(--mute);margin-top:10px}
+.leg span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .leg i{width:9px;height:9px;display:inline-block}
 .leg .m{background:var(--ink)}.leg .o{border:1px solid var(--ice)}.leg .a{background:var(--ice)}
 .leg i.ln,.leg i.lp{width:16px;height:0;border-top:1px solid var(--ice)}.leg i.ln{border-top-style:dashed}.leg i.lp{border-top-color:#4a4066}
 #pvbox{position:sticky;top:24px}
 #mw{position:relative}
-#mtip{position:absolute;z-index:3;pointer-events:none;font:500 11px/1.4 var(--mono);color:var(--ink);background:var(--night);border:1px solid var(--line);padding:4px 8px;border-radius:6px 9px 6px 8px;max-width:240px}
+#mtip{position:absolute;z-index:3;pointer-events:none;font:500 12px/1.4 var(--mono);color:var(--ink);background:var(--night);border:1px solid var(--line);padding:4px 8px;border-radius:6px 9px 6px 8px;max-width:240px}
 #map{cursor:pointer;touch-action:manipulation}
-#hear1{margin-top:12px}
-#skip{margin-top:12px;border-color:var(--ice);color:var(--ice)}
+#hear1{width:auto}
+#skip{border-color:var(--line);color:var(--ice);width:auto}
 #skip:disabled{color:#4a4066;border-color:var(--line)}
-#tourrow{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
-#tourrow button{width:auto;flex:1 1 180px}#tourrow #slip{margin:0}body.shared #slip{display:none}
+#tourrow{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+#tourrow button{width:auto;flex:1 1 120px}#tourrow #slip{margin:0}#tourrow #next{margin:0;background:transparent;color:var(--ink);border-color:var(--ink);max-width:none}body.shared #slip{display:none}
 #stoptour[hidden]{display:none}
-ol#log li{cursor:pointer;min-height:44px;display:flex;align-items:center;flex-wrap:wrap;gap:0 4px;line-height:1.4}
+ol#log li{cursor:pointer;min-height:40px;display:flex;align-items:center;flex-wrap:wrap;gap:0 4px;line-height:1.4}
 ol#log li.on{border-top-color:var(--ink);color:var(--ink)}
 ol#log li:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .big .c{font:500 18px/1.3 var(--sans);letter-spacing:0;color:var(--mute)}
 #now{font:12px/1.5 var(--mono);color:var(--mute);margin:12px 0 0;min-height:36px}
 #pv{display:block;width:100%;aspect-ratio:1/1;border:1px solid var(--line);background:var(--night)}
-.pvcap{font:11px/1.3 var(--mono);letter-spacing:.08em;color:var(--mute);margin-top:8px}
-ol#log{list-style:none;margin:16px 0 0;font:12px/1.5 var(--mono);color:var(--mute)}
+.pvcap{font:12px/1.3 var(--mono);letter-spacing:.08em;color:var(--mute);margin-top:8px}
+ol#log{list-style:none;margin:16px 0 0;font:13px/1.45 var(--mono);color:var(--mute)}
 ol#log li{padding:4px 0;border-top:1px solid var(--line)}
 ol#log b{color:var(--ink);font-weight:500}ol#log em{color:var(--ice);font-style:normal}
 .big{font:600 clamp(56px,min(10vw,25cqi),128px)/.9 var(--sans);letter-spacing:-.045em;color:var(--act);font-variant-numeric:tabular-nums}
-.keylab{display:block;font:11px var(--mono);letter-spacing:.14em;color:var(--mute);margin:8px 0 18px}
+.keylab{display:block;font:12px var(--mono);letter-spacing:.14em;color:var(--mute);margin:8px 0 18px}
+body.r .big{font-size:clamp(40px,5vw,72px)}
 .take,.ask{margin:0 0 12px;padding:2px 0 2px 14px;font:500 18px/1.3 var(--sans);letter-spacing:-.005em}
 .take{border-left:3px solid var(--ink);color:var(--ink)}
 .ask{border-left:3px solid var(--line);color:#cfc6e8}
-.take b,.ask b{display:block;font:500 10px/1.6 var(--mono);letter-spacing:.16em;color:var(--mute)}
-.note{font:11px/1.55 var(--mono);color:var(--mute);margin:12px 0 0}
+.take b,.ask b{display:block;font:500 12px/1.6 var(--mono);letter-spacing:.16em;color:var(--mute)}
+.note{font:12px/1.55 var(--mono);color:var(--mute);margin:12px 0 0}
 details.how{border-top:1px solid var(--line);margin:16px 0 0}
 details.how summary{min-height:44px;display:flex;align-items:center;gap:10px;cursor:pointer;font:500 12px var(--mono);letter-spacing:.14em;color:var(--mute);list-style:none}
 details.how summary::-webkit-details-marker{display:none}
 details.how summary::before{content:"+";display:inline-flex;width:22px;height:22px;align-items:center;justify-content:center;border:1px solid var(--line);color:var(--ice)}
 details.how[open] summary::before{content:"\2212"}
 details.how p{font:12px/1.6 var(--mono);color:var(--mute);margin:0 0 10px}
-nav.walls{display:flex;flex-wrap:wrap;gap:0 14px;font:500 11px/1 var(--mono);letter-spacing:.06em;margin:18px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+nav.walls{display:flex;flex-wrap:wrap;gap:0 14px;font:500 12px/1 var(--mono);letter-spacing:.06em;margin:18px 0 0;padding-top:10px;border-top:1px solid var(--line)}
 nav.walls a{color:var(--mute);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
 nav.walls a:hover{color:var(--ice)}
 nav.walls a[aria-current]{color:var(--act);text-decoration:underline;text-underline-offset:6px}
+@media(min-width:1200px){html.wk-framed #wk-nav{position:fixed;top:8px;right:12px;left:auto;width:auto;min-height:0;padding:0;border:0;background:none;overflow:visible;pointer-events:none}html.wk-framed #wk-nav #wk-go{pointer-events:auto}}
 @media (max-width:900px){
   #head{padding:18px 16px 16px}
   .eyebrow .opt{display:none}
   .tw{display:block}
-  #stage{display:block;padding:18px 16px 26px}
-  #pvbox{position:static;margin:18px 0 0;max-width:340px}
+  #stage{display:flex;flex-direction:column;padding:12px 16px 26px}
+  #pvbox{position:static;order:-1;margin:0 auto 12px;width:min(100%,27vh);max-width:340px}
+  #pv{width:100%;height:auto}
+  #pvbox .read,#pvbox .pvcap,#pvbox .fams{display:none}
+  body.done #result{display:flex;flex-direction:column}
+  .rl{display:contents}
+  #mapbox{position:static;order:5;margin:18px 0 0}
+  .bars{order:6}
+  #rhead{order:1}#sent{order:2}#tourrow{order:3}.rl>.meter{order:3}#now{order:4}details.fine{order:7}ol#log{order:8}
   #side{border-left:0;border-top:1px solid var(--line);padding:22px 16px 36px}
   .big{font-size:clamp(56px,18vw,96px)}
   .take,.ask{font-size:17px}
-  .card{min-height:220px}
+  body.done #stage{padding:22px 16px 40px}
+  #tourrow button{flex:1 1 90px;padding:0 6px}
+  .steps{gap:6px 20px;font-size:14px;margin-top:10px}
+  .steps .st{width:24px;height:24px;line-height:21px;font-size:12px}
 }
+@media (max-width:700px){body #wk-nav .wk-what{min-width:44px;justify-content:center}#pvbox{max-width:none}.phkey{display:block;font:500 12px/1.4 var(--mono);color:var(--mute);margin:0 0 10px}#head{padding:12px 16px 10px}.steps li:not(.on){display:none}body.done .steps{display:none}#status{min-height:64px;font-size:17px}#status .v{font-size:24px}.card{padding:10px}.btns{grid-template-columns:1fr}.top{min-height:52px}.card .L{font-size:48px;width:30px}.tg span{font-size:12px;padding:5px 7px}#cards{gap:10px}#primer{grid-template-columns:1fr;padding:10px 12px}#primer .btns1{grid-row:auto;grid-column:1;justify-content:flex-start}#primer .btns1 button{flex:1 1 120px;padding:0 8px;font-size:12.5px}.tg{min-height:0}.tg:empty{display:none}.tg span.nr{white-space:normal;line-height:1.2}}
+
+/* hard pass: the status line is the one instruction; every grey button says why */
+#steps{display:none!important}
+#status{font:500 20px/1.35 var(--sans);color:var(--ink)}
+button:disabled{color:#9a90b8;border-style:dashed;border-color:#4a4066}
+.card .btns{grid-template-columns:1fr}
+.card .btns button{min-height:48px}
+#next:disabled{color:#9a90b8;border-style:dashed;border-color:#4a4066}
+button.go:not(:disabled){font:600 17px/1.1 var(--sans);letter-spacing:0;min-height:52px}
+#primer .btns1 button.go{padding:0 22px}
+details.how .ask{font-size:15px;margin:4px 0 12px}
 </style>
 </head>
-<body data-wall="3" data-line="two songs far apart in sound, twelve times. then see where your picks landed." data-do="play a, then b, then pick the one you like more. twelve rounds." data-keys="alike">
+<body data-wall="3" data-line="a listening game: twelve pairs of songs, far apart in sound." data-do="play a, then b, then pick one." data-keys="alike" data-strip="compact">
 <header id="head">
-  <p class="eyebrow"><a href="../../">sonic manifold</a><span>the taste test</span><span class="tl">a toy</span></p>
-  <h1>two songs, far apart. which do you <em>like</em>?</h1>
-  <p id="lede">in six of the twelve rounds, a first song plays before the pair. <b>does it pull your pick?</b></p>
+  <div class="ht"><h1>two songs, far apart. which do you <em>like</em>?</h1><span class="tl" title="a demonstration, not a finding">a toy</span></div>
+  <p id="lede">in six of twelve rounds a first song plays before the pair. <b>does it pull your pick?</b></p>
+  <ol class="steps" id="steps" aria-label="what to do">
+    <li data-s="1"><span class="st">1</span>a first song plays: just listen</li>
+    <li data-s="2"><span class="st">2</span>play a, then b</li>
+    <li data-s="3"><span class="st">3</span>pick the one you like more</li>
+    <li data-s="5" hidden><span class="st">4</span>press next round</li>
+    <li data-s="4"><span class="st">4</span>after twelve, see where your picks landed</li>
+  </ol>
 </header>
 <div class="tw">
 <main id="stage">
 <div class="play">
 <section id="round" aria-live="polite">
-  <div class="k" id="rk">round 1 of 12</div>
+  <div class="k rk" id="rk">round 1 of 12</div>
   <p id="status"></p>
-  <div id="primer"><div class="lab">a first song plays before the pair</div><div class="meter"><i id="pm"></i></div><button id="hear1" type="button" hidden>hear the first song</button><button id="skip" type="button">skip the first song</button></div>
+  <p class="phkey">shape = one artist. close = sounds alike.</p>
+  <div id="primer"><div class="pm"><div class="lab">a first song plays before the pair</div><div class="meter" title="how much of the first song has played"><i id="pm"></i></div></div><div class="btns1"><button id="hear1" class="go" type="button" hidden>hear the first song</button><button id="skip" type="button" aria-label="skip the first song">skip it</button></div><p class="note" id="skipnote">skipping counts this round as one with no first song.</p></div>
   <div id="cards">
-    <div class="card" id="cA"><div class="L">a</div><div class="nm" id="nA"></div><div class="meter"><i id="mA"></i></div><button id="playA" type="button">play a</button><button id="pickA" class="pick" type="button" disabled>pick a</button></div>
-    <div class="card" id="cB"><div class="L">b</div><div class="nm" id="nB"></div><div class="meter"><i id="mB"></i></div><button id="playB" type="button">play b</button><button id="pickB" class="pick" type="button" disabled>pick b</button></div>
+    <div class="card" id="cA"><div class="top"><div class="L">a</div><div class="nm" id="nA"></div></div><div class="tg" id="gA"></div><div class="meter" title="how much of song a has played"><i id="mA"></i></div><div class="btns"><button id="playA" type="button">play a</button><button id="pickA" class="pick" type="button" disabled>pick a</button></div></div>
+    <div class="card" id="cB"><div class="top"><div class="L">b</div><div class="nm" id="nB"></div></div><div class="tg" id="gB"></div><div class="meter" title="how much of song b has played"><i id="mB"></i></div><div class="btns"><button id="playB" type="button">play b</button><button id="pickB" class="pick" type="button" disabled>pick b</button></div></div>
   </div>
 </section>
 
 <section id="result">
+ <div class="rl">
   <div class="k" id="rhead">your twelve rounds</div>
   <h2 id="sent"></h2>
-  <div id="tourrow"><button id="tour" type="button">hear your picks in order</button><button id="stoptour" type="button" hidden>stop</button><button id="slip" type="button">take a receipt</button></div>
+  <div id="tourrow"><button id="tour" class="pick" type="button">hear your picks in order</button><button id="stoptour" type="button" hidden>stop</button><button id="slip" type="button">take a receipt</button></div>
   <div class="meter"><i id="tm"></i></div>
   <p id="now" aria-live="polite"></p>
   <div class="bars">
@@ -161,35 +227,40 @@ nav.walls a[aria-current]{color:var(--act);text-decoration:underline;text-underl
     <div class="chance">dashed line: 3 of 6, what a coin would give on average</div>
   </div>
   <details class="fine"><summary>the fine print</summary><p>a demonstration, not a finding: twelve rounds cannot separate a pull from chance.</p><p>each first song sits near one side. with none, a side is drawn at random.</p><p>skip a first song and that round counts as one with none, so skipping the ones you dislike can tilt the count.</p></details>
+  <ol id="log"></ol>
+ </div>
   <div id="mapbox">
     <div class="k" id="mhead">your picks on my sound map</div>
-    <p class="cap">each shape is an artist i have heard, colored by genre family. close together = sounds alike. hover for a name, tap to hear it.</p>
+    <p class="cap">a shape = one artist i play. color = genre family. close together = sounds alike. hover for a name, tap to hear it.</p>
     <div id="mw"><div id="mtip" hidden aria-hidden="true"></div><canvas id="map" width="560" height="560" role="img" aria-label="the sound map with the twelve picks lit"></canvas></div>
-    <div class="leg"><span><svg viewBox="0 0 20 20" width="16" height="16"><circle cx="10" cy="10" r="4.5" fill="#5c5478"/><circle cx="10" cy="10" r="7.6" fill="none" stroke="#efe9ff" stroke-width="1.8"/></svg>picked (number = round)</span><span><svg viewBox="0 0 20 20" width="16" height="16"><circle cx="10" cy="10" r="5" fill="#b9aedc"/></svg>passed</span><span><svg viewBox="0 0 20 20" width="16" height="16"><circle cx="10" cy="10" r="6" fill="#bcd3ff"/></svg>the first song</span><span><i class="ln"></i>a pair with a first song</span><span><i class="lp"></i>a pair</span></div>
+    <div class="leg"><span><svg viewBox="0 0 20 20" width="16" height="16"><circle cx="10" cy="10" r="4.5" fill="#5c5478"/><circle cx="10" cy="10" r="7.6" fill="none" stroke="#efe9ff" stroke-width="1.8"/></svg>picked (numbered by round)</span><span><svg viewBox="0 0 20 20" width="16" height="16"><circle cx="10" cy="10" r="5" fill="#7a7196"/></svg>passed</span><span><svg viewBox="0 0 20 20" width="16" height="16"><circle cx="10" cy="10" r="6" fill="#bcd3ff"/></svg>the first song</span><span><i class="ln"></i>a pair with a first song</span><span><i class="lp"></i>a pair</span></div>
     <p class="fams" id="mapfams" aria-label="genre family colors"></p>
-    <ol id="log"></ol>
   </div>
 </section>
 
 <button id="next" type="button">start</button>
 </div>
-<div id="pvbox"><canvas id="pv" width="440" height="440" role="img" aria-label="the sound map; songs you hear this round light up"></canvas><p class="pvcap" id="pvcap">color = genre family. each song you hear lands here and pulses with its clip.</p><p class="fams" id="pvfams" aria-label="genre family colors"></p></div>
+<div id="pvbox"><canvas id="pv" width="440" height="440" role="img" aria-label="the sound map; songs you hear this round light up"></canvas><p class="pvcap" id="pvcap">songs you hear light up here.</p>
+  <p class="fams" id="pvfams" aria-label="genre family colors"></p>
+  <ul class="read" aria-label="how to read the map">
+    <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="5" fill="#efe9ff"/></svg><span>shape = one artist</span></li>
+    <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="6.5" cy="11" r="4" fill="#efe9ff"/><circle cx="14" cy="9" r="4" fill="#efe9ff"/></svg><span>close = sounds alike</span></li>
+    <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="4.5" fill="#5c5478"/><circle cx="10" cy="10" r="7.6" fill="none" stroke="#efe9ff" stroke-width="1.8"/></svg><span>ring = heard this round</span></li>
+  </ul></div>
 </main>
 <aside id="side">
   <div class="big" id="tk"><span class="c">twelve rounds</span></div>
   <span class="keylab" id="tkl">play both songs in a pair, then pick one</span>
   <p class="take"><b>takeaway:</b>a song heard first may pull your pick; twelve rounds cannot tell.</p>
-  <p class="ask"><b>open question:</b>how much of a choice was already chosen by the song before it?</p>
-  <p class="note">sound comes first: you pick only after you hear both songs. the end shows where your picks fell.</p>
-  <details class="how"><summary>how</summary>
-    <p>turn sound on at the top. play a, play b, then pick the one you like more.</p>
-    <p>in six rounds a first song plays before the pair. it sits near one of the two. the other six have none.</p><p>at the end, hear your picks in order or tap any shape on the map. nothing is stored; it all runs in your browser.</p>
+  <details class="how"><summary>how this was made</summary>
+    <p class="ask"><b>open question:</b>how much of a choice was already chosen by the song before it?</p>
+    <p>turn the sound on with the sound button at the top. play a, play b, then pick the one you like more.</p><p>in six rounds a first song plays before the pair. it sits near one of the two. the other six have none.</p><p>you pick only after you hear both. at the end, hear your picks in order or tap any shape on the map. nothing is stored; it all runs in your browser.</p>
   </details>
 </aside>
 </div>
-<script src="../kiosk.js"></script>
+<script src="../kiosk.js?v=2"></script>
 <script src="../receipt.js"></script>
-<script src="../wallkit.js"></script>
-<script src="taste.js"></script>
+<script src="../wallkit.js?v=5"></script>
+<script src="taste.js?v=7"></script>
 </body>
 </html>

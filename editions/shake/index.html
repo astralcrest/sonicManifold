@@ -10,56 +10,90 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../wall.css">
+<link rel="stylesheet" href="../wall.css?v=3">
 <style>
 @media (min-width: 901px) { .wrap { grid-template-columns: minmax(0, 1fr) 520px; } }
-#map canvas { touch-action: none; cursor: pointer; user-select: none; -webkit-user-select: none; }
-.say { font: 500 15px/1.4 var(--sans); color: #d8d0ee; margin: 14px 0 0; min-height: 42px; }
-#alw[hidden], #nophone[hidden], #meter[hidden] { display: none; }
+#map canvas { touch-action: manipulation; cursor: pointer; user-select: none; -webkit-user-select: none; }
+#side { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+#side section h2 { font: 600 17px/1.25 var(--sans); letter-spacing: -.005em; color: var(--ink); margin: 0 0 12px; border-left: 0; padding-left: 0; display: flex; align-items: center; gap: 10px; }
+#side section h2 .st { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--night); font: 600 13px/26px var(--mono); text-align: center; }
+.read { list-style: none; margin: 0 0 6px; padding: 0; font: 500 15px/1.4 var(--sans); color: var(--ink); }
+.read li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; margin: 0 0 6px; }
+.read svg { margin-top: 2px; }
+.read small { display: block; font: 13px/1.4 var(--mono); color: #b9b0d8; }
+.read .am { color: var(--amber); } .read .mi { color: var(--mint); }
+#dl { background: var(--amber); color: var(--night); border: 2px solid var(--amber); font: 600 21px/1 var(--sans); letter-spacing: -.01em; min-height: 64px; padding: 0 56px; border-radius: 32px; flex: 1 1 auto; max-width: 320px; }
+.ins { font: 500 18px/1.4 var(--sans); color: #d8d0ee; margin: 8px 0 0; text-wrap: balance; }
+.ins b { font-weight: 600; color: var(--night); background: var(--amber); padding: 0 7px; border-radius: 4px; }
+#side > section { padding-top: 18px; }
+@media (max-width: 900px) { .ins { font-size: 16px; } #dl { max-width: none; } }
+@media (min-width: 901px) { #fams { display: none; } }
+.sub { font: 500 13px/1.4 var(--mono); color: var(--mute); align-self: center; }
+#alw { border-color: var(--amber); }
+#sr { color: var(--mute); }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 8px 0 0; }
+.duo .big { font-size: clamp(44px, 14cqi, 72px); }
+@media (max-height: 760px) { .duo .big { font-size: clamp(40px, 9cqi, 52px); } .duo { margin-top: 4px; } .say, .tally { margin-top: 4px; } .take { margin: 2px 0 4px; } }
+.duo .keylab { font: 600 15px/1.35 var(--sans); letter-spacing: 0; text-transform: none; margin-top: 4px; }
+.duo .amber + .keylab { color: var(--amber); } .duo .mint + .keylab { color: var(--mint); }
+.say { font: 500 15px/1.4 var(--sans); color: #d8d0ee; margin: 8px 0 0; }
+.say b { font-weight: 600; } .say i { font-style: normal; white-space: nowrap; }
+.tally { font: 500 15px/1.4 var(--sans); color: var(--ink); margin: 6px 0 8px; }
+.tally:empty { display: none; }
+.tally b { font-weight: 600; white-space: nowrap; } .am { color: var(--amber); } .mi { color: var(--mint); }
+#now { font: 500 13px/1.5 var(--mono); color: var(--ink); min-height: 20px; }
+#alw[hidden], #meter[hidden], #nophone:empty { display: none; }
 #meter { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 500 13px var(--mono); color: var(--mute); }
-#meter b { display: inline-block; width: 48px; height: 6px; background: rgba(255,255,255,.2); border-radius: 3px; overflow: hidden; }
-#meter i { display: block; height: 100%; width: 0; background: #21f6bc; }
-#alw { --acc: var(--amber); } #dl { --acc: var(--amber); } #sr { --acc: var(--line); color: var(--mute); }
+#meter b { position: relative; display: inline-block; width: 72px; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+#meter i { display: block; height: 100%; width: 0; background: var(--ink); }
+#meter u { position: absolute; top: 0; bottom: 0; left: 40%; width: 2px; background: var(--mute); }
+#mlab { color: var(--ink); min-width: 9ch; }
+.take { margin: 4px 0 8px; } .take b { display: inline; font: 500 13px var(--mono); letter-spacing: .12em; margin-right: 8px; }
+.row.ctl { margin-top: 8px; flex-wrap: nowrap; }
+.row.ctl button { flex: 1 1 0; min-width: 0; padding-left: 8px; padding-right: 8px; font-size: 13px; }
+#side button:disabled { opacity: .62; }
+summary { min-height: 40px; }
+@media (min-width: 901px) and (max-height: 820px) { #head { padding-top: 10px; padding-bottom: 10px; } .ins { font-size: 16px; margin-top: 4px; } #side > section { padding-top: 10px; } #dl { min-height: 54px; } .duo .big { font-size: 44px; } .duo { margin-top: 4px; } .say { margin-top: 4px; } .tally { margin: 4px 0; } .take { font-size: 16px; margin: 4px 0; } #now { min-height: 0; } }
 </style>
 </head>
-<body data-wall="15" data-line="shuffle leaps across my map. my real presses land a little nearer, on average."
- data-do="shake the phone, tap shake, or press d. then tap any shape to hear it." data-keys="shuffle,press" style="--act: var(--ice); --acc: var(--ice)">
+<body data-wall="15" data-strip="compact" data-flow data-tight data-map="short" data-eyebrow="0" data-line="shake: shuffle picks one artist at random, and i show you who i really pressed next." data-do="press shake, then compare the two numbers." data-keys="shuffle,press" style="--act: var(--ice); --acc: var(--ice)">
 <div class="wrap">
   <header id="head">
-    <p class="eyebrow"><a href="../../">sonic manifold</a><span>shake the shuffle</span><span class="tl">a toy</span></p>
     <h1>how far does <em>shuffle</em> leap?</h1>
+    <p class="ins">press <b>shake</b>, then compare the two numbers.</p>
   </header>
   <div id="map"><canvas id="cv" role="img" aria-label="my sound map. from one artist an amber ribbon leaps to a far artist, a shuffle pick. a mint ribbon goes to an artist i once pressed right before or after it, my press."></canvas></div>
   <main id="side">
-    <div class="key" aria-live="polite">
-      <div class="big amber" id="num"><span class="c">shake to start</span></div>
-      <span class="keylab" id="numlab">steps between the old artist and where shuffle landed</span>
-      <p class="say" id="say">shake the phone, or tap shake.</p>
-    </div>
-    <p class="fams" id="fams" aria-label="dot color is the sound family"></p>
-    <div class="lines">
-      <p class="take"><b>takeaway:</b>the queue's own run stays close in sound. my press breaks it part way, shuffle farther still. a direction, not a size.</p>
-      <p class="ask"><b>open question:</b>how far does your own night leap?</p>
-    </div>
+    <ul class="read" aria-label="how to read the picture">
+      <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="#efe9ff"/></svg><span>a shape = one artist i play<small>color = genre family. bigger = more plays.</small></span></li>
+      <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="6" cy="11" r="4" fill="#efe9ff"/><circle cx="14" cy="9" r="4" fill="none" stroke="#efe9ff" stroke-width="1.6"/></svg><span>close together = they sound alike<small>one step = a hop to one of its six nearest.</small></span></li>
+      <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 1.5L17 10L10 18.5L3 10Z" fill="#f5a623"/></svg><span class="am">amber line = shuffle's pick<small>a random artist. a toy rule on this page.</small></span></li>
+      <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 1Q10 10 19 10Q10 10 10 19Q10 10 1 10Q10 10 10 1Z" fill="#21f6bc"/></svg><span class="mi">mint line = my press<small>one i really pressed right before or after the ringed one.</small></span></li>
+    </ul>
     <section>
-      <div class="row"><button type="button" id="alw" hidden>allow shake</button><button type="button" id="dl">shake</button><span id="meter" hidden aria-hidden="true"><span id="mlab">motion</span><b><i id="mfill"></i></b></span><button type="button" id="nc">next clip</button><button type="button" id="ea">earlier shake</button><button type="button" id="sr">start over</button></div>
-      <p class="note" id="nophone" hidden>no phone to shake? tap shake or press the d key.</p>
-      <p class="note" id="now">tap shake to hear where shuffle landed, then my press.</p>
+      <div class="row"><button type="button" id="alw" hidden title="lets this phone feel a shake" aria-label="allow shake: lets this phone feel a shake">allow shake</button><button type="button" id="dl" title="plays shuffle's pick, then my press. turns the sound on.">shake</button><span id="meter" hidden aria-hidden="true">shake this hard: past the tick<b><i id="mfill"></i><u></u></b><span id="mlab">still</span></span></div>
+      <p class="note" id="nophone" aria-live="polite"></p>
+      <div class="key duo" id="res" aria-live="polite">
+        <div><div class="big amber" id="num">?</div><span class="keylab">steps shuffle leaped</span></div>
+        <div><div class="big mint" id="pnum">?</div><span class="keylab">steps my press went</span></div>
+      </div>
+      <p class="say" id="say"></p>
+      <p class="fams" id="fams" aria-label="dot color is the sound family"></p>
+      <p class="tally" id="tally" aria-live="polite"></p>
+      <p class="take"><b>takeaway:</b>one shake can go either way. on average shuffle jumps a little farther than my presses: a direction, not a size.</p>
+      <div class="row ctl"><button type="button" id="nc" disabled title="skip to the next clip">next clip</button><button type="button" id="ea" disabled title="step back through your shakes">earlier shake</button><button type="button" id="sr" disabled title="clear the average and the faint lines">start over</button></div>
+      <p id="now">tap any shape to hear it. faint lines = earlier shakes.</p>
     </section>
-    <details class="how"><summary>how</summary>
-      <p>tap shake or press d and the sound comes on. a phone shake keeps the sound chip as it is. two clips play in order: shuffle's landing, then my press. next clip skips ahead.</p>
-      <p>amber (shuffle) leaps to a random artist. mint (my press) goes to an artist i once pressed right before or after the old one. tap any shape to hear it. earlier shake steps back through your shakes.</p>
-      <p>read the big number as steps from the old artist to where shuffle landed. colors are sound families; bigger shapes are played more.</p>
-    </details>
-    <details class="fine"><summary>the fine print</summary>
+    <details class="how"><summary>how this was made</summary>
+      <p>tap shake or press d and the sound comes on. a phone shake leaves the sound as it is. the big numbers count steps from the ringed artist. shake a few times: one shake can go either way.</p>
       <p>shuffle here is a toy rule on this page: a random artist with a clip, drawn from the artists my presses touch. the press is real: an artist i pressed right before or after the old one (two presses in a row in my log, from a sample of pairs).</p>
       <p>what it shows: on average shuffle jumps a little farther than my presses do, a direction, not a size. the numbers are steps in the neighbor graph (each artist joined to its six nearest), not neighborhoods.</p>
       <p>clips are 30 s public previews and only play with sound on. motion is read only to detect a shake and is never stored.</p>
     </details>
   </main>
 </div>
-<script src="../kiosk.js"></script>
-<script src="../wallkit.js"></script>
-<script src="shake.js?v=6"></script>
+<script src="../kiosk.js?v=2"></script>
+<script src="../wallkit.js?v=5"></script>
+<script src="shake.js?v=12"></script>
 </body>
 </html>

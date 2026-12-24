@@ -55,7 +55,7 @@ const go=cur.go=btn('call it','pq-go',commit);go.disabled=true;
 if(q.opts){const r=mk('div','pq-row');cur.ob=q.opts.map((o,i)=>{const b=btn(o,'',()=>setG(i));at(b,'aria-pressed','false');r.appendChild(b);return b});box.appendChild(r)}
 else{const v=cur.v=mk('span','pq-v','?'),i=cur.i=mk('input');at(v,'aria-hidden','true');
 Object.assign(i,{type:'range',min:q.lo,max:q.hi,step:q.st,value:cur.g});at(i,'aria-label','your guess');at(i,'aria-valuetext','not set');
-i.addEventListener('input',()=>setG(+i.value));box.append(v,i)}
+i.addEventListener('input',()=>setG(+i.value));const e=mk('div','pq-ends');at(e,'aria-hidden','true');e.append(mk('span','',fmt(q,q.lo)),mk('span','',fmt(q,q.hi)));box.append(mk('p','pq-n','your guess'),v,i,e)}
 const r=mk('div','pq-row');r.append(go,btn('skip','',skip));box.appendChild(r);
 const o=cur.out=mk('p','pq-r');at(o,'role','status');box.appendChild(o);
 if(!ctx.coarse)setTimeout(()=>foc(box.querySelector('input,button')),0);
@@ -80,7 +80,7 @@ if(!q.opts){
 const tr=mk('div','pq-t'),P=v=>((v-q.lo)/(q.hi-q.lo)*100).toFixed(1)+'%',a=mk('i'),b=mk('i'),la=mk('b','',f<.12?'':'you'),lb=mk('b','','my log');
 at(tr,'aria-hidden','true');a.style.left=b.style.left=la.style.left=P(c.g);lb.style.left=P(t.v);
 tr.append(a,b,la,lb);c.v.after(tr);requestAnimationFrame(()=>{b.style.left=P(t.v)});
-c.v.textContent=fmt(q,c.g)+' · '+fmt(q,t.v);
+c.v.textContent='';c.v.append(mk('span','pq-you','you '+fmt(q,c.g)),' ',mk('span','pq-log','my log '+fmt(q,t.v)));
 }
 c.out.textContent=(f<0.02?'dead on. ':f<=0.1?'close. ':'you said '+fmt(q,c.g)+'. ')+q.say(t);
 const r=c.go.parentNode,n=count(S);r.textContent='';

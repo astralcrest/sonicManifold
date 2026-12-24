@@ -61,7 +61,7 @@
     if (!keyEl) return;
     keyEl.innerHTML = SKEYS[i].map(function (d) { return '<li>' + (d[0] === 'more' ? '' : glyph(d[0], d[1])) + d[2] + '</li>'; }).join('');
   }
-  var IDLE = 'five scenes, 18 seconds each. press play.';
+  var IDLE = 'five scenes, 18 seconds each. it plays by itself. pick a scene, or press pause to hold one.';
   var capEl = document.getElementById('wl-line'), scBtns = [].slice.call(document.querySelectorAll('#wl-scenes button'));
   var lastKey = '';
   function sceneOf(t) { return Math.max(0, Math.min(4, Math.floor(t / 18))); }
@@ -277,7 +277,23 @@
       if (s === small) return; small = s;
       imgs.forEach(function (im) { im.src = s ? im.getAttribute('data-s') : im.getAttribute('data-l'); });
     }
-    function paint() { cube.style.transform = 'translateZ(' + (W * 0.3) + 'px) rotateX(' + pitch + 'deg) rotateY(' + yaw + 'deg)'; }
+    var faces = cube.querySelectorAll('.rf'), floor = cube.querySelector('.floor');
+    // each face is projected on its own with a plain matrix (no shared 3d context): iOS Safari and WebKit draw that wrong. faces edge-on or behind the viewer are hidden.
+    if (floor && /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Edg/.test(navigator.userAgent)) { floor.parentNode.removeChild(floor); floor = null; }
+    function mmul(a, b) { var o = [], r, c, k; for (c = 0; c < 4; c++) for (r = 0; r < 4; r++) { var v = 0; for (k = 0; k < 4; k++) v += a[k * 4 + r] * b[c * 4 + k]; o[c * 4 + r] = v; } return o; }
+    function mrx(d) { var c = Math.cos(d * Math.PI / 180), s = Math.sin(d * Math.PI / 180); return [1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, 0, 0, 0, 1]; }
+    function mry(d) { var c = Math.cos(d * Math.PI / 180), s = Math.sin(d * Math.PI / 180); return [c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, 0, 0, 0, 1]; }
+    function mtz(z) { return [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, z, 1]; }
+    function paint() {
+      cube.style.perspective = (W / 2) + 'px';
+      var base = mmul(mmul(mtz(W * 0.3), mrx(pitch)), mry(yaw));
+      for (var i = 0; i < faces.length; i++) {
+        var d = Math.abs((((yaw - i * 90) % 360) + 540) % 360 - 180);
+        faces[i].style.visibility = d > 68 ? 'hidden' : 'visible';
+        faces[i].style.transform = 'matrix3d(' + mmul(mmul(base, mry(-90 * i)), mtz(-W / 2)).join(',') + ')';
+      }
+      if (floor) floor.style.transform = 'matrix3d(' + mmul(mmul(base, mrx(90)), mtz(-H / 2)).join(',') + ')';
+    }
     function mark() {
       var k = ((Math.round(yaw / 90) % 4) + 4) % 4;
       if (k === curK) return; curK = k;
@@ -286,7 +302,7 @@
     }
     function size() {
       W = room.clientWidth; H = W * 9 / 16;
-      room.style.setProperty('--W', W + 'px'); room.style.setProperty('--H', H + 'px'); room.style.setProperty('--p', (W / 2) + 'px');
+      room.style.setProperty('--W', W + 'px'); room.style.setProperty('--H', H + 'px'); 
       setSrc(); paint();
     }
     size(); mark();

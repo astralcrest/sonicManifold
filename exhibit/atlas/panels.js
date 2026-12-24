@@ -23,7 +23,7 @@ export function mount(ctx, deps) {
 
   /* -------------------------------------------------------------- ctx.settings (§9.6: type-guarded merge
      over hard defaults, every storage call try/catch'd, an in-memory fallback if storage throws) */
-  const DEFAULTS = { detail: 'fine', travel: 'slow', dwell: 'normal', fade: true, glow: true, labels: true, twinkle: true, textSize: 'normal', pinch: 'atlas' };
+  const DEFAULTS = { detail: 'fine', travel: 'slow', dwell: 'normal', fade: true, glow: false, labels: true, twinkle: false, textSize: 'normal', pinch: 'atlas' }; /* crisp: no bloom, no shimmer (owner: no blur) */
   const SKEY = 'sm_atlas_settings_v1';
   function loadStore() {
     const store = Object.assign({}, DEFAULTS);
@@ -33,6 +33,7 @@ export function mount(ctx, deps) {
     } catch (e) {}
     try { const qd = new URLSearchParams(location.search).get('detail'); if (qd && ['ultra', 'fine', 'normal', 'bold'].indexOf(qd) >= 0) store.detail = qd; } catch (e) {}
     if (!coarse) store.pinch = 'atlas';
+    if (PLAIN) { store.glow = false; store.twinkle = false; } /* plain offers no knob for either, so an old saved 'on' must not bring the bloom back */
     return store;
   }
   let store = loadStore();

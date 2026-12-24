@@ -126,7 +126,7 @@ function draw() {
     else { cx.fillStyle = FC[i]; dot(p[0], p[1], 0.9 + 1.5 * Math.sqrt(TOT[i] / MAXT)); cx.fill(); }
   }
   cx.globalAlpha = 1;
-  if (!R) return;
+  if (!R) { hot(null, 0); return; }
   var L = R.placed, n = L.length, r;
   /* yours = an ice disc inside an ice ring, so it never reads as a rock/metal dot */
   cx.lineWidth = 1.5 * D; cx.strokeStyle = ICE;
@@ -134,11 +134,20 @@ function draw() {
   var lab = Math.min(n, W < 500 ? 3 : 6);
   cx.font = '500 ' + 12 * D + 'px "IBM Plex Mono", monospace'; cx.textBaseline = 'middle'; cx.lineJoin = 'round';
   for (i = 0; i < lab; i++) label(L[i], i, n, false);
-  if (HOT > -1) { var h = L.filter(function (e) { return e.i === HOT; })[0]; if (h) { p = pos(HOT); cx.strokeStyle = INK; cx.lineWidth = 1.5 * D; dot(p[0], p[1], rOf(L.indexOf(h), n) + 6.5); cx.stroke(); label(h, L.indexOf(h), n, true); } }
+  hot(L, n);
+}
+/* the tapped dot gets an ink ring and its name, so the readout above the map points somewhere */
+function hot(L, n) {
+  if (HOT < 0) return;
+  var h = L ? L.filter(function (e) { return e.i === HOT; })[0] : null, k = h ? L.indexOf(h) : 0, p = pos(HOT);
+  cx.font = '500 ' + 12 * D + 'px "IBM Plex Mono", monospace'; cx.textBaseline = 'middle'; cx.lineJoin = 'round';
+  cx.strokeStyle = INK; cx.lineWidth = 1.5 * D; dot(p[0], p[1], h ? rOf(k, n) + 6.5 : 7); cx.stroke();
+  label(h || { i: HOT, name: F.n[HOT] }, h ? k : -1, n, true);
 }
 function label(e, k, n, force) {
-  var p = pos(e.i), t = e.rank + ' ' + e.name, w = cx.measureText(t).width / D, r = rOf(k, n) + 8;
+  var p = pos(e.i), t = e.rank ? e.rank + ' ' + e.name : e.name, w = cx.measureText(t).width / D, r = k < 0 ? 10 : rOf(k, n) + 8;
   var x = p[0] + r + w > W - 4 ? p[0] - r - w : p[0] + r, y = Math.max(10, Math.min(W - 10, p[1]));
+  x = Math.max(4, Math.min(x, W - 4 - w));
   cx.lineWidth = 4 * D; cx.strokeStyle = NIGHT; cx.textAlign = 'left';
   cx.strokeText(t, x * D, y * D); cx.fillStyle = force ? INK : ICE; cx.fillText(t, x * D, y * D);
 }
@@ -147,19 +156,24 @@ function show(res, how) {
   res.placed.forEach(function (e) { e.name = F.n[e.i]; });
   R = res; HOT = -1;
   $('np').textContent = fmt(res.placed.length);
-  $('noff').textContent = res.n ? fmt(res.placed.length) + ' placed, ' + fmt(res.off.length) + ' off my map' : 'no names yet';
-  $('line').hidden = !res.n;
+  $('nn').textContent = fmt(res.n);
+  $('noff').textContent = fmt(res.off.length) + ' off it';
+  $('res').hidden = !res.n;
+  $('tk').textContent = res.placed.length ? 'each ice ring is one of yours that i play too. off my map says nothing about how far the rest sound from mine.' : 'none of yours are on my map. that says nothing about how far they sound from mine.';
   $('pl').textContent = res.placed.map(function (e) { return e.rank + ' ' + e.name; }).join(' · ') || 'none';
   $('of').textContent = res.off.join(' · ') || 'none';
   $('lists').hidden = !res.n;
-  $('copy').disabled = !res.n;
-  $('tap').textContent = res.placed.length ? 'tap an ice mark to name it.' : '';
+  $('copy').disabled = !res.n; $('copy').textContent = 'copy my placement';
+  hint();
   if (how) st(how);
   draw();
-  /* one column (phone): the map sits under the list, so bring it into view or the press shows nothing */
-  var pic = cv.parentNode.parentNode, b = pic.getBoundingClientRect(), calm = false;
+  /* the count and the map sit beside or under the list: bring them into view, or the press shows nothing */
+  var pic = $('pic'), b = pic.getBoundingClientRect(), mb = cv.getBoundingClientRect().bottom, calm = false;
   try { calm = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { /* no hint */ }
-  if (window.matchMedia && matchMedia('(max-width:900px)').matches && (b.top < 0 || b.top > innerHeight * 0.4)) pic.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
+  if (b.top < 0 || mb > innerHeight) pic.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
+}
+function hint() {
+  var e = $('tap'); e.textContent = R && R.placed.length ? 'tap an ice ring to name it.' : 'tap any dot to name it.';
 }
 function fromPaste() {
   if (!F) return;
@@ -190,7 +204,7 @@ function readFiles(files) {
 function copy() {
   if (!R || !R.n) return;
   var t = R.placed.length + ' placed, ' + R.off.length + ' off the map: ' + (R.n === 1 ? 'my top artist' : 'my top ' + R.n + ' artists') + ' on astralcrest’s sound map. ' + URL_PUB, b = $('copy');
-  var done = function () { b.textContent = 'copied'; setTimeout(function () { b.textContent = 'copy my placement'; }, 1800); };
+  var done = function () { b.textContent = 'copied'; st('copied: ' + t); };
   var old = function () { var a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); done(); } catch (e) {} a.remove(); };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, old); else old();
 }
@@ -200,11 +214,15 @@ function tap(ev) {
   var b = cv.getBoundingClientRect(), x = ev.clientX - b.left, y = ev.clientY - b.top, best = -1, bd = 1e9, mine = true, i, p, d;
   if (R) R.placed.forEach(function (e) { p = pos(e.i); d = (p[0] - x) * (p[0] - x) + (p[1] - y) * (p[1] - y); if (d < bd && d < 24 * 24) { bd = d; best = e.i; mine = false; } });
   if (best < 0) for (i = 0; i < F.n.length; i++) { p = pos(i); d = (p[0] - x) * (p[0] - x) + (p[1] - y) * (p[1] - y); if (d < bd && d < 14 * 14) { bd = d; best = i; } }
-  HOT = mine ? -1 : best;
+  HOT = best;
   var e = $('tap');
-  if (best < 0) e.textContent = R && R.placed.length ? 'tap an ice mark to name it.' : '';
-  else if (!mine) { var h = R.placed.filter(function (q) { return q.i === best; })[0]; e.textContent = h.name + ' (' + FL[best] + '): your number ' + h.rank + ', and on my map.'; }
-  else e.textContent = F.n[best] + ' (' + FL[best] + '): on my map only.';
+  if (best < 0) { hint(); draw(); return; }
+  /* name on its own line, large, in its mark's color; the space is held so the map never jumps under the finger */
+  var b0 = document.createElement('b'), s0 = document.createElement('span');
+  b0.textContent = F.n[best]; b0.style.color = mine ? FC[best] : ICE;
+  if (!mine) { var h = R.placed.filter(function (q) { return q.i === best; })[0]; s0.textContent = 'your number ' + h.rank + ', on my map too (' + FL[best] + ')'; }
+  else s0.textContent = (R ? 'on my map only' : 'one of mine') + ' (' + FL[best] + ')';
+  e.textContent = ''; e.appendChild(b0); e.appendChild(s0);
   draw();
 }
 
@@ -212,7 +230,8 @@ $('place').addEventListener('click', fromPaste);
 $('try').addEventListener('click', function () { $('names').value = EXAMPLE; fromPaste(); st('a made-up list; no real person listened to it.'); });
 $('copy').addEventListener('click', copy);
 $('file').addEventListener('change', function () { readFiles(this.files); this.value = ''; });
-cv.addEventListener('pointerdown', tap);
+/* click, not pointerdown: a finger that starts a scroll on the map must not replace the name it shows */
+cv.addEventListener('click', tap);
 var dz = $('drop');
 ['dragenter', 'dragover'].forEach(function (t) { dz.addEventListener(t, function (e) { e.preventDefault(); dz.classList.add('over'); }); });
 ['dragleave', 'drop'].forEach(function (t) { dz.addEventListener(t, function (e) { e.preventDefault(); dz.classList.remove('over'); }); });
@@ -229,7 +248,7 @@ fetch('../../front/data/field.json').then(function (r) { if (!r.ok) throw new Er
   FC = fa.map(function (k) { has[k] = 1; return FAMC[F.fam[k]] || MUTE; }); FL = fa.map(function (k) { return F.fam[k] || 'untagged'; });
   F.fam.forEach(function (nm, k) { if (!has[k]) return; var s = document.createElement('span'), i = document.createElement('i'); i.className = 'sw'; i.style.background = FAMC[nm] || MUTE; s.appendChild(i); s.appendChild(document.createTextNode(nm)); $('fams').appendChild(s); });
   $('nmine').textContent = fmt(F.n.length);
-  $('noff').textContent = 'paste your list below';
+  st('');
   $('place').disabled = false; size(); draw();
 }).catch(function () { st('the map did not load here. reload to try again.', true); });
 })();

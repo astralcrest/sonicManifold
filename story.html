@@ -3,17 +3,20 @@
 <head>
 <meta charset="utf-8">
 <script>
-/* deep-link shim: #tour=…, #atlas and #notes (the liner notes) forward into the atlas; the front's own ids stay (#tours is the
+/* deep-link shim: #tour=…, #atlas and #notes (old exhibit links) now land on the front; the front's own ids stay (#tours is the
    two small lines under the record door); everything else forwards to the lab as before (old index.html#graveyard meant the lab) */
 (function(){
 var h=location.hash;if(!h)return;
 var base=h.split('?')[0];
-if(base.slice(0,6)==='#tour='||base==='#atlas'||base==='#notes'){location.replace('exhibit.html'+h);return;}
+if(base.slice(0,6)==='#tour='||base==='#atlas'||base==='#notes'){location.replace('./');return;}
 var own={'#argument':1,'#finding':1,'#scenes':1,'#links':1,'#album':1,'#top':1,'#deeper':1,'#kills':1,'#tours':1,'#act-count':1,'#act-shape':1,'#act-met':1,'#act-body':1,'#act-record':1};
 if(!own[base])location.replace('lab.html'+h);
 })();
 </script>
 <script>document.documentElement.className="js"</script>
+<script>/* the card's 30 second preview is made by spine.js; this only remembers its element so the card can offer a stop button */
+(function(){var A=window.Audio;if(!A)return;window.__auds=[];function W(s){var e=arguments.length?new A(s):new A();window.__auds.push(e);return e}W.prototype=A.prototype;window.Audio=W})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -47,70 +50,93 @@ html{background:var(--bg);color-scheme:dark;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Instrument Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow-x:hidden}
 a{color:var(--ice)}
 canvas#field{position:fixed;inset:0;width:100%;height:100%;z-index:0;touch-action:pan-y}
-.top{position:fixed;top:0;left:0;right:0;z-index:35;display:flex;align-items:center;gap:14px;padding:10px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));font:11px/1 var(--mono);letter-spacing:.14em;text-transform:lowercase;color:var(--dim);background:linear-gradient(rgba(6,1,15,.92),rgba(6,1,15,0));pointer-events:none}
+.top{position:fixed;top:0;left:0;right:0;z-index:35;display:flex;align-items:center;gap:8px 14px;padding:10px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));font:12px/1 var(--mono);letter-spacing:.14em;text-transform:lowercase;color:var(--dim);background:#06010f;border-bottom:1px solid rgba(239,233,255,.12);pointer-events:none}
 .top>*{pointer-events:auto}
 .top .brand{color:var(--ink);text-decoration:none;font-weight:700;letter-spacing:.18em;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
-.top .brand small{font-weight:400;color:var(--dim);margin-left:.6em;letter-spacing:.1em}
+.top .brand small{font-weight:400;color:var(--dim);margin-left:.6em;letter-spacing:.1em;font-size:12px}
 .dots{display:flex;gap:4px;margin-left:auto}
-.dots a{min-height:40px;min-width:40px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:var(--dim);font-size:10px;letter-spacing:.08em}
+.dots a{min-height:40px;min-width:40px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:var(--dim);font-size:12px;letter-spacing:.08em}
 .dots a i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.5;font-style:normal}
-.dots a[aria-current]{color:var(--ink)}.dots a[aria-current] i{opacity:1;box-shadow:0 0 10px var(--ink)}
+.dots a[aria-current]{color:var(--ink)}.dots a[aria-current] i{opacity:1}
 .dots a span{display:none;margin-left:6px}
-@media (min-width:900px){.dots a span{display:inline}.dots a{padding:0 6px}}
+@media (min-width:1280px){.dots a span{display:inline}.dots a{padding:0 6px}}
+@media (max-width:1099px){.top .xw{display:none}}
+@media (max-width:1279px){.dots a{min-width:32px}}
+@media (max-width:899px){.top .brand small{display:none}}
+@media (max-width:767px){.top .dots{display:none}.top a.chip{margin-left:auto}}
+@media (max-width:379px){.top a.chip[href="#links"]{display:none}.top #b-deep{margin-left:auto}}
 .chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(6,1,15,.96);color:var(--ink);font:12px/1 var(--mono);letter-spacing:.06em;cursor:pointer;display:inline-flex;align-items:center;white-space:nowrap;text-decoration:none;backdrop-filter:none}
 .chip[aria-pressed=true]{border-color:var(--ice);color:var(--ice)}
-.chip.go{border-color:var(--mint);color:var(--mint)}
-main{position:relative;z-index:2}
+#b-play{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+#b-play:hover{background:#fff}#b-play{gap:6px}.ctl .grp{flex-direction:column!important;align-items:flex-start!important}
+main{position:relative;z-index:2;pointer-events:none}
 .act{position:relative;min-height:150vh;pointer-events:none}
 #act-count{min-height:170vh}#act-met{min-height:280vh}#act-record{min-height:120vh}
-.copy{position:sticky;top:0;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:72px max(16px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));max-width:100%;pointer-events:none;background:linear-gradient(180deg,rgba(6,1,15,0) 0,rgba(6,1,15,0) 40%,var(--bg) 50%)}
+.copy{position:sticky;top:0;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:72px max(16px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));max-width:100%;pointer-events:none;background:linear-gradient(180deg,rgba(6,1,15,0) 0,rgba(6,1,15,0) calc(var(--ct,50vh) - 28px),var(--bg) calc(var(--ct,50vh) - 6px))}
 @media (max-width:899px){html.sm-dock .copy{padding-bottom:calc(80px + env(safe-area-inset-bottom))}}
-@media (max-width:899px){#act-record .copy{padding-top:53vh;justify-content:flex-start;min-height:0;background:linear-gradient(180deg,rgba(6,1,15,0) 0,rgba(6,1,15,0) calc(53vh - 48px),var(--bg) 53vh)}}
 @media (min-width:900px){.copy{justify-content:center;width:min(44vw,640px);padding:72px 110px 72px 28px;background:linear-gradient(90deg,var(--bg) 0,var(--bg) 82%,rgba(6,1,15,0) 100%)}}
 .copy>*{pointer-events:auto}
-.copy .k{font:11px/1 var(--mono);letter-spacing:.06em;text-transform:none;color:var(--dim);margin:0 0 10px}
+.copy .need{margin:0 0 18px;font:500 15px/1.45 var(--serif);color:var(--dim);max-width:44ch}.copy .need b{color:var(--ink);font-weight:600}
+.copy .k{font:12px/1.4 var(--mono);letter-spacing:.06em;text-transform:none;color:var(--dim);margin:0 0 10px}
+.copy .k b{color:var(--ink);font-weight:500}
+.read{list-style:none;margin:14px 0 0;padding:0;font:500 15px/1.4 var(--serif);color:var(--ink);max-width:46ch}
+.read li{display:grid;grid-template-columns:20px 1fr;gap:8px;align-items:start;margin:0 0 6px}
+.read li>svg{margin-top:2px}
+.read small{display:block;font:12px/1.45 var(--mono);color:var(--dim)}
+.read small svg{vertical-align:-1px;margin-right:3px}
+.do{list-style:none;margin:10px 0 0;padding:0;font:500 15px/1.4 var(--serif);color:var(--ink);max-width:46ch}
+.do li{display:grid;grid-template-columns:24px 1fr;gap:8px;align-items:start;margin:0 0 6px}
+.do .st{width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font:600 12px/22px var(--mono);text-align:center}
+.tp{display:none}@media (hover:none){.hv{display:none}.tp{display:inline}}
+#rd .rn{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:2px;font:500 13px/1.2 var(--mono)}
+#rd .rn b{font:600 26px/1 var(--serif);margin-right:4px}#rd .rn small{align-self:flex-end;color:var(--dim);font-size:12px}
+.now{margin:12px 0 0;padding:0 0 0 10px;border-left:2px solid var(--ink);font:500 15px/1.4 var(--serif);color:var(--ink);max-width:46ch}
+.nx{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 0}
+.nx a{min-height:40px;display:inline-flex;align-items:center;padding:0 4px;color:var(--ink);font:12px/1 var(--mono);letter-spacing:.04em;text-decoration:none}
+.nx a:hover{text-decoration:underline;text-underline-offset:4px}
 .copy h2,.copy h1{margin:0;font:500 clamp(26px,3.3vw,50px)/1.06 var(--serif);letter-spacing:-.012em;color:var(--ink)}
-.copy h1 b,.copy h2 b{font-style:normal;font-weight:600}.t{color:var(--mint)}.s{color:var(--amber)}.v{color:var(--violet)}.dimw{color:var(--dim);font-size:.6em}
-.copy .so{margin:12px 0 0;font:500 clamp(16px,1.5vw,20px)/1.35 var(--serif);color:var(--ink);max-width:44ch}
-.copy .so .gl{vertical-align:-1px;margin-right:3px}.copy .sub{margin:8px 0 0;color:var(--dim);font-size:clamp(12px,1.1vw,14px);line-height:1.5;max-width:60ch}
+.copy h1 b,.copy h2 b{font-style:normal;font-weight:600}.t{color:var(--mint)}.s{color:var(--amber)}.v{color:var(--violet)}.dimw{color:var(--dim);font-size:max(12px,.6em)}
 .copy .num{display:none;margin:10px 0 0;font:12px/1.6 var(--mono);color:var(--ice);max-width:70ch}
 .copy .num .kill{color:var(--rose)}.copy .num .null{color:var(--ice)}
 html.deep .copy .num{display:block}
-.bar{display:flex;gap:8px;margin:16px 0 0;flex-wrap:wrap;align-items:center}
-#strict-note,#tally{font:11px/1.6 var(--mono);color:var(--dim);margin:8px 0 0;max-width:60ch}
-#tally b{color:var(--ink);font-weight:500}#tally .t{color:var(--mint)}#tally .s{color:var(--amber)}#tally .v{color:var(--violet)}
+.bar{display:flex;gap:8px;margin:10px 0 0;flex-wrap:wrap;align-items:center}
+#strict-note{font:500 15px/1.4 var(--serif);color:var(--mint);margin:8px 0 0;max-width:46ch}#strict-note:empty{display:none}
+#tally{font:500 14px/1.5 var(--serif);color:var(--dim);margin:12px 0 0;max-width:46ch}
+#tally b{color:var(--ink);font:600 20px/1 var(--serif)}#tally .t b{color:var(--mint)}#tally .s b{color:var(--amber)}#tally .v b{color:var(--violet)}
 #when{position:fixed;right:max(16px,env(safe-area-inset-right));top:58px;z-index:4;pointer-events:none;text-align:right;font:300 clamp(30px,6vw,84px)/1 var(--serif);color:var(--ink);letter-spacing:-.02em;opacity:0;transition:opacity .4s}
-#when small{display:block;font:11px/1.6 var(--mono);letter-spacing:.06em;text-transform:none;color:var(--dim)}
+#when small{display:block;font:12px/1.6 var(--mono);letter-spacing:.06em;text-transform:none;color:var(--dim)}
 html.in-met #when{opacity:1}
 #key{display:none;gap:6px;flex-wrap:wrap;margin:10px 0 0;max-width:720px}
 #key.on{display:flex}
-#key button{min-height:34px;padding:0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(10,4,24,.72);color:var(--ink);font:11px/1 var(--mono);display:inline-flex;align-items:center;gap:7px;cursor:pointer}
-#key button i{width:8px;height:8px;border-radius:50%;background:var(--k);box-shadow:0 0 8px var(--k)}
+#key button{min-height:34px;padding:0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(10,4,24,.72);color:var(--ink);font:12px/1 var(--mono);display:inline-flex;align-items:center;gap:7px;cursor:pointer}
+#key button i{width:8px;height:8px;border-radius:50%;background:var(--k)}
 #key button[aria-pressed=true]{border-color:var(--k);box-shadow:0 0 0 1px var(--k) inset}
 #key.dim button:not([aria-pressed=true]){opacity:.45}
-#tip{position:fixed;z-index:6;pointer-events:none;display:none;padding:8px 10px;border-radius:10px;background:rgba(12,5,30,.92);border:1px solid rgba(255,255,255,.12);font:11px/1.5 var(--mono);color:var(--dim);white-space:nowrap}
-#tip b{color:var(--ink);font-weight:500}#tip.on{display:block}
-#scard{position:fixed;z-index:12;max-width:min(380px,calc(100vw - 32px));padding:14px 40px 14px 16px;border-radius:14px;background:rgba(12,5,30,.94);border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 60px rgba(0,0,0,.6);backdrop-filter:none;display:none}
+#scard{position:fixed;z-index:12;max-width:min(380px,calc(100vw - 32px));padding:14px 40px 14px 16px;border-radius:14px;background:#0c051e;border:1px solid var(--hair);display:none}
 #scard.on{display:block}
 #scard h2{margin:0;font:600 clamp(19px,2.8vw,26px)/1.1 var(--serif)}
-#scard .m{font:11px/1.5 var(--mono);color:var(--dim);margin:4px 0 6px}
-#scard .q{font:500 17px/1.3 var(--serif);margin:0 0 6px}#scard .q b{font-style:normal;font-weight:600;color:var(--mint)}
-#scard .t{font:11px/1.5 var(--mono);letter-spacing:.06em;text-transform:none;margin:4px 0 8px}
+#scard .m{font:12px/1.5 var(--mono);color:var(--dim);margin:4px 0 6px}
+#scard .q{font:500 18px/1.3 var(--serif);margin:0 0 6px}#scard .q b{font-style:normal;font-weight:600;color:var(--mint)}
+#scard .t{font:600 22px/1.15 var(--serif);text-transform:none;margin:6px 0 8px}
 #scard .t.null,#scard .t.descriptive{color:var(--ice)}#scard .t.killed,#scard .t.reversed{color:var(--rose)}
-#scard ul{margin:0;padding:0 0 0 14px;font:11px/1.55 var(--mono);color:var(--dim)}
+#scard ul{margin:0;padding:0 0 0 14px;font:12px/1.55 var(--mono);color:var(--dim)}
 #scard .arm{display:flex;height:6px;border-radius:3px;overflow:hidden;margin:6px 0 4px}#scard .arm i{display:block;height:100%}
-#scard .leg{font:10px/1.4 var(--mono);color:var(--dim)}
-#scard .pv{margin-top:10px;display:flex;align-items:center;gap:10px;font:11px/1.3 var(--mono);color:var(--dim)}
+#scard .leg{font:12px/1.4 var(--mono);color:var(--dim)}
+#scard .pv{margin-top:10px;display:flex;align-items:center;gap:10px;font:12px/1.3 var(--mono);color:var(--dim)}
 #scard .pv img{width:40px;height:40px;border-radius:6px;object-fit:cover;background:#1a1030}#scard .pv a{color:var(--ice);text-decoration:none}#scard .pv b{color:var(--ink);font-weight:500;display:block}
 #scard .x,#deep .x{position:absolute;top:8px;right:8px;min-height:36px;min-width:36px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:transparent;color:var(--ink);cursor:pointer;font-size:16px}
 #curve{position:fixed;inset:0;z-index:3;display:none;pointer-events:none;background:rgba(6,1,15,.78)}
 #curve.on{display:block}
 #curve svg{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:min(92vw,900px);height:min(56vh,520px);overflow:visible}
-#curve text{font:11px var(--mono);fill:var(--dim)}
+#curve text{font:12px var(--mono);fill:var(--dim)}
 #curve .big{font:500 clamp(14px,2vw,24px) var(--serif);fill:var(--ink)}
-#deep{position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);z-index:30;background:rgba(8,2,20,.97);border-left:1px solid rgba(255,255,255,.1);padding:56px 22px 24px;overflow:auto;transform:translateX(100%);transition:transform .35s ease}
-#deep.on{transform:none}#deep .x{position:sticky;top:0;float:right;margin:-4px -4px 0 0}
-#deep h3{font:11px/1 var(--mono);letter-spacing:.06em;text-transform:none;color:var(--dim);margin:22px 0 8px}
+#curve.ph .big{font-size:15px}#curve.ph .lg{font:600 18px var(--serif)}
+@media (min-width:900px){#curve{left:calc(min(44vw,640px) + 16px)}#curve svg{width:min(92%,900px)}}
+html.curve-on #when{opacity:0}
+#deep{display:none;position:absolute;top:0;left:0;right:0;min-height:100vh;z-index:30;background:#08021a;padding:84px max(22px,calc((100% - 700px)/2)) 110px}
+#deep.on{display:block}#deep .x{position:sticky;top:70px;float:right;margin:-4px -4px 0 0;background:#08021a}
+html.deepopen main,html.deepopen .last,html.deepopen .foot,html.deepopen #when,html.deepopen #curve,html.deepopen canvas#field{display:none}
+#deep h3{font:12px/1 var(--mono);letter-spacing:.06em;text-transform:none;color:var(--dim);margin:22px 0 8px}
 #deep h4{font:500 22px/1.1 var(--serif);margin:34px 0 4px;color:var(--ink)}
 #deep p{margin:0 0 10px;font-size:14px}
 #deep .lv{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
@@ -118,7 +144,7 @@ html.in-met #when{opacity:1}
 #deep .lv button[aria-pressed=true]{border-color:var(--ice);color:var(--ice)}
 #deep .d{display:none}#deep[data-lv="1"] .d1,#deep[data-lv="2"] .d1,#deep[data-lv="2"] .d2,#deep[data-lv="3"] .d1,#deep[data-lv="3"] .d2,#deep[data-lv="3"] .d3{display:block}
 #deep .num{font:600 30px/1 var(--serif);color:var(--ice)}#deep .num small{font:12px/1 var(--mono);color:var(--dim);margin-left:6px}
-#deep .kill{color:var(--rose)}#deep .null{color:var(--ice)}#deep .mono{color:var(--dim);font:11px/1.5 var(--mono)}
+#deep .kill{color:var(--rose)}#deep .null{color:var(--ice)}#deep .mono{color:var(--dim);font:12px/1.5 var(--mono)}
 .last{position:relative;z-index:2;background:linear-gradient(rgba(6,1,15,0),rgba(6,1,15,.96) 18%);padding:40px max(16px,env(safe-area-inset-right)) 24px max(16px,env(safe-area-inset-left))}
 .wrap{max-width:1100px;margin:0 auto}
 .doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;list-style:none;padding:0;margin:0}
@@ -126,18 +152,73 @@ html.in-met #when{opacity:1}
 .door:hover,.door:focus-visible{border-color:var(--hair)}
 .door b{display:block;font:500 22px/1.1 var(--serif);margin-bottom:6px}.door span{color:var(--dim);font-size:13px}
 .door.big{border-color:var(--mint);grid-column:1 / -1}.door.big b{font-size:30px;color:var(--mint)}
-#album{margin-top:28px}
+#album{margin:0 0 36px}
 #album h2{font:500 26px/1.1 var(--serif);margin:0 0 8px}
-#album p{color:var(--dim);max-width:62ch;margin:0 0 12px;font-size:14px}
-#b-play{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:13px/1 var(--mono);letter-spacing:.06em;cursor:pointer}
-.honest{color:var(--dim);font-size:12px;margin:14px 0 0;max-width:70ch;font-family:var(--mono);line-height:1.6}
+#album p{color:var(--dim);max-width:62ch;margin:0;font-size:15px}#album p b{color:var(--ink);font-weight:600}
+#album .hasd{display:none}html.sm-dock #album .hasd{display:inline}html.sm-dock #album .nod{display:none}
+.honest{color:var(--dim);font-size:12px;margin:24px 0 0;max-width:70ch;font-family:var(--mono);line-height:1.6}
 .foot{position:relative;z-index:2;background:var(--bg)}
 .fnote{color:var(--dim);font:12px/1.6 var(--mono);margin:0;padding:12px max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
 .fnote a{color:var(--dim)}
-@media (max-width:640px){.top{background:#06010f}.top .dots{display:none}.top a.chip{margin-left:auto}.copy .sub{display:none}#tally{display:none}html.deep #tally{display:block}.top{gap:8px;font-size:10px}.top .brand small{display:none}.chip{padding:0 11px;font-size:11px}.bar{gap:6px}#when{top:70px;left:16px;right:auto;text-align:left;font-size:28px}#deep{padding-top:52px}.dots a{min-width:30px}.dots{gap:0}.top .brand{letter-spacing:.08em}#b-deep .xw{display:none}}
-@media (prefers-reduced-motion:reduce){#deep,#when{transition:none}}
+@media (max-width:640px){.top{background:#06010f}.top .dots{display:none}.top a.chip{margin-left:auto}.top{gap:6px;font-size:12px}.top .brand{letter-spacing:.12em}.top .brand small{display:none}.chip{padding:0 9px;font-size:12px}.bar{gap:6px}#when{top:70px;left:16px;right:auto;text-align:left;font-size:28px}#deep{padding-top:76px}.dots a{min-width:30px}.dots{gap:0}.top .brand{letter-spacing:.08em}.top .xw{display:none}.read small.ph{display:none}.copy .need{margin-bottom:12px}.do .chip{letter-spacing:0;padding:0 10px}.do .bar{margin-top:6px}.read,.do{font-size:14px}.read li,.do li{margin-bottom:4px}}
+@media (prefers-reduced-motion:reduce){#when{transition:none}}
+.copy .ask{margin:0 0 8px;font:600 clamp(26px,2.7vw,38px)/1.05 var(--serif);letter-spacing:-.015em;color:var(--ink);max-width:24ch}
+.copy .ask+h1,.copy .ask+h2{font:500 clamp(18px,1.6vw,24px)/1.22 var(--serif);letter-spacing:0;color:var(--ink);max-width:40ch}
+.copy .k{margin:0 0 6px}
+.take{margin:12px 0 0;padding:9px 12px;border-radius:10px;border:1px solid var(--hair);background:rgba(239,233,255,.06);font:600 16px/1.3 var(--serif);color:var(--ink);max-width:46ch}
+.take i{display:inline;font:500 12px/1.3 var(--mono);font-style:normal;letter-spacing:.06em;color:var(--mint);margin:0 8px 0 0}
+.do .chip[aria-pressed=true]::before,.seg .chip[aria-pressed=true]::before{content:"\2713";margin-right:6px}
+.opts,.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;margin:8px 0 0}
+.opt{display:flex;flex-direction:column;gap:5px;align-items:flex-start;max-width:230px}
+.do.one li{display:block}.do.one .st{display:none}.ctl{flex-direction:column;gap:6px}.grp{display:flex;flex-direction:column;align-items:flex-start;gap:4px}.ctl{gap:12px}.ctl .cap{max-width:46ch;margin:-6px 0 0}.ctl .sep{border-top:1px solid var(--faint);padding-top:10px;width:100%;max-width:46ch}
+.cap,.gl{font:12px/1.4 var(--mono);color:var(--dim);letter-spacing:.02em}
+.gl{letter-spacing:.06em}
+.seg{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--hair);border-radius:999px;background:rgba(6,1,15,.96)}
+.seg .chip{min-height:34px;border:0;background:transparent;color:var(--dim);padding:0 12px}
+.seg .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.stk{display:inline-grid;vertical-align:top}.stk>*{grid-area:1/1;visibility:hidden}
+html:not(.m-arm) .stk>.pf,html.m-arm .stk>.pa{visibility:visible}
+#legend{margin:10px 0 0;max-width:46ch}
+#legend .lt{margin:0 0 6px;font:12px/1.4 var(--mono);color:var(--dim)}#legend .lt b{color:var(--ink);font-weight:500}
+#legend #key{display:flex;margin:0;gap:0 2px;max-width:none}
+.read.rs small{display:none}
+#legend #key button{min-height:28px;padding:0 8px;border-color:transparent;background:none;font:500 13px/1 var(--serif)}
+#legend #key button[aria-pressed=true]{border-color:var(--k)}
+#armkey{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+#armkey li{display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:0 10px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(10,4,24,.72);font:12px/1 var(--mono)}
+#armkey svg{flex:none}
+#scard .pv{flex-wrap:wrap}
+#scard .pv>div{flex:1;min-width:0}
+#scard .pvb{margin:0;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--hair);background:transparent;color:var(--ink);font:12px/1 var(--mono);cursor:pointer;display:inline-flex;align-items:center}
+#scard .pvr{flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+#scard .pvr a{min-height:40px;padding:0 6px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+#orig{display:none}
+@media (max-width:640px){#scard:has(.pv){padding:10px 40px 10px 14px}#scard:has(.pv) h2{font-size:19px}#scard:has(.pv) .m{margin:2px 0 4px}#scard .pv{margin-top:6px;gap:6px 10px}.copy .need{font-size:12px;line-height:1.35;margin-bottom:8px}.kx{display:none}#legend .lt{display:none}#legend{margin-top:6px}#legend #key button{min-height:26px;padding:0 5px;font-size:12px}.read.rs li+li{display:none}.seg .chip{min-height:30px;padding:0 10px}.copy{padding-bottom:calc(14px + env(safe-area-inset-bottom))}.nx{margin-top:8px}.read{margin-top:8px}.ctl{gap:8px;margin-top:4px}.grp{flex-direction:row;align-items:center;gap:8px;max-width:none}.grp .gl{min-width:66px}.opts{gap:6px 10px}.opt{max-width:none}.copy .ask{font-size:26px;margin-bottom:6px}.copy .ask+h1,.copy .ask+h2{font-size:17px}.take{font-size:15px;margin-top:8px;padding:7px 10px}.cap,.gl,#legend .lt{font-size:12px}}
+@media (max-width:640px){#scard{left:12px!important;right:12px;top:auto!important;bottom:calc(12px + env(safe-area-inset-bottom));max-width:none}html.sm-dock #scard{bottom:calc(84px + env(safe-area-inset-bottom))}#act-shape .copy .ask+h2{font-size:15px;line-height:1.2;margin-bottom:4px}#act-shape #legend{margin-top:2px}#act-shape .read.rs{margin-top:4px}#act-shape .read.rs li{font-size:12px;line-height:1.3}#act-shape .take{margin-top:6px;font-size:14px;line-height:1.3;padding:6px 10px}#act-shape .now{margin:4px 0 0;font-size:12px;line-height:1.35}#act-shape .ctl{gap:4px}#act-shape .nx{margin-top:4px}}
+@media (min-width:900px) and (max-height:780px){.copy{padding-top:66px;padding-bottom:14px;padding-right:56px}.copy .k{margin:0 0 3px}.copy .need{margin-bottom:8px}.copy .ask{font-size:24px;margin-bottom:4px;max-width:none}.copy .ask+h1,.copy .ask+h2{font-size:16px;max-width:none}#legend{margin-top:6px}#legend .lt{margin:0 0 2px}#legend #key button{min-height:26px;padding:0 6px}.read{margin-top:8px}.read li{margin-bottom:3px;font-size:14px}.read small{font-size:12px}.do{margin-top:6px}.seg .chip{min-height:30px}.ctl{gap:4px}.opts{gap:6px 14px}.now{margin-top:8px;font-size:14px;max-width:none}.take{margin-top:8px;padding:6px 10px;font-size:15px;max-width:none}.nx{margin-top:2px}.nx .chip,.nx a{min-height:36px}.bar{margin-top:6px}}
+.seg .chip{min-height:40px}#scard .pvb,#scard .x,#deep .x,#deep .lv button{min-height:40px}#deep .x{min-width:40px}
+#legend #key button{position:relative;min-height:40px!important;padding:0 10px!important}
+.fnote a,#deep p a{display:inline-block;padding:12px 0;margin:-12px 0}
+@media (min-width:900px) and (max-height:780px){.seg .chip{min-height:36px}}
+@media (pointer:coarse),(max-width:700px){.seg .chip,#s-years,#scard .pvb,#deep .lv button,.nx .chip,.nx a{min-height:44px}#scard .x,#deep .x{min-height:44px;min-width:44px}#scard .pvr a{min-height:44px}.ctl{gap:2px}}
+/* hard pass 12-23: one obvious sound button, a compact control block, text sits in its own room */
+.bigsnd{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:52px;margin:0 0 22px;padding:0 24px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font:600 18px/1 var(--serif);cursor:pointer}
+.bigsnd:hover{background:#fff}.bigsnd[aria-pressed=true]{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--hair)}
+.ctl{flex-direction:column;gap:8px!important;margin:4px 0 0}
+.ctl .grp{flex-direction:row!important;align-items:center!important;gap:10px;max-width:none}
+.ctl .gl{min-width:64px;font-size:12px;color:var(--dim)}
+#legend #key button{min-height:32px!important;padding:0 8px!important}
+.last{background:var(--bg);margin-top:0;padding-top:64px}
+@media (max-width:640px){.bigsnd{min-height:48px;font-size:16px;margin:0 0 12px;padding:0 20px}#act-shape .k{display:none}#legend #key button{min-height:30px!important;padding:0 6px!important}#act-shape .seg .chip,#act-shape #s-years{min-height:38px}.ctl{gap:6px!important}}
+@media (pointer:coarse){#legend #key button::after{content:"";position:absolute;left:0;right:0;top:-5px;bottom:-5px}.top .dots a{min-width:40px}}
+/* phone: the shape's words take less room so the map above them gets more; a key chip keeps a 40 px touch area */
+@media (max-width:640px){#legend #key{gap:0}#legend #key button{min-height:28px!important;padding:0 4px!important}#legend #key button::after{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-6px}#act-shape .read.rs{margin-top:2px}#act-shape .take{margin-top:4px;padding:5px 9px}#act-shape .ctl .grp .gl{min-width:58px}#act-shape .seg{padding:1px}#act-shape .seg .chip,#act-shape #s-years{min-height:40px}}
+/* phone: the shape's takeaway and its two doors follow the act instead of riding with the controls, so the map gets the room above them */
+.copy-after{display:none}.cwrap{position:relative;min-height:150vh}
+@media (max-width:640px){.copy-after{display:block;position:relative;z-index:2;background:var(--bg);padding:4px max(16px,env(safe-area-inset-right)) 24px max(16px,env(safe-area-inset-left))}.copy-after .take{margin-top:0}html.sm-dock .copy-after{margin-top:-66px}html.curve-on #act-met .read,html.curve-on #act-met .do li:not(:last-child),html.curve-on #act-met #tally,html.curve-on #act-met .take{display:none}#act-shape .now{margin:4px 0 0}}
+
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="front/shared.css?v=45">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="front/shared.css?v=46">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 </head>
 <body>
@@ -145,81 +226,132 @@ html.in-met #when{opacity:1}
 <header class="top" id="top">
   <a class="brand" href="./">sonic manifold <small>by astralcrest</small></a>
   <nav class="dots" aria-label="the five acts"><a href="#act-count" aria-label="the count"><i></i><span>the count</span></a><a href="#act-shape" aria-label="the shape"><i></i><span>the shape</span></a><a href="#act-met" aria-label="who introduced us"><i></i><span>who introduced us</span></a><a href="#act-body" aria-label="the body"><i></i><span>the body</span></a><a href="#act-record" aria-label="the record"><i></i><span>the record</span></a></nav>
-  <a class="chip" href="#links">the other rooms</a>
+  <a class="chip" href="#links"><span class="xw">the other&nbsp;</span>rooms</a>
   <button type="button" class="chip" id="b-deep" aria-pressed="false">deep<span class="xw">&nbsp;science</span></button>
+  <button type="button" class="chip" id="b-play"><span aria-hidden="true">&#9654;&#xFE0E;</span> sound on</button>
 </header>
 <div id="when" aria-live="off"><small>we met in</small><span id="ym">september 2019</span></div>
-<div id="tip"></div>
 <div id="curve" aria-hidden="true"><svg id="svg" viewBox="0 0 900 520" preserveAspectRatio="xMidYMid meet"></svg></div>
 <aside id="scard" role="dialog" aria-live="polite"></aside>
 <main id="argument">
 <section class="act" id="act-count" aria-labelledby="hl">
   <div class="copy">
-    <p class="k">the count · one listener's log · 97,427 plays · 2019 to 2026</p>
+    <p class="need"><b>my Spotify log, in five pictures.</b> scroll to move through them.</p>
+    <button type="button" id="b-snd" class="bigsnd" aria-pressed="false"><span aria-hidden="true">&#9654;&#xFE0E;</span> play my album while you scroll</button>
+    <p class="k"><b>1 of 5</b> · the count<span class="kx"> · 97,427 plays · 2019 to 2026</span></p>
+    <p class="ask">who chose my music, me or the app?</p>
     <h1 id="hl">i pressed play on <b class="t">19</b> of every 100. shuffle picked <b class="s">17</b>. auto-play served <b class="v">64</b>.</h1>
-    <p class="so"><span id="so-per">each shape is about a dozen plays.</span> <svg class="gl" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M6 .5 7.6 4.4 11.5 6 7.6 7.6 6 11.5 4.4 7.6 .5 6 4.4 4.4z" fill="#21f6bc"/></svg> = my press. <svg class="gl" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4.6" fill="none" stroke="#8b6fd6" stroke-width="2"/></svg> = auto-play. <svg class="gl" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M6 .8 10.6 6 6 11.2 1.4 6z" fill="#f5a623"/></svg> = shuffle.</p>
-    <p class="sub">hover a month. the clock turns the same plays by hour of day. the strictest count keeps only the play button, the track row and the remote.</p>
+    <ul class="read" aria-label="how to read the picture">
+      <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M6 1.5 7.3 4.7 10.5 6 7.3 7.3 6 10.5 4.7 7.3 1.5 6 4.7 4.7z" fill="#21f6bc"/><circle cx="14.5" cy="6.5" r="3.2" fill="none" stroke="#8b6fd6" stroke-width="1.6"/><path d="M10 11.5 13.2 15 10 18.5 6.8 15z" fill="#f5a623"/></svg><span><span id="so-per">one mark = about a dozen plays</span><small><span class="t"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M6 .5 7.6 4.4 11.5 6 7.6 7.6 6 11.5 4.4 7.6 .5 6 4.4 4.4z" fill="#21f6bc"/></svg>my press</span> · <span class="v"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><circle cx="6" cy="6" r="4.6" fill="none" stroke="#8b6fd6" stroke-width="2"/></svg>auto-play</span> · <span class="s"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M6 .8 10.6 6 6 11.2 1.4 6z" fill="#f5a623"/></svg>shuffle</span></small></span></li>
+      <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M2 18H18M2 18V2" stroke="#9a90b8" stroke-width="1.4" fill="none"/><path d="M5 15V10M8 15V6M11 15V8M14 15V4M17 15V8" stroke="#efe9ff" stroke-width="2"/></svg><span id="rd-axis">left to right = 2019 to 2026<small class="ph">a column per month. taller = more plays.</small></span></li>
+    </ul>
+    <ol class="do">
+      <li><span class="st">1</span><span id="rd"><span class="hv">hover a month. click to keep it.</span><span class="tp">tap a month to read it.</span></span></li>
+      <li><span class="st">2</span><span>press either to change what you see.<span class="opts"><span class="opt"><button type="button" class="chip" id="b-clock" aria-pressed="false">show by hour of day</button><span class="cap">the same plays, on a 24 hour clock.</span></span><span class="opt"><button type="button" class="chip" id="b-strict" aria-pressed="false">strictest count: 11.5</button><span class="cap">counts only the play button, a track row or a remote as mine.</span></span></span></span></li>
+    </ol>
     <p id="strict-note"></p>
-    <p class="num">by the strictest count 11.5 of 100: 7.5 of the 19 were my back and skip presses. october 2023: Spotify changed how it records a start, so the bands before and after that line are not the same instrument.</p>
-    <div class="bar"><button type="button" class="chip" id="b-sound" style="min-height:44px;min-width:44px" aria-pressed="false">sound off, tap to hear</button><button type="button" class="chip" id="b-strict" aria-pressed="false">strictest count: 11.5</button><button type="button" class="chip" id="b-clock" aria-pressed="false">the clock</button><button type="button" class="chip b-deeper" data-act="count">more on this</button></div>
+    <p class="num">by the strictest count 11.5 of 100: 7.6 of the 19 were my back-button and skip presses. october 2023: Spotify changed how it records a start, so the bands before and after that line are not the same instrument.</p>
+    <p class="nx"><button type="button" class="chip b-deeper" data-act="count">more on this</button><a href="#act-shape">&darr; next: the shape</a></p>
   </div>
 </section>
 <section class="act" id="act-shape" aria-labelledby="h-shape">
   <div class="copy">
-    <p class="k">the shape · the same plays, gathered into 1,986 artists</p>
+    <p class="k"><b>2 of 5</b> · the shape<span class="kx"> · 1,986 artists</span></p>
+    <p class="ask">is my taste a shape, and who put me in it?</p>
     <h2 id="h-shape">my taste has a shape. who pressed play is spread all over it.</h2>
-    <p class="so">artists placed by the evenings they shared, one color per family. tap who pressed play to see whose finger.</p>
-    <p class="sub">drag to turn the sky. tap a shape and it sings. the families light one constellation at a time.</p>
+    <div id="legend">
+      <p class="lt"><b>the key.</b> <span class="stk"><span class="pf">tap a family to light only that one.</span><span class="pa">who pressed play first.</span></span></p>
+      <div class="stk">
+        <div class="pf" id="pane-fam"><div id="key" role="group" aria-label="genre families, tap one to light it"></div></div>
+        <ul class="pa" id="armkey" aria-label="who pressed play first"><li><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M6 .5 7.6 4.4 11.5 6 7.6 7.6 6 11.5 4.4 7.6 .5 6 4.4 4.4z" fill="#21f6bc"/></svg><span class="t">my press</span></li><li><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4.6" fill="none" stroke="#8b6fd6" stroke-width="2"/></svg><span class="v">auto-play</span></li><li><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M6 .8 10.6 6 6 11.2 1.4 6z" fill="#f5a623"/></svg><span class="s">shuffle</span></li></ul>
+      </div>
+    </div>
+    <ul class="read rs" aria-label="how to read the picture">
+      <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="#efe9ff"/></svg><span>a shape = one artist (bigger = more plays). tap one: its name, and 30 seconds of it.<span class="hv"> drag to turn.</span></span></li>
+      <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="6.5" cy="11.5" r="4" fill="#efe9ff"/><circle cx="14" cy="8" r="4" fill="none" stroke="#efe9ff" stroke-width="1.6"/></svg><span id="rd-pos">close = we shared evenings<small class="ph">played in the same sittings. far apart means little.</small></span></li>
+    </ul>
+    <ol class="do one">
+      <li><span>
+        <span class="ctl">
+          <span class="grp"><span class="gl" id="gl-c">color by</span><span class="seg" role="group" aria-labelledby="gl-c"><button type="button" class="chip" data-g="c" data-v="fam" aria-pressed="true">genre family</button><button type="button" class="chip" data-g="c" data-v="arm" aria-pressed="false">who pressed play</button></span></span>
+          <span class="grp"><span class="gl" id="gl-p">place by</span><span class="seg" role="group" aria-labelledby="gl-p"><button type="button" class="chip" data-g="p" data-v="ev" aria-pressed="true">shared evenings</button><button type="button" class="chip" data-g="p" data-v="snd" aria-pressed="false">sound</button></span></span>
+          <span class="grp"><span class="gl">or</span><button type="button" class="chip" id="s-years" aria-pressed="false">watch the map grow</button></span>
+        </span>
+      </span></li>
+    </ol>
+    <div id="orig" aria-hidden="true"><button type="button" id="b-mode" aria-pressed="false" tabindex="-1">color by who pressed play</button><button type="button" id="b-sky" aria-pressed="false" tabindex="-1">place by sound</button><button type="button" id="b-years" aria-pressed="false" tabindex="-1">watch the map grow</button><button type="button" id="b-key" aria-pressed="false" tabindex="-1">light one family</button></div>
+    <p class="now" id="now-shape" aria-live="polite">a thin line joins near neighbors in one family.</p>
+    <p class="take"><i>takeaway:</i>ambient/lofi reaches me through auto-play (the firm finding), and hip-hop/r&amp;b i reach for (the less firm).</p>
     <p class="num">ambient/lofi reaches me through auto-play: 0.71 [0.63, 0.79] under the strictest count of my presses, on the completed family map. hip-hop/r&amp;b i reach for: 1.24 [1.19, 1.29] over the baseline per play, at baseline per unique track, the less firm of the two. when i pick the next song i cross families slightly more often: 69.9 vs 66.3 of 100, a direction, not a size.</p>
-    <div class="bar"><button type="button" class="chip" id="b-mode" aria-pressed="false">who pressed play</button><button type="button" class="chip" id="b-key" aria-pressed="false">families</button><button type="button" class="chip" id="b-sky" aria-pressed="false">what sounds alike</button><button type="button" class="chip" id="b-years" aria-pressed="false">as it grew</button><button type="button" class="chip b-deeper" data-act="shape">more on this</button></div>
-    <div id="key" role="group" aria-label="genre families"></div>
+    <p class="nx"><button type="button" class="chip b-deeper" data-act="shape">more on this</button><a href="#act-met">&darr; next: who introduced us</a></p>
   </div>
 </section>
 <section class="act" id="act-met" aria-labelledby="h-met">
   <div class="copy">
-    <p class="k">who introduced us · scroll, and the years pass</p>
+    <p class="k"><b>3 of 5</b> · who introduced us<span class="kx"> · scroll, and the years pass</span></p>
+    <p class="ask">who put me onto the artists i kept?</p>
     <h2 id="h-met">the ones i went looking for stayed.</h2>
-    <p class="so">each shape is an artist appearing the month we met, lit by whoever pressed play first. ash when the last play passes.</p>
-    <p id="tally"></p>
+    <ul class="read" aria-label="how to read the picture">
+      <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="6" cy="7" r="3.6" fill="#21f6bc"/><circle cx="14" cy="7" r="3.6" fill="#8b6fd6"/><circle cx="10" cy="14.5" r="3.6" fill="#f5a623"/></svg><span>a shape = an artist, lit the month we met<small>color = who pressed play first: <span class="t">my press</span> · <span class="v">auto-play</span> · <span class="s">shuffle</span></small></span></li>
+      <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="#463c60"/></svg><span>gray = gone<small class="ph">its last play has passed.</small></span></li>
+    </ul>
+    <ol class="do">
+      <li><span class="st">1</span><span>scroll. the month shows in the corner.</span></li>
+      <li><span class="st">2</span><span>tap a shape: when we met, and who started it.</span></li>
+      <li><span class="st">3</span><span>press <button type="button" class="chip" id="b-curve" aria-pressed="false">who stayed a year</button><span class="cap" style="display:block;margin-top:5px">draws how many of each kind were still with me at one year.</span></span></li>
+    </ol>
+    <p id="tally" aria-live="off"></p>
+    <p class="take"><i>takeaway:</i>how a song first reached me is part of whether it stayed.</p>
     <p class="num" id="n-met"></p>
-    <div class="bar"><button type="button" class="chip" id="b-curve" aria-pressed="false">the curve</button><button type="button" class="chip b-deeper" data-act="met">more on this</button></div>
+    <p class="nx"><button type="button" class="chip b-deeper" data-act="met">more on this</button><a href="#act-body">&darr; next: the body</a></p>
   </div>
 </section>
 <section class="act" id="act-body" aria-labelledby="h-body">
   <div class="copy">
-    <p class="k">the body · seven pre-declared tests · the music, the watch, the ring</p>
-    <h2 id="h-body">i looked seven ways for my body answering the music. i found nothing i could keep.</h2>
-    <p class="so">the quiet lines are nulls inside the smallest effect each test could have seen. the rose lines died. the crosses are claims that died before them.</p>
-    <p class="sub">tap a trace or a cross. the album's own pulse moves the lines that were allowed to move; it never moves the nulls.</p>
+    <p class="k"><b>4 of 5</b> · the body<span class="kx"> · seven pre-declared tests</span></p>
+    <p class="ask">did my body answer the music?</p>
+    <h2 id="h-body">i ran seven pre-declared tests for my body answering the music. i found nothing.</h2>
+    <ul class="read" aria-label="how to read the picture">
+      <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><rect x="1" y="6.5" width="18" height="7" fill="rgba(159,216,255,.2)"/><path d="M1 10.5Q4 9 6.5 10.5T11 10T15 10.5T19 10" stroke="#bcd3ff" stroke-width="1.6" fill="none"/></svg><span>quiet line = a null<small class="ph">no effect, inside the smallest one each test could have seen.</small></span></li>
+      <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M1 12H7L9 3L11 17L13 12H19" stroke="#ff5c7a" stroke-width="1.6" fill="none"/></svg><span>rose line = a test that died</span></li>
+      <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 5 15 15M15 5 5 15" stroke="#ff5c7a" stroke-width="2"/></svg><span>cross = a claim that died before them</span></li>
+      <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M1 12H6L8 6L10 15L12 12H19" stroke="#bcd3ff" stroke-width="1.6" fill="none"/></svg><span>my soundtrack's pulse moves only the lines allowed to move<small class="ph">it never moves the nulls.</small></span></li>
+    </ul>
+    <ol class="do">
+      <li><span class="st">1</span><span>tap a line or a cross: its question and its verdict.</span></li>
+    </ol>
     <p class="num" id="n-body"></p>
-    <div class="bar"><button type="button" class="chip b-deeper" data-act="body">more on this</button></div>
+    <p class="nx"><button type="button" class="chip b-deeper" data-act="body">more on this</button><a href="#act-record">&darr; next: the record</a></p>
   </div>
 </section>
 <section class="act" id="act-record" aria-labelledby="h-record">
   <div class="copy">
-    <p class="k">the record · every play, pressed into one record</p>
-    <h2 id="h-record">the last word is the record.</h2>
-    <p class="so">97,427 plays as grooves of light, 2019 at the rim, 2026 at the center. one groove per month, mint where i pressed, violet where auto-play did.</p>
+    <p class="k"><b>5 of 5</b> · the record<span class="kx"> · all 97,427 plays, pressed into one record</span></p>
+    <p class="ask">so what is the record?</p>
+    <h2 id="h-record">97,427 plays. i chose 19 of every 100, and auto-play served 64.</h2>
+    <ul class="read" aria-label="how to read the picture">
+      <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="#efe9ff" stroke-width="1.4"/><circle cx="10" cy="10" r="4.4" fill="none" stroke="#efe9ff" stroke-width="1.4"/></svg><span>one groove = one month<small>2019 at the rim, 2026 at the center.</small></span></li>
+      <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M6 1.5 7.3 4.7 10.5 6 7.3 7.3 6 10.5 4.7 7.3 1.5 6 4.7 4.7z" fill="#21f6bc"/><circle cx="14.5" cy="6.5" r="3.2" fill="none" stroke="#8b6fd6" stroke-width="1.6"/><path d="M10 11.5 13.2 15 10 18.5 6.8 15z" fill="#f5a623"/></svg><span>the same marks as picture 1<small><span class="t">my press</span> · <span class="v">auto-play</span> · <span class="s">shuffle</span></small></span></li>
+    </ul>
     <p class="num">after the seven in the body, twelve more pre-declared tests on the log and on the sound: three died, two reversed, seven are directions or curves. what held: ambient/lofi reaches me through auto-play (the firm one), hip-hop/r&amp;b i reach for per play (the less firm), and the map of who shared my evenings is not the map of what sounds alike.</p>
-    <div class="bar"><button type="button" class="chip b-deeper" data-act="record">more on this</button></div>
-  <div id="album">
-      <h2>my soundtrack</h2>
-      <p>twenty-three songs i wrote for this, keyed and tempo-matched so one hands into the next. tap &#9654; to hear them; the dock at the bottom holds play, next and mute, and your choice carries across every page.</p>
-      <button type="button" id="b-play">play my soundtrack</button>
-      <p class="honest">every claim was pre-declared and refereed; the ones that died are still here, marked. nothing on this page says music changes the body, or that auto-play knows me. the strictest count, the genre numbers and the crossing rate are directions with intervals, not sizes. counts are plays of 30 seconds or more.</p>
-    </div>
+    <p class="nx"><button type="button" class="chip b-deeper" data-act="record">more on this</button><a href="#links">&darr; next: my soundtrack, the rooms</a></p>
   </div>
 </section>
 </main>
 <section class="last" id="links" aria-labelledby="h-links">
   <div class="wrap">
-    <h2 id="h-links" class="k" style="font:11px/1 var(--mono);letter-spacing:.06em;text-transform:none;color:var(--dim);margin:0 0 12px">go deeper</h2>
+    <div id="album">
+      <h2>my soundtrack</h2>
+      <p>twenty-three songs i wrote for this, keyed and tempo-matched so one hands into the next. <span class="nod">press <b>&#9654;&#xFE0E; sound on</b> at the top.</span><span class="hasd">play, next and mute sit in the dock at the bottom. your choice carries to every page.</span></p>
+    </div>
+    <h2 id="h-links" class="k" style="font:12px/1 var(--mono);letter-spacing:.06em;text-transform:none;color:var(--dim);margin:0 0 12px">go deeper</h2>
     <ul class="doors">
       <li><a class="door" href="lab.html"><b>the lab</b><span>every chart, every interval, the ledger of what died and why.</span></a></li>
       <li><a class="door" href="researcher.html"><b>the report</b><span>the methods, the pre-registrations, the smallest effects each test could see.</span></a></li>
       <li><a class="door" href="yourturn.html"><b>your turn</b><span>run the same count on your own export, on your own machine.</span></a></li>
-      <li><a class="door" href="./"><b>the front</b><span>the front: every artist i have heard, placed by how they sound. tap one, or drag a line.</span></a></li>
-          </ul>
+      <li><a class="door" href="./"><b>the front</b><span>every artist i have heard, placed by how they sound. tap one, or drag a line.</span></a></li>
+    </ul>
+    <p class="honest">every claim was pre-declared and refereed; the ones that died are still here, marked. nothing on this page says music changes the body, or that auto-play knows me. the strictest count, the genre numbers and the crossing rate are directions with intervals, not sizes. counts are plays of 30 seconds or more.</p>
   </div>
 </section>
 <aside id="deep" data-lv="1" aria-hidden="true" aria-label="the science, three depths"><button class="x" id="deepx" type="button" aria-label="close">×</button>
@@ -281,18 +413,84 @@ html.in-met #when{opacity:1}
 </aside>
 <footer class="foot" id="deeper">
 <p class="fnote">astralcrest &middot; 2026 &middot; built by one listener, on my own data &middot; <a href="mailto:astralcrestlab@proton.me">astralcrestlab@proton.me</a></p>
-<nav class="sleeve" aria-label="sonic manifold, every room"><style>.sleeve{display:flex;flex-wrap:wrap;align-items:center;column-gap:.55em;max-width:1280px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));border-top:1px solid var(--sl-line,rgba(189,166,255,.19));font:500 11px/1.4 "IBM Plex Mono","SF Mono",ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:lowercase}.sleeve a{display:inline-flex;align-items:center;min-height:44px;color:var(--sl-fog,#a49bbd);text-decoration:none}.sleeve a:hover,.sleeve a:focus-visible,.sleeve a[aria-current]{color:var(--sl-on,#cfc7e8)}.sleeve a[aria-current]{text-decoration:underline;text-underline-offset:4px}.sleeve span{display:inline-flex;align-items:center;column-gap:.55em;white-space:nowrap}.sleeve i{font-style:normal;color:var(--sl-fog,#a49bbd);opacity:.55}.sleeve .up{margin-left:auto;padding-left:1em}@media (max-width:559px){.sleeve{display:grid;grid-template-columns:1fr 1fr;column-gap:1em}.sleeve i{display:none}.sleeve .up{margin-left:0;padding-left:0}}@media (forced-colors:active){.sleeve a,.sleeve a[aria-current],.sleeve a:hover,.sleeve a:focus-visible{color:LinkText;-webkit-text-fill-color:LinkText}}@media (pointer:coarse){.sleeve a{min-height:44px}}</style><a href="./" data-p="index.html">the front</a><span><i aria-hidden="true">&middot;</i><a href="story.html" data-p="story.html">the story</a></span><span><i aria-hidden="true">&middot;</i><a href="lab.html" data-p="lab.html">the lab</a></span><span><i aria-hidden="true">&middot;</i><a href="researcher.html" data-p="researcher.html">the report</a></span><span><i aria-hidden="true">&middot;</i><a href="yourturn.html" data-p="yourturn.html bridge-index.html">your turn</a></span><span><i aria-hidden="true">&middot;</i><a href="editions/walls/" data-p="editions walls">25 walls</a><a href="editions/show/">the show</a></span><span><i aria-hidden="true">&middot;</i><a href="colophon.html" data-p="colophon.html">how it was made</a></span><a class="up" href="#top">back to the top &uarr;</a><script>(function(){var p=location.pathname.split('/').pop()||'index.html',a=document.querySelectorAll('.sleeve a[data-p]');for(var i=0;i<a.length;i++)if((' '+a[i].getAttribute('data-p')+' ').indexOf(' '+p+' ')>-1)a[i].setAttribute('aria-current','page')})()</script></nav>
+<nav class="sleeve" aria-label="sonic manifold, every room"><style>.sleeve{display:flex;flex-wrap:wrap;align-items:center;column-gap:.55em;max-width:1280px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));border-top:1px solid var(--sl-line,rgba(189,166,255,.19));font:500 12px/1.4 "IBM Plex Mono","SF Mono",ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:lowercase}.sleeve a{display:inline-flex;align-items:center;min-height:44px;color:var(--sl-fog,#a49bbd);text-decoration:none}.sleeve a:hover,.sleeve a:focus-visible,.sleeve a[aria-current]{color:var(--sl-on,#cfc7e8)}.sleeve a[aria-current]{text-decoration:underline;text-underline-offset:4px}.sleeve span{display:inline-flex;align-items:center;column-gap:.55em;white-space:nowrap}.sleeve i{font-style:normal;color:var(--sl-fog,#a49bbd);opacity:.55}.sleeve .up{margin-left:auto;padding-left:1em}@media (max-width:559px){.sleeve{display:grid;grid-template-columns:1fr 1fr;column-gap:1em}.sleeve i{display:none}.sleeve .up{margin-left:0;padding-left:0}}@media (forced-colors:active){.sleeve a,.sleeve a[aria-current],.sleeve a:hover,.sleeve a:focus-visible{color:LinkText;-webkit-text-fill-color:LinkText}}@media (pointer:coarse){.sleeve a{min-height:44px}}</style><a href="./" data-p="index.html">the front</a><span><i aria-hidden="true">&middot;</i><a href="story.html" data-p="story.html">the story</a></span><span><i aria-hidden="true">&middot;</i><a href="lab.html" data-p="lab.html">the lab</a></span><span><i aria-hidden="true">&middot;</i><a href="researcher.html" data-p="researcher.html">the report</a></span><span><i aria-hidden="true">&middot;</i><a href="yourturn.html" data-p="yourturn.html bridge-index.html">your turn</a></span><span><i aria-hidden="true">&middot;</i><a href="editions/walls/" data-p="editions walls">25 walls</a></span><span><i aria-hidden="true">&middot;</i><a href="editions/show/">the show</a></span><span><i aria-hidden="true">&middot;</i><a href="colophon.html" data-p="colophon.html">how it was made</a></span><a class="up" href="#top">back to the top &uarr;</a><script>(function(){var p=location.pathname.split('/').pop()||'index.html',a=document.querySelectorAll('.sleeve a[data-p]');for(var i=0;i<a.length;i++)if((' '+a[i].getAttribute('data-p')+' ').indexOf(' '+p+' ')>-1)a[i].setAttribute('aria-current','page')})()</script></nav>
 </footer>
 <div id="player-dock"></div>
 <script>(function(){var ST={"taste":"5b22ea6a68","genre":"d8225fac12","nodes":"f62c9d46f9","pairs":"65271eccdc","graveyard":"c059e2686a","tracks":"9f65301c74","hear":"32c1ba0b88","sky":"ce556d8763","years":"122de0cd9e","radio":"c81287ac4c","pv":"381d21eeee","field":"295626c3ff","maps":"935bff627d"};window.__front={stamps:ST,spine:true};var io='IntersectionObserver' in window&&document.getElementById('act-met');if(io){new IntersectionObserver(function(es){for(var i=0;i<es.length;i++)document.documentElement.classList.toggle('in-met',es[i].isIntersecting)},{rootMargin:'-45% 0px -45% 0px'}).observe(io)}})();</script>
 <script src="editions/data/pack.js?v=r43" defer></script>
-<script>(function(){var b=document.getElementById('b-sound');if(!b)return;function au(){return [].slice.call(document.querySelectorAll('audio'))}
-function on(){return au().some(function(a){return !a.paused&&!a.muted})}
-function sync(){var o=on();b.textContent=o?'sound on':'sound off, tap to hear';b.setAttribute('aria-pressed',String(o))}
-var pre=false;['pointerdown','touchstart'].forEach(function(e){b.addEventListener(e,function(){pre=on()},true)});
-b.addEventListener('click',function(){var A=au();if(pre){A.forEach(function(a){try{a.pause()}catch(e){}});try{localStorage.setItem('sm.sound','off')}catch(e){}}else{A.forEach(function(a){a.muted=false});try{localStorage.setItem('sm.sound','on')}catch(e){}if(!A.some(function(a){return !a.paused})){var p=document.getElementById('b-play');if(p)p.click()}}pre=on();setTimeout(sync,60)});
-['play','pause','volumechange','ended'].forEach(function(e){document.addEventListener(e,sync,true)});setInterval(sync,700);sync()})()</script>
-<script src="front/spine.js?v=0b869ea119" defer></script>
+<script src="front/spine.js?v=s1223p2" defer></script>
 <script src="front/music.js?v=9afc0bc23c" defer></script>
+<script>
+/* story controls: one-of-many choices with the current one marked, and links + a stop button on the preview card.
+   the buttons in #orig are the ones spine.js drives; the visible ones press them and mirror their state */
+document.addEventListener('DOMContentLoaded',function(){
+var html=document.documentElement,bM=document.getElementById('b-mode'),bS=document.getElementById('b-sky'),bY=document.getElementById('b-years'),sY=document.getElementById('s-years');
+if(!bM||!bS||!bY||!sY)return;
+/* phone: the shape act's takeaway and doors move below its sticky words (and back on a wider screen) */
+(function(){var sec=document.getElementById('act-shape'),cp=sec&&sec.querySelector('.copy');if(!cp)return;var tk=cp.querySelector('.take'),nx=cp.querySelector('.nx'),af=document.createElement('div'),wr=document.createElement('div'),mq=matchMedia('(max-width:640px)');af.className='copy-after';wr.className='cwrap';
+function mv(){if(mq.matches){if(tk.parentNode!==af){sec.insertBefore(wr,cp);wr.appendChild(cp);sec.appendChild(af);af.appendChild(tk);af.appendChild(nx)}}else if(tk.parentNode===af){sec.insertBefore(cp,wr);cp.appendChild(tk);cp.appendChild(nx);sec.removeChild(wr);sec.removeChild(af)}}
+mv();if(mq.addEventListener)mq.addEventListener('change',mv);else mq.addListener(mv)})();
+
+/* the deep drawer is a full page, not a box with its own scrollbar: the page scrolls, main is hidden while it is open, and closing puts you back */
+var dp=document.getElementById('deep'),back=0;
+function dpSet(){var open=dp.classList.contains('on'),was=html.classList.contains('deepopen');
+ if(open&&!was){back=window.pageYOffset;html.classList.add('deepopen');html.style.scrollBehavior='auto';window.scrollTo(0,0);html.style.scrollBehavior=''}
+ else if(!open&&was){html.classList.remove('deepopen');html.style.scrollBehavior='auto';window.scrollTo(0,back);html.style.scrollBehavior=''}}
+if(dp&&window.MutationObserver){new MutationObserver(dpSet).observe(dp,{attributes:true,attributeFilter:['class']});
+ [].forEach.call(document.querySelectorAll('.b-deeper'),function(b){b.addEventListener('click',function(){var h=document.getElementById('deep-'+b.getAttribute('data-act'));if(h){html.style.scrollBehavior='auto';window.scrollTo(0,Math.max(0,h.getBoundingClientRect().top+window.pageYOffset-76));html.style.scrollBehavior=''}})});
+ var dx=document.getElementById('deepx');if(dx)dx.addEventListener('click',function(){var bd=document.getElementById('b-deep');if(bd&&bd.getAttribute('aria-pressed')==='true')bd.click()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&dp.classList.contains('on')){var x=document.getElementById('deepx');if(x)x.click()}})}
+/* wording kept in step with the page: spine.js writes some of these lines */
+function tidy(e){if(!e)return;var t=e.textContent,n=t.replace(/back and skip presses/g,'back-button and skip presses').replace(/^play button, track row or remote only: (7\.6 of the 19)/,'strictest count (play button, track row or remote only): $1');if(n!==t)e.textContent=n}
+var sn=document.getElementById('strict-note'),d2=document.getElementById('d-s2'),d3=document.getElementById('d-s3');
+[sn,d2,d3].forEach(function(e){if(e&&window.MutationObserver){new MutationObserver(function(){tidy(e)}).observe(e,{childList:true,characterData:true,subtree:true});tidy(e)}});
+function on(b){return b.getAttribute('aria-pressed')==='true'}
+function sync(){var arm=on(bM),sky=on(bS),yr=on(bY);
+ html.classList.toggle('m-arm',arm);
+ [].forEach.call(document.querySelectorAll('.seg [data-g]'),function(b){var v=b.dataset.v,g=b.dataset.g,k=g==='c'?(arm?'arm':'fam'):(yr?'':(sky?'snd':'ev'));b.setAttribute('aria-pressed',String(v===k))});
+ var cc=document.getElementById('cc-cap');if(cc)cc.textContent=arm?'colors now = who pressed play first: mint my press, violet auto-play, amber shuffle.':'colors now = genre family. the key above names each one.';sY.setAttribute('aria-pressed',String(yr));sY.textContent=yr?'back to the full map':'watch the map grow'}
+[].forEach.call(document.querySelectorAll('.seg [data-g]'),function(b){b.addEventListener('click',function(){
+ var v=b.dataset.v;
+ if(b.dataset.g==='c'){if((v==='arm')!==on(bM))bM.click()}
+ else if(v==='snd'){if(!on(bS))bS.click()}
+ else{if(on(bY))bY.click();else if(on(bS))bS.click()}})});
+sY.addEventListener('click',function(){bY.click()});
+if(window.MutationObserver){var mo=new MutationObserver(sync);[bM,bS,bY].forEach(function(b){mo.observe(b,{attributes:true,attributeFilter:['aria-pressed']})})}
+sync();
+var bp=document.getElementById('b-play');
+if(bp){var lab=function(){var m=window.__smMusic,a=m&&m.A&&m.A.el,on=!!a&&!a.paused&&m.A.cur>=0,t=on?'sound off':'sound on';
+ if(bp.getAttribute('aria-pressed')!==String(on))bp.setAttribute('aria-pressed',String(on));
+ if(bp.textContent.slice(-t.length)!==t||bp.textContent.indexOf('play')>-1){bp.textContent='';var i=document.createElement('span');i.setAttribute('aria-hidden','true');i.textContent=on?'\u2016':'\u25B6\uFE0E';bp.appendChild(i);bp.appendChild(document.createTextNode(' '+t))}};
+ var b2=document.getElementById('b-snd');
+ if(b2){b2.addEventListener('click',function(){bp.click()});
+  var lab0=lab;lab=function(){lab0();var on=bp.getAttribute('aria-pressed')==='true',t=on?'\u25A0 stop my album':'\u25B6\uFE0E play my album while you scroll';if(b2.textContent!==t){b2.textContent=t;b2.setAttribute('aria-pressed',String(on))}}}
+ lab();
+ if(window.MutationObserver)new MutationObserver(lab).observe(bp,{childList:true,characterData:true,subtree:true});
+ var m0=window.__smMusic;['play','pause'].forEach(function(e){document.addEventListener(e,lab,true)})}
+
+var card=document.getElementById('scard');
+function pvAudio(){var m=window.__smMusic,al=m&&m.A&&m.A.el,l=window.__auds||[];for(var i=l.length-1;i>=0;i--)if(l[i]!==al&&l[i].src)return l[i]}
+function enc(x){return encodeURIComponent(x)}
+function enhance(){var pv=card&&card.querySelector('.pv');if(!pv||pv.querySelector('.pvr'))return;
+ var ap=pv.querySelector('a[href*="apple"]'),tb=pv.querySelector('b');if(!ap||!tb){if(!pv.querySelector('.pvr')&&!pv.querySelector('img')){var h0=card.querySelector('h2');if(h0){var r0=document.createElement('span');r0.className='pvr';var l0=document.createElement('a');l0.href='https://open.spotify.com/search/'+enc(h0.textContent.trim());l0.target='_blank';l0.rel='noopener';l0.textContent='open in Spotify';r0.appendChild(l0);pv.appendChild(r0)}}return}
+ var h=card.querySelector('h2'),q=((h?h.textContent:'')+' '+tb.textContent).trim(),row=document.createElement('span');row.className='pvr';
+ function a(t,u){var e=document.createElement('a');e.href=u;e.target='_blank';e.rel='noopener';e.textContent=t;row.appendChild(e)}
+ a('open in Spotify','https://open.spotify.com/search/'+enc(q));
+ var sp=ap.parentNode;ap.textContent='open in Apple Music';row.appendChild(ap);sp.textContent='30 second preview';
+ var btn=document.createElement('button');btn.type='button';btn.className='pvb';row.insertBefore(btn,row.firstChild);
+ pv.appendChild(row);
+ var au=pvAudio();
+ function lab(){var e=pvAudio();btn.textContent=e&&!e.paused?'■ stop':'▶ play';btn.setAttribute('aria-label',e&&!e.paused?'stop the preview':'play the preview')}
+ if(au&&!au._w){au._w=1;['play','pause','ended'].forEach(function(t){au.addEventListener(t,function(){var b=card.querySelector('.pvb');if(b)lab()})})}
+ btn.addEventListener('click',function(){var e=pvAudio();if(!e)return;
+  if(!e.paused){e.pause();e.dispatchEvent(new Event('ended'))}
+  else{var m=window.__smMusic;if(m&&m.A&&m.A.el&&!m.A.el.paused){m.A.el.pause();e._sh=1}
+   /* a replay from this button holds the album itself, so it must also hand the album back when the preview stops or ends */
+   if(!e._w2){e._w2=1;e.addEventListener('pause',function(){setTimeout(function(){var mm=window.__smMusic,al=mm&&mm.A&&mm.A.el;if(e._sh&&e.paused){e._sh=0;if(al&&al.paused){var q=al.play();if(q&&q.catch)q.catch(function(){})}}},0)})}
+   e.currentTime=0;var r=e.play();if(r&&r.catch)r.catch(function(){})}});
+ lab()}
+if(card&&window.MutationObserver)new MutationObserver(enhance).observe(card,{childList:true,subtree:true});
+});
+</script>
 </body>
 </html>

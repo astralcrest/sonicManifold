@@ -12,31 +12,31 @@ const CSS = `
 .sw{position:absolute;z-index:6;top:calc(var(--sw-t,0px) + 16px);right:calc(var(--sw-r,0px) + 20px);width:min(420px,34vw);max-height:calc(100% - var(--sw-t,0px) - var(--sw-b,0px) - 32px);overflow:auto;box-sizing:border-box;padding:16px 18px 14px;background:var(--ai-panel2,rgba(10,1,24,.9));border:1px solid var(--ai-line,rgba(134,203,254,.28));border-radius:10px;color:var(--ink,#f0eaff);font:400 12px/1.5 var(--mono,ui-monospace,monospace);pointer-events:auto;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .sw p{margin:0}
 .sw-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 10px}
-.sw-h b{font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ice,#86cbfe)}
-.sw-h span{color:var(--mute,#a49bbd);font-size:11px}
-.sw-arm{display:flex;align-items:center;gap:8px;color:var(--mute,#a49bbd);font-size:11.5px}
+.sw-h b{font-weight:600;font-size:max(12px,11px);letter-spacing:.14em;text-transform:uppercase;color:var(--ice,#86cbfe)}
+.sw-h span{color:var(--mute,#a49bbd);font-size:max(12px,11px)}
+.sw-arm{display:flex;align-items:center;gap:8px;color:var(--mute,#a49bbd);font-size:max(12px,11.5px)}
 .sw-arm i{display:block;width:12px;height:3px;border-radius:2px;flex:none}
 .sw-arm b{color:var(--ink,#f0eaff);font-weight:600}
 .sw-pt{margin:8px 0 10px!important;font-size:13px}
 .sw-pt b{font-weight:600;font-size:15px}
 .sw-pt span{color:var(--mute,#a49bbd)}
 .sw-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
-.sw-ctl label{display:flex;align-items:center;gap:6px;color:var(--mute,#a49bbd);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.sw-ctl label{display:flex;align-items:center;gap:6px;color:var(--mute,#a49bbd);font-size:max(12px,11px);letter-spacing:.08em;text-transform:uppercase}
 .sw-ctl input{width:7.6em;min-height:36px;box-sizing:border-box;padding:0 8px;font:500 13px/1 var(--mono,monospace);color:var(--ink,#f0eaff);background:rgba(134,203,254,.06);border:1px solid var(--line,rgba(189,166,255,.22));border-radius:6px}
 .sw-ctl input:focus-visible{outline:2px solid var(--ice,#86cbfe);outline-offset:2px}
-.sw-ctl button{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;font:600 11px/1 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;color:var(--ice,#86cbfe);background:rgba(10,1,24,.6);border:1px solid rgba(134,203,254,.45);border-radius:999px;cursor:pointer;white-space:nowrap}
+.sw-ctl button{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;font:600 12px/1 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;color:var(--ice,#86cbfe);background:rgba(10,1,24,.6);border:1px solid rgba(134,203,254,.45);border-radius:999px;cursor:pointer;white-space:nowrap}
 .sw-ctl button.sw-new{color:var(--mute,#a49bbd);border-color:var(--line,rgba(189,166,255,.22))}
 .sw-ctl button:hover{border-color:var(--ice,#86cbfe);background:rgba(134,203,254,.1)}
 .sw-ctl button:focus-visible{outline:2px solid var(--ice,#86cbfe);outline-offset:3px}
 .sw-ctl button[disabled]{opacity:.5;cursor:default}
-.sw-bad{color:var(--rose,#ff6e9c);font-size:11px}
+.sw-bad{color:var(--rose,#ff6e9c);font-size:max(12px,11px)}
 .sw-cv{display:block;width:100%;height:172px;margin:2px 0 6px}
-.sw-pg{min-height:1.5em;color:var(--mute,#a49bbd);font-size:11px}
+.sw-pg{min-height:1.5em;color:var(--mute,#a49bbd);font-size:max(12px,11px)}
 .sw-res{font-weight:600;font-size:12.5px;min-height:1.5em}
-.sw-pw{margin:6px 0 0!important;color:var(--ink,#f0eaff);font-size:11.5px;line-height:1.55}
-.sw-ms{margin:6px 0 0!important;color:var(--ice,#86cbfe);font-size:11px;min-height:1.5em}
-.sw-fine{margin:8px 0 0;color:var(--mute,#a49bbd);font-size:10.5px;line-height:1.5}
-.sw-fine summary{cursor:pointer;font:600 10.5px/1 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;padding:8px 0 4px;width:max-content}
+.sw-pw{margin:6px 0 0!important;color:var(--ink,#f0eaff);font-size:max(12px,11.5px);line-height:1.55}
+.sw-ms{margin:6px 0 0!important;color:var(--ice,#86cbfe);font-size:max(12px,11px);min-height:1.5em}
+.sw-fine{margin:8px 0 0;color:var(--mute,#a49bbd);font-size:max(12px,10.5px);line-height:1.5}
+.sw-fine summary{cursor:pointer;font:600 12px/1 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;padding:8px 0 4px;width:max-content}
 .sw-fine summary:focus-visible{outline:2px solid var(--ice,#86cbfe);outline-offset:3px}
 .sw-fine p{margin:4px 0 0}
 .sw-x{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}

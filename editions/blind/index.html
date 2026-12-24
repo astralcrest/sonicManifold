@@ -3,69 +3,108 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>blind taste, seen taste &middot; sonic manifold</title>
+<title>blind or named &middot; sonic manifold</title>
 <meta name="description" content="two clips with no names, then two new clips that sound alike, named in half the pairs. the wall counts how often you switch, with names and without, tonight.">
 <meta property="og:title" content="wall 7 of 25: blind or named"><meta property="og:description" content="two clips with no names, then two new clips that sound alike, named in half the pairs. the wall counts how often you switch, with names and without, tonight."><meta property="og:image" content="https://astralcrest.github.io/sonicManifold/editions/walls/blind.jpg"><meta property="og:image:width" content="960"><meta property="og:image:height" content="540"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../wall.css">
+<link rel="stylesheet" href="../wall.css?v=3">
 <style>
 @media (min-width: 901px) { .wrap { grid-template-columns: minmax(0, 1fr) clamp(480px, 40vw, 624px); } }
-.store { font: 500 13px/1.5 var(--mono); color: var(--mint); letter-spacing: .04em; margin: 14px 0 0; }
-.ph { display: block; font: 500 13px var(--mono); letter-spacing: .14em; color: var(--amber); margin: 0 0 10px; }
+.store { font: 500 13px/1.5 var(--mono); color: var(--mute); letter-spacing: .04em; margin: 14px 0 0; }
+.ph { display: block; font: 600 clamp(22px, 2vw, 26px)/1.15 var(--sans); letter-spacing: -.01em; color: var(--ink); margin: 0 0 12px; }
+.steps { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 4px; font: 500 14px/1.35 var(--sans); color: var(--mute); }
+.steps li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: center; }
+.steps .st { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line); font: 600 12px/20px var(--mono); text-align: center; }
+.steps li.now { color: var(--ink); }
+.steps li.now .st { background: var(--ink); border-color: var(--ink); color: var(--night); }
+.read { list-style: none; margin: 0 0 14px; padding: 0; font: 500 15px/1.4 var(--sans); color: var(--ink); }
+.read li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; margin: 0 0 6px; }
+.read svg { margin-top: 2px; }
+.read small { display: block; font: 12px/1.4 var(--mono); color: var(--mute); }
+.read:not(.lit) li.lit { display: none; }
+#now { font: 500 16px/1.4 var(--sans); color: #d8d0ee; min-height: 2.8em; margin: 0 0 14px; }
+.sq .was { position: absolute; top: 12px; right: 14px; display: inline-flex; align-items: center; gap: 6px; font: 600 12px var(--mono); letter-spacing: .06em; color: var(--mint); }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .cell { display: flex; flex-direction: column; gap: 10px; }
-button.sq { position: relative; width: 100%; aspect-ratio: 1 / 1; max-height: 34vh; min-height: 120px; background: #120a24; border: 1px solid var(--line); border-radius: 34px 52px 38px 48px / 44px 34px 52px 38px; color: var(--ink); display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 14px; text-align: left; font-family: var(--sans); }
-button.sq:hover { background: #170d2e; }
-.sq .L { font: 600 clamp(56px, 7vw, 96px)/.9 var(--sans); letter-spacing: -.04em; }
+#side button.sq { position: relative; width: 100%; min-height: 168px; background: #120a24; border: 1px solid var(--line); border-radius: 34px 52px 38px 48px / 44px 34px 52px 38px; color: var(--ink); display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 14px 16px 40px; text-align: left; font-family: var(--sans); }
+#side button.sq:hover { background: #170d2e; }
+.sq .L { font: 600 clamp(48px, 4.4vw, 64px)/.9 var(--sans); letter-spacing: -.04em; }
 .sq .nm { font: 600 19px/1.15 var(--sans); max-width: 100%; overflow-wrap: anywhere; }
-.sq .st { font: 500 11px/1.3 var(--mono); letter-spacing: .08em; color: var(--mute); }
+.sq .st { font: 500 13px/1.3 var(--mono); letter-spacing: .06em; color: var(--mute); }
 .sq .bar { position: absolute; left: 22px; bottom: 14px; border-radius: 3px; height: 6px; width: 0; background: var(--ice); }
-button.sq[aria-pressed="true"] { background: #120a24; color: var(--ink); border-color: var(--ice); outline: 2px solid var(--ice); outline-offset: -2px; }
+#side button.sq[aria-pressed="true"] { background: #120a24; color: var(--ink); border-color: var(--ice); outline: 2px solid var(--ice); outline-offset: -2px; }
 .sq[aria-pressed="true"] .st { color: var(--ice); }
 .sq .st .gf { display: block; margin: 0 0 4px; color: var(--ink); }
 .sq .st i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin: 0 6px 0 0; vertical-align: -1px; }
-#mkey { margin: 16px 0 0; }
-#mkey .fams { margin: 0 0 8px; }
 .cell button.pick { width: 100%; --acc: var(--mint); }
 .cell button.pick.on { background: var(--ink); color: var(--night); border-color: var(--ink); }
-.meter { display: flex; height: 10px; background: var(--line); margin: 14px 0 8px; }
-.meter i { display: block; height: 100%; }
-.mrow { display: flex; gap: 18px; font: 500 12px var(--mono); color: var(--mute); }
-.mrow b { color: var(--ink); font-weight: 600; }
-.res { font: 600 24px/1.2 var(--sans); letter-spacing: -.01em; margin: 0 0 6px; }
+.res { font: 600 clamp(30px, 3.2vw, 44px)/1.1 var(--sans); letter-spacing: -.02em; margin: 0 0 10px; }
 .res.same { color: var(--ink); } .res.chg { color: var(--ice); }
-#com { font: 12px/1.5 var(--mono); color: var(--mute); }
+#com { font: 500 15px/1.45 var(--sans); color: #d8d0ee; }
 .hide { display: none !important; }
 body.dark .wk-tip { display: none !important; }
-.cell button.pick:disabled { opacity: .35; }
+.cell button.pick:disabled { opacity: .4; }
 .cell button.pick.on:disabled { opacity: 1; }
+#play { width: 100%; }
+#stage .row { margin: 0 0 10px; }
+#resbox { scroll-margin-top: 56px; }
+#counts { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 12px; }
+.cnts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cnts .key { margin: 0; min-width: 0; }
+#side .cnts .big { font-size: clamp(30px, 8cqi, 52px); line-height: 1; }
 .big span.c { font: 500 15px/1.5 var(--mono); color: var(--mute); }
+.key .kh { display: block; font: 600 16px var(--sans); color: var(--ink); margin: 0 0 6px; }
+#cmp { margin: 12px 0 14px; }
 .sq[aria-pressed="true"] { animation: beat .5s ease-out infinite; }
 @keyframes beat { 0% { outline-offset: -2px; } 100% { outline-offset: 5px; } }
+html.wk-framed #wk-nav:has(#wk-go[hidden]) { display: none; }
 @media (prefers-reduced-motion: reduce) { .sq[aria-pressed="true"] { animation: none; } }
-@media (max-width: 900px) { body.dark #map, body.dark #mkey { display: none; } .sq { max-height: 40vh; } #map { position: relative; top: auto; height: min(70vw, 32vh); margin: 0 -24px; border-top: 1px solid var(--line); border-bottom: 0; } }
+@media (max-width: 900px) { #map { position: relative; top: auto; height: min(70vw, 32vh); margin: 22px -24px 0; border-top: 1px solid var(--line); border-bottom: 0; } }
+@media (max-width: 360px) { .sq .was { top: auto; bottom: 44px; } }
 .take-home { display: inline-flex; align-items: center; min-height: 44px; margin-top: 14px; color: var(--ice); font: 500 15px var(--sans); }
+
+/* hard pass: one instruction line (the current step), one big play button */
+.steps { margin: 0 0 6px; }
+.steps li:not(.now) { display: none; }
+.steps li.now { font: 500 19px/1.35 var(--sans); }
+.steps li.now b { font-weight: 600; }
+#side #play.go { min-height: 60px; font: 600 18px/1.1 var(--sans); letter-spacing: 0; background: var(--ice); border-color: var(--ice); color: var(--night); border-radius: 30px; }
+#side #play.go[aria-pressed="true"] { background: transparent; color: var(--ink); border: 2px solid var(--ice); }
+.cell button.pick:disabled { opacity: 1; color: #9a90b8; border-style: dashed; border-color: #4a4066; }
+details.how > summary { font: 600 15px var(--sans); letter-spacing: 0; color: var(--ink); }
+details.how .ask { font-size: 15px; margin: 4px 0 12px; }
 </style>
 </head>
-<body class="dark" data-wall="7" data-line="two clips, no names; then a sound-alike of each, named half the time." data-do="play both, pick one. then play two new clips and pick again." data-keys="alike" style="--act: var(--ice); --acc: var(--ice)">
+<body class="dark" data-wall="7" data-line="blind test: two clips, then a sound-alike of each." data-do="press play both, pick one, then pick again." data-keys="alike" data-flow data-tight data-strip="compact" data-eyebrow="0" style="--act: var(--ice); --acc: var(--ice)">
 <div class="wrap">
   <header id="head">
-    <p class="eyebrow"><a href="../../">sonic manifold</a><span>blind taste, seen taste</span><span class="tl">a toy</span></p>
+    <p class="eyebrow"><a href="../../">sonic manifold</a><span>blind or named</span><span class="tl">a toy</span></p>
     <h1>do <em>names</em> change your pick?</h1>
   </header>
   <div id="map"><canvas id="cv" role="img" aria-label="my sound map: every artist as a shape colored by family and sized by plays; the two artists of this pair are lit once the names are shown"></canvas></div>
   <main id="side">
+    <ul class="read" id="mread" aria-label="how to read the map">
+      <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="#efe9ff"/></svg><span>a shape = one artist i play<small>color = genre family. bigger = more plays.</small></span></li>
+      <li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="6" cy="11" r="4" fill="#efe9ff"/><circle cx="14" cy="9" r="4" fill="none" stroke="#efe9ff" stroke-width="1.6"/></svg><span>close together = they sound alike</span></li>
+      <li class="lit"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><g fill="none" stroke="#efe9ff"><circle cx="10" cy="10" r="4" stroke-width="1.6"/><circle cx="10" cy="10" r="6.6" stroke-width="1.1" opacity=".55"/><circle cx="10" cy="10" r="9" stroke-width="1" opacity=".3"/></g></svg><span>rings = the two new clips<small>a dashed ice line joins each to the first clip it sounds like.</small></span></li>
+      <li class="lit"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 1Q10 10 19 10Q10 10 10 19Q10 10 1 10Q10 10 10 1Z" fill="#21f6bc"/></svg><span>mint star = your pick</span></li>
+    </ul>
+    <ol class="steps" id="steps" aria-label="what to do">
+      <li class="now"><span class="st">1</span><span>press <b>play both</b>, then pick the one you like.</span></li>
+      <li><span class="st">2</span>now a sound-alike of each, same side. pick again.</li>
+      <li><span class="st">3</span>did you switch? the counts keep score.</li>
+    </ol>
     <section id="stage" style="border-top:0;padding-top:0">
       <span class="ph" id="ph">round 1 of 2: names hidden.</span>
-      <div class="row" style="margin:0 0 12px"><button type="button" class="go" id="play">play both, A then B</button></div>
+      <div class="row"><button type="button" class="go" id="play">play both, A then B</button></div>
+      <p class="note" id="now">press play: 8 seconds of A, then 8 of B. pick unlocks once you have heard five seconds of each.</p>
       <div class="pair" id="pair">
-        <div class="cell"><button type="button" class="sq" id="sqa" aria-pressed="false" aria-label="clip A, tap to hear"><span class="L">A</span><span class="nm hide" id="nma"></span><span class="st" id="sta">tap to hear</span><i class="bar" id="bara"></i></button><button type="button" class="pick" id="pka" disabled>this one</button></div>
-        <div class="cell"><button type="button" class="sq" id="sqb" aria-pressed="false" aria-label="clip B, tap to hear"><span class="L">B</span><span class="nm hide" id="nmb"></span><span class="st" id="stb">tap to hear</span><i class="bar" id="barb"></i></button><button type="button" class="pick" id="pkb" disabled>this one</button></div>
+        <div class="cell"><button type="button" class="sq" id="sqa" aria-pressed="false" aria-label="clip A, tap to hear"><span class="L">A</span><span class="was hide" id="wasa"><svg viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><path d="M10 1Q10 10 19 10Q10 10 10 19Q10 10 1 10Q10 10 10 1Z" fill="#21f6bc"/></svg>1st pick</span><span class="nm hide" id="nma"></span><span class="st" id="sta">tap to hear</span><i class="bar" id="bara"></i></button><button type="button" class="pick" id="pka" disabled>pick A (hear both first)</button></div>
+        <div class="cell"><button type="button" class="sq" id="sqb" aria-pressed="false" aria-label="clip B, tap to hear"><span class="L">B</span><span class="was hide" id="wasb"><svg viewBox="0 0 20 20" width="12" height="12" aria-hidden="true"><path d="M10 1Q10 10 19 10Q10 10 10 19Q10 10 1 10Q10 10 10 1Z" fill="#21f6bc"/></svg>1st pick</span><span class="nm hide" id="nmb"></span><span class="st" id="stb">tap to hear</span><i class="bar" id="barb"></i></button><button type="button" class="pick" id="pkb" disabled>pick B (hear both first)</button></div>
       </div>
-      <p class="note" id="now">hear five seconds of each, then pick.</p>
     </section>
     <section id="resbox" class="hide" aria-live="polite">
       <p class="res" id="res"></p>
@@ -73,39 +112,37 @@ body.dark .wk-tip { display: none !important; }
       <div class="row"><button type="button" class="go" id="next">next pair</button></div>
       <a class="take-home" id="home" href="../print/taste.html">take it home: the taste card</a>
     </section>
-    <div id="mkey" class="hide">
-      <p class="fams" id="marks" aria-label="what the marks on the map mean"><span><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M10 1Q10 10 19 10Q10 10 10 19Q10 10 1 10Q10 10 10 1Z" fill="#21f6bc"/></svg>your picks</span><span><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><g fill="none" stroke="#efe9ff"><circle cx="10" cy="10" r="4" stroke-width="1.6"/><circle cx="10" cy="10" r="6.6" stroke-width="1.1" opacity=".55"/><circle cx="10" cy="10" r="9" stroke-width="1" opacity=".3"/></g></svg>the two new clips</span></p>
-      <p class="fams" id="fams" aria-label="the sound families, the colors on the map"></p>
-    </div>
-    <section aria-live="polite">
-      <div class="key" style="margin:0">
-        <div class="big ice" id="big"><span class="c">no rounds yet</span></div>
-        <span class="keylab">switched sides, out of the rounds with names shown</span>
-      </div>
-      <div class="key" style="margin:12px 0 0">
-        <div class="big" id="big2"><span class="c">no rounds yet</span></div>
-        <span class="keylab">switched sides, out of the rounds with names hidden</span>
+    <section id="counts" aria-live="polite" aria-label="your counts">
+      <div class="cnts">
+        <div class="key">
+          <span class="kh">names shown</span>
+          <div class="big ice" id="big"><span class="c">no rounds yet</span></div>
+          <span class="keylab">switched sides, out of those rounds</span>
+        </div>
+        <div class="key">
+          <span class="kh">names hidden</span>
+          <div class="big" id="big2"><span class="c">no rounds yet</span></div>
+          <span class="keylab">switched sides, out of those rounds</span>
+        </div>
       </div>
       <p class="note" id="cmp"></p>
-      <div class="row"><button type="button" id="reset">start over</button></div>
+      <div class="lines">
+        <p class="take"><b>takeaway:</b>over many rounds, any gap between the two counts is the name and its genre at work.</p>
+      </div>
+      <div class="row"><button type="button" id="reset">start over (clears the counts)</button></div>
     </section>
-    <div class="lines">
-      <p class="take"><b>takeaway:</b>over many rounds, any gap between the two counts is the name and its genre at work.</p>
+    <details class="how"><summary>how this was made</summary>
       <p class="ask"><b>open question:</b>how much of taste is the name on the sleeve?</p>
-    </div>
-    <p class="store">nothing is stored. the tally lives in this tab tonight and is gone after.</p>
-    <details class="how"><summary>how</summary>
-      <p>play both gives eight seconds of each; a card plays its whole clip. no names, and no pick until you have heard five seconds of each.</p>
-      <p>round 2: two new clips, each the nearest in sound to one of the first. half the rounds show names; the map lights up and you can tap a lit shape to hear it.</p>
-      <p>count the switches: more switching with names shown means the names move your pick. works with a keyboard too: a and b play, no mouse needed.</p>
-    </details>
-    <details class="fine"><summary>the fine print</summary>
+      <p>play both gives eight seconds of each; a card plays its whole clip. you can pick after five seconds of each.</p>
+      <p>each new clip is the nearest in sound to one of the first. half the rounds show names. tap a lit shape on the map to hear it.</p>
+      <p>more switching with names shown means the names move your pick. keys: a and b play the clips.</p>
       <p>a toy. data: 24 pairs from my sound map, far apart in sound; each one's neighbor is its nearest unused artist on the map. previews from the public catalog. never my own album here.</p>
+      <p>nothing is stored. the tally lives in this tab tonight and is gone after.</p>
     </details>
   </main>
 </div>
-<script src="../kiosk.js"></script>
-<script src="../wallkit.js"></script>
-<script src="blind.js"></script>
+<script src="../kiosk.js?v=2"></script>
+<script src="../wallkit.js?v=5"></script>
+<script src="blind.js?v=6"></script>
 </body>
 </html>

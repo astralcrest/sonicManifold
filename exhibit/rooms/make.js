@@ -44,11 +44,11 @@ export default {
       + 'section[data-room="make"] .mk-intro{margin:0;font:400 13px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--mute);max-width:30rem}'
       + 'section[data-room="make"] .mk-now{margin:0;font:600 12px/1.4 var(--mono);letter-spacing:.02em;color:var(--mint2)}'
       + 'section[data-room="make"] .mk-next{margin:0;font:400 12px/1.4 var(--mono);color:var(--mute)}'
-      + 'section[data-room="make"] .mk-end{margin:0;font:400 11px/1.45 var(--mono);color:var(--mute);max-width:30rem}'
+      + 'section[data-room="make"] .mk-end{margin:0;font:400 12px/1.45 var(--mono);color:var(--mute);max-width:30rem}'
       /* the mixing desk. ice = the queued deck and the control that acts on it (reserved neutral-UI hue);
          mint = the deck that is sounding (reserved: the tapped share, which is what all 23 tracks came out of) */
       + 'section[data-room="make"] .mk-desk{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:3px;pointer-events:auto}'
-      + 'section[data-room="make"] .mk-blend{flex:none;font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--bg);background:var(--ice);border:1px solid var(--ice);border-radius:2px;padding:10px 13px;min-height:34px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}'
+      + 'section[data-room="make"] .mk-blend{flex:none;font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--bg);background:var(--ice);border:1px solid var(--ice);border-radius:2px;padding:10px 13px;min-height:34px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}'
       + 'section[data-room="make"] .mk-blend:disabled{background:transparent;color:var(--mute);border-color:var(--line);cursor:default}'
       + 'section[data-room="make"] .mk-blend:focus-visible{outline:2px solid var(--ice);outline-offset:3px}'
       + 'section[data-room="make"] .mk-ab{margin:0;flex:1 1 15rem;font:400 12px/1.45 var(--mono);color:var(--mute);max-width:34rem}'
@@ -57,14 +57,14 @@ export default {
       + 'section[data-room="make"] .mk-marks{position:absolute;inset:0;pointer-events:none}'
       + 'section[data-room="make"] .mk-hit{position:absolute;display:none;pointer-events:auto;-webkit-tap-highlight-color:transparent}'
       + 'section[data-room="make"] .mk-hide .mk-hit{pointer-events:none}'
-      + 'section[data-room="make"] .mk-badge{position:absolute;transform:translate(-50%,-50%);min-width:16px;height:16px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 5px;font:700 9px/1 var(--mono);letter-spacing:.04em;color:var(--bg);opacity:0;transition:opacity .28s ease}'
+      + 'section[data-room="make"] .mk-badge{position:absolute;transform:translate(-50%,-50%);min-width:16px;height:16px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 5px;font:700 12px/1 var(--mono);letter-spacing:.04em;color:var(--bg);opacity:0;transition:opacity .28s ease}'
       + 'section[data-room="make"] .mk-badge.on{opacity:1}'
       + 'section[data-room="make"] .mk-badge[data-d="a"]{background:var(--mint)}'
       + 'section[data-room="make"] .mk-badge[data-d="b"]{background:var(--ice)}'
       + 'section[data-room="make"] .mk-trk[data-deck="b"]{border-color:var(--ice);box-shadow:0 0 0 3px rgba(134,203,254,.16)}'
-      + '@media (max-width:560px){section[data-room="make"] .mk-text{gap:5px}section[data-room="make"] .mk-intro{font-size:12px;line-height:1.42}section[data-room="make"] .mk-next{font-size:11px}section[data-room="make"] .mk-end{font-size:10.5px}section[data-room="make"] .mk-ab{font-size:11px;line-height:1.4}section[data-room="make"] .mk-desk{gap:8px;margin-top:1px}section[data-room="make"] .mk-blend{padding:9px 11px;min-height:32px}}'
+      + '@media (max-width:560px){section[data-room="make"] .mk-text{gap:5px}section[data-room="make"] .mk-intro{font-size:12px;line-height:1.42}section[data-room="make"] .mk-next{font-size:max(12px,11px)}section[data-room="make"] .mk-end{font-size:max(12px,10.5px)}section[data-room="make"] .mk-ab{font-size:max(12px,11px);line-height:1.4}section[data-room="make"] .mk-desk{gap:8px;margin-top:1px}section[data-room="make"] .mk-blend{padding:9px 11px;min-height:32px}}'
       + 'section[data-room="make"] .mk-labels{position:absolute;inset:0;pointer-events:none;transition:opacity .6s ease}'
-      + 'section[data-room="make"] .mk-kl{position:absolute;transform:translate(-50%,-50%);font:600 11px/1 var(--mono);letter-spacing:.04em;color:var(--mute);background:rgba(10,1,24,.8);padding:2px 3px;border-radius:2px;white-space:nowrap}'
+      + 'section[data-room="make"] .mk-kl{position:absolute;transform:translate(-50%,-50%);font:600 12px/1 var(--mono);letter-spacing:.04em;color:var(--mute);background:rgba(10,1,24,.8);padding:2px 3px;border-radius:2px;white-space:nowrap}'
       /* the cluster layer covers the whole room, so it must not be the thing that catches a click: only the
          circles inside it take the pointer, or it sits on top of the desk and swallows the blend control */
       + 'section[data-room="make"] .mk-btns{position:absolute;inset:0;pointer-events:none;transition:opacity .6s ease}'
@@ -102,7 +102,7 @@ export default {
          nothing scrolls sideways there, so the page bar goes. a stage too short for that (a phone on its side) keeps the pages */
       + 'html.atlas section[data-room="make"] .mk-cw{display:flex;align-items:center;flex:1 1 auto;min-width:0;overflow:hidden}'
       + 'html.atlas section[data-room="make"] .mk-rows .mk-chips{grid-auto-flow:row;grid-template-rows:none;grid-auto-rows:44px;grid-auto-columns:auto;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));overflow:visible;scroll-snap-type:none}'
-      + 'html.atlas section[data-room="make"] .mk-rows .mk-chip{padding:0 6px;font-size:11px}'
+      + 'html.atlas section[data-room="make"] .mk-rows .mk-chip{padding:0 6px;font-size:max(12px,11px)}'
       + 'html.atlas section[data-room="make"] .mk-rows .mk-chip .mk-ck{margin-right:5px}'
       + 'html.atlas section[data-room="make"] .mk-rows .mk-cw{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;line-height:1.2;overflow-wrap:break-word}'
       + 'html.atlas section[data-room="make"] .mk-rows .mk-chipbar{display:none}'
@@ -132,7 +132,7 @@ export default {
          so a key label's text is the same width as the text it stands in for and sits on it to the pixel */
       + 'html.atlas.mk-keys #atlas-labels .lab.region{letter-spacing:.04em}'
       /* R9: the finale's one control, up while the wall and the 81% run (a phone saw four seconds with nothing to press) */
-      + 'section[data-room="make"] .mk-skip{display:none;position:absolute;z-index:2;transform:translateX(-100%);white-space:nowrap;font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ice);background:rgba(10,1,24,.78);border:1px solid var(--ice);border-radius:2px;padding:0 14px;min-height:44px;cursor:pointer}'
+      + 'section[data-room="make"] .mk-skip{display:none;position:absolute;z-index:2;transform:translateX(-100%);white-space:nowrap;font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ice);background:rgba(10,1,24,.78);border:1px solid var(--ice);border-radius:2px;padding:0 14px;min-height:44px;cursor:pointer}'
       + 'html.atlas section[data-room="make"] .mk-hide .mk-skip{display:block}';
     document.head.appendChild(st);
     let data = null;

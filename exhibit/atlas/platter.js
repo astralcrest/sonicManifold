@@ -26,7 +26,7 @@ const BTN = ['lift the machine', 'put it back'];
 const ARIA = ['lift the machine: only the plays i started stay on the record', "put it back: the machine's plays return to the record"];
 const LIFT_MS = 600, KEEP = 0.03, HOLD = 450, SLOP = 6, CUE_IDLE = 4000, CUE_KEY = 'sm-thr-cue';
 /* the lever: ice, the interface's colour. a 44 px target on a coarse pointer, the pill itself stays small */
-const CSS = '.thr-lift{position:fixed;left:0;top:0;z-index:4;margin:0;padding:3px;border:0;background:transparent;color:#86cbfe;font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .6s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}' +
+const CSS = '.thr-lift{position:fixed;left:0;top:0;z-index:4;margin:0;padding:3px;border:0;background:transparent;color:#86cbfe;font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .6s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}' +
   '.thr-lift.vis{opacity:1;pointer-events:auto}' +
   'html.atlas-idle .thr-lift.vis{opacity:0;pointer-events:none}' +
   '.thr-lift span{display:block;padding:7px 11px 7px 26px;border-radius:999px;border:1px solid rgba(134,203,254,.42);background:rgba(10,1,24,.7);white-space:nowrap;position:relative;transition:background-color .3s ease,border-color .3s ease}' +

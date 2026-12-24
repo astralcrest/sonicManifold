@@ -12,9 +12,9 @@ var ST = (window.__front && window.__front.stamps) || {};
 var BG = '#06010f', INK = '#efe9ff', MUTE = '#9a90b8', MINT = '#21f6bc', AMBER = '#f5a623', VIOLET = '#8b6fd6', ROSE = '#ff5c7a', ICE = '#bcd3ff', GOLD = '#ffd36b', LINE = '#2a2140';
 var FAMC = { 'ambient/lofi': '#3d8bff', 'classical': '#7fd37f', 'electronic': '#ff4fa3', 'experimental': '#b8ec4a', 'folk/country': '#d9a066', 'funk/disco': '#ffb3c6', 'hip-hop · r&b': '#ff5c7a', 'jazz': '#d9b8ff', 'other': '#9a90b8', 'pop': '#ff8fd6', 'rock/metal': '#c9c2ff', 'soundtrack': '#38c2d6', 'world/desi': '#ea5a2a', 'untagged': '#6f6790' };
 var SANS = '"Instrument Sans",-apple-system,"Inter",system-ui,sans-serif', MONO = '"IBM Plex Mono",ui-monospace,Menlo,monospace';
-var cv = $('#field'), ctx = cv && cv.getContext('2d'), stage = $('#stage');
+var cv = $('#field'), ctx = cv && cv.getContext('2d', { alpha: false }), stage = $('#stage');
 if (!cv || !ctx) return;
-var DPR = 1, W = 1, H = 1, phone = false, reduce = false;
+var DPR = 1, W = 1, H = 1, phone = false, reduce = false; var taNow = '';
 try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { /* no hint */ }
 var F = null, PV = null, pvP = null, pv = null, TASTE = null, MAPS = null, mapsP = null;
 var N = 0, P3 = null, PL = [], PMAX = 1, SZ = [], FC = [], HC = [], NN = [], KNN = [], TOP = [], names = [];
@@ -38,7 +38,8 @@ var ease = function (t) { return t < 0 ? 0 : t > 1 ? 1 : 1 - Math.pow(1 - t, 3);
 
 function hex(h) { h = h.slice(1); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; }
 var BGc = hex(BG);
-function dim(h, k) { var c = hex(h); return 'rgb(' + c.map(function (v, i) { return Math.round(BGc[i] + (v - BGc[i]) * k); }).join(',') + ')'; }
+var DIMC = {};
+function dim(h, k) { var key = h + (Math.round(k * 200)), v = DIMC[key]; if (v) return v; var c = hex(h); v = 'rgb(' + c.map(function (q, i) { return Math.round(BGc[i] + (q - BGc[i]) * k); }).join(',') + ')'; DIMC[key] = v; return v; }
 function fetchJ(n) { return fetch('front/data/' + n + '.json?v=' + (ST[n] || '0'), { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error(n + ' ' + r.status); return r.json(); }); }
 function text(sel, t) { var e = $(sel); if (e && e.textContent !== t) e.textContent = t; }
 function show(sel, on) { var e = $(sel); if (e) e.hidden = !on; }
@@ -148,21 +149,23 @@ function proj3(x, y, z, out) {
 }
 var tmp = [0, 0, 0];
 /* the text column on a desk: the card (360 px), or the open drawer and the card beside it; the drawing never runs under either */
-function leftCol() { return phone ? 0 : (html.classList.contains('drawer') ? Math.min(520, W * 0.44) + Math.min(320, W * 0.34) + 24 : Math.min(360, W * 0.3)); }
+function leftCol() { return phone ? 0 : html.classList.contains('sm-open') ? Math.min(540, W * 0.42) + 40 : scene === C_RECORD && !html.classList.contains('drawer') ? Math.min(480, W * 0.38) + 40 : (html.classList.contains('drawer') ? Math.min(520, W * 0.44) + Math.min(320, W * 0.34) + 24 : Math.min(360, W * 0.3) + 40); }
 /* the per-scene camera: on a desk the field fills the screen, nudged right of the card; on a phone it sits above the panel */
 function frame() {
   /* on a desk the text has its own left column (360 px); the drawing fills the rest and never runs under it */
   var x0 = leftCol(), Wc = W - x0, cx0 = x0 + Wc / 2;
   /* on a phone the what strip owns the top of the stage: the drawing is centered in the room below it, so the rim names never run under the chips */
   var we = document.getElementById('what'), wb = we && (phone || scene === 1) ? we.offsetTop + we.offsetHeight + 6 : 0, npI = phone ? document.getElementById('np') : null, nb = npI && !npI.hidden ? 54 : 0, Hp = H - wb - nb, cyp = wb + Hp * 0.5;
+  if (phone && scene === C_MAPS && nb < 52) { nb = 52; Hp = H - wb - nb; cyp = wb + Hp * 0.5; }
   WBp = phone ? wb : 0; NBp = nb;
+  var dI = !phone && we && (scene === C_HAND || scene === C_MAPS || scene === C_HOODS) ? we.offsetTop + we.offsetHeight + 8 : 0, Hd = H - dI, cyd = dI + Hd / 2;
   if (phone && scene === C_COUNT && wb) { wb += 66; Hp = H - wb - nb; cyp = wb + Hp * 0.5; }
   if (phone && scene === C_RECORD && FINH) { nb += FINH; Hp = H - wb - nb; cyp = wb + Hp * 0.5; }
-  if (scene === 1) { cam.r = Math.min(Wc, Hp) * (phone ? 0.36 : 0.41); cam.cx = phone ? W * 0.5 : cx0; cam.cy = cyp; }
-  else if (scene === C_MAPS) { cam.r = Math.min(Wc, phone ? Hp : H) * (phone ? 0.43 : 0.44); cam.cx = phone ? W * 0.5 : cx0; cam.cy = phone ? cyp : H * 0.5; }
+  if (scene === 1) { cam.r = Math.min(Wc, Hp) * (phone ? 0.36 : 0.37); cam.cx = phone ? W * 0.5 : cx0; cam.cy = cyp; }
+  else if (scene === C_MAPS) { cam.r = Math.min(Wc, phone ? Hp : Hd) * (phone ? 0.43 : 0.44); cam.cx = phone ? W * 0.5 : cx0; cam.cy = phone ? cyp : cyd; }
   else if (phone && scene === C_RECORD) { cam.r = Math.min(W * 1.0, Hp * 0.9) * 0.78; cam.cx = W * 0.5; cam.cy = cyp; }
   else if (scene === C_RECORD && FINH) { cam.r = Math.min(Wc * 0.6, (H - FINH) * 0.96) * 0.84; cam.cx = cx0 - 60; cam.cy = (H - FINH) * 0.52; }
-  else { cam.r = phone ? Math.min(W * 0.72, Hp * 0.9) * 0.78 : Math.min(Wc * 0.6, H * 0.96) * 0.84; cam.cx = phone ? W * 0.5 : cx0; cam.cy = phone ? cyp : H * 0.5; }
+  else { cam.r = phone ? Math.min(W * 0.72, Hp * 0.9) * 0.78 : Math.min(Wc * 0.6, (dI ? Hd : H) * 0.96) * 0.84; cam.cx = phone ? W * 0.5 : cx0; cam.cy = phone ? cyp : (dI ? cyd : H * 0.5); }
   cam0.cx = cam.cx; cam0.cy = cam.cy; cam0.r = cam.r;
   if (phone && FITS[scene] && FITS[scene].s > 1) { var ff = FITS[scene], fa = ff.a < 1 ? ease(ff.a) : 1; cam.cx -= ff.dx * fa; cam.cy -= ff.dy * fa; cam.r *= 1 + (ff.s - 1) * fa; cam0.cx = cam.cx; cam0.cy = cam.cy; cam0.r = cam.r; }
   cam.r *= view.z; cam.cx += view.px; cam.cy += view.py;
@@ -185,7 +188,7 @@ function fitPhone(now) {
   var o = [0, 0, 0, 0];
   for (i = 0; i < N; i++) { place(scene, i, o); if (!(o[2] > 0.05)) continue; n++; if (o[0] < x0) x0 = o[0]; if (o[0] > x1) x1 = o[0]; if (o[1] < y0) y0 = o[1]; if (o[1] > y1) y1 = o[1]; }
   if (n < 20 || x1 - x0 < 10 || y1 - y0 < 10) { FITS[scene] = { s: 1, dx: 0, dy: 0, a: 1, t0: now }; return; }
-  var we = document.getElementById('what'), wb = we ? we.offsetTop + we.offsetHeight + 10 : 50, aw = W - 28, ah = H - wb - 14;
+  var we = document.getElementById('what'), wb = we ? we.offsetTop + we.offsetHeight + 10 : 50, aw = W - 28, ah = H - wb - 14 - (scene === C_COUNT || scene === C_MAPS ? 50 : 0);
   var s = Math.min(aw / (x1 - x0), ah / (y1 - y0)) * 0.9; s = Math.max(1, Math.min(2.6, s)); if (s < 1.04) s = 1;
   FITS[scene] = { s: s, dx: (x0 + x1) / 2 - cam0.cx, dy: (y0 + y1) / 2 - (wb + ah / 2), a: s > 1 ? 0 : 1, t0: now };
 }
@@ -217,10 +220,11 @@ function hoodCol(ci) { var m = MAPS && MAPS.cm && MAPS.cm[ci]; return (m && FAMC
 var ROMAN = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii'];
 function setScene(k) {
   if (k === scene) return;
-  clearTimeout(pendT); pendT = 0; from = scene; scene = k; blend = 0; tStart = 0; dirty = true;
+  clearTimeout(pendT); pendT = 0; from = scene; scene = k; blend = 0; tStart = 0; dirty = true; CL.one = null;
   S.hover = -1; S.rim = -1; S.rt = []; S.fam = -1; S.hoodHi = -1; S.grow = null; view.z = 1; view.px = 0; view.py = 0; VA = null; S.drawArm = false; GL.x = 0; GL.y = 0; GL.z = 1; pathsDirty = true;
-  if (k !== C_MAPS) S.like.seq = null;
-  if (k === C_HAND) loadRing();
+  if (k !== C_MAPS) { S.like.seq = null; S.like.on = false; }
+  S.fk = false;
+  if (k === C_HAND) { loadRing(); if (!KNN2) setTimeout(function () { if (!KNN2 && blend >= 1) (window.requestIdleCallback || setTimeout)(function () { knn2(); }); }, 2500); }
   S.color = k === C_HOODS || k === C_RECORD ? 'hood' : 'family'; var k2b = $('#key2'); if (k2b) k2b.hidden = S.color !== 'family'; chips();
   if (k === C_KEEP) S.keepT0 = 0;
   S.finT0 = 0;
@@ -231,7 +235,8 @@ function setScene(k) {
   if (k !== C_KEEP && S.game) endGame(true);
   if (k === C_MAPS || k === C_HOODS || k === C_RECORD) loadMaps();
   whatFor(k);
-  if (!phone) clStart(500);
+  /* on a phone the two grids already carry their own captions and leave no room for a callout beside them */
+  clStop(); if (!html.classList.contains('sm-open') && !(phone && (k === C_KEEP || k === C_CODA))) clStart(1200, true);
   if (k === C_HOODS && !S.hoodSeen) { S.hoodSeen = true; loadMaps().then(function () { if (MAPS && scene === C_HOODS && !S.grow) { S.grow = { t0: performance.now() + 700, c: 0, done: false, dur: 6500, hood: true }; wake(); } }); }
   tick();
 }
@@ -244,11 +249,13 @@ function colorOf(i, m) {
 }
 function keyOf(i, m) { return m === 'hood' ? (MAPS && MAPS.c[i] < 8 ? MAPS.c[i] : -1) : m === 'hand' ? HC[i] : m === 'first' ? F.y0[i] : F.f[i]; }
 function chips() {
-  $$('#hoods .row .chip:not([data-tm]), #maps .row .chip:not([data-tm])').forEach(function (b) { var c = b.getAttribute('data-c'); b.classList.toggle('on', c ? c === S.color : b.id === 'm-grow' ? !!S.grow : b.id === 'n-walk' ? S.mode === 'log' : b.id === 'n-jump' ? S.hoodHi >= 0 : b.id === 'm-like' ? S.like.on : false); });
+  $$('#hoods .row .chip:not([data-tm]), #maps .row .chip:not([data-tm]), #hoods2 .row .chip, #maps2 .row .chip').forEach(function (b) { var c = b.getAttribute('data-c'); b.classList.toggle('on', c ? c === S.color : b.id === 'm-grow' ? !!S.grow : b.id === 'n-walk' ? S.mode === 'log' : b.id === 'n-jump' ? S.hoodHi >= 0 : b.id === 'm-like' ? S.like.on : false); });
   var ms = $('#m-sound'), mg = $('#m-graph'); if (ms && mg) { ms.hidden = S.mt === 0; mg.hidden = S.mt === 1; }
   $$('.key button').forEach(function (b) { b.classList.toggle('on', +b.getAttribute('data-f') === S.fam); b.classList.toggle('off', S.fam >= 0 && +b.getAttribute('data-f') !== S.fam); });
   var k2 = $('#key2'); if (k2) k2.hidden = S.color !== 'family';
-  var k1 = $('#key'); if (k1 && k1.children.length) k1.hidden = !(scene === C_MAPS || scene === C_HAND || (scene === C_HOODS && (S.color === 'family' || (phone && S.color === 'hood'))));
+  var fw = scene === C_MAPS || scene === C_HAND || (scene === C_HOODS && (S.color === 'family' || S.color === 'hood'));
+  var k1 = $('#key'); if (k1 && k1.children.length) k1.hidden = !(fw && S.fk);
+  var fb = $('#kfam'); if (fb) { fb.hidden = !fw || !(k1 && k1.children.length); var ft = S.fk ? 'hide the family colors' : 'which color is which family'; if (fb.textContent !== ft) fb.textContent = ft; fb.setAttribute('aria-expanded', S.fk ? 'true' : 'false'); fb.classList.toggle('on', !!S.fk); }
   var nc = $('#n-color'); if (nc) nc.textContent = NCOL[S.color] || NCOL.hood;
   $$('#hl-list button').forEach(function (b) { b.classList.toggle('on', +b.getAttribute('data-h') === S.hoodHi); });
   var hd = $('#hl-d'); if (hd) hd.textContent = S.hoodHi >= 0 && HD[S.hoodHi] ? HD[S.hoodHi] : '';
@@ -358,10 +365,10 @@ function edge(g, k, L) {
 function hitWords(x0, y0, x1, y1) { for (var q = 0; q < words.length; q++) { var o = words[q]; if (!(x1 < o[0] || x0 > o[2] || y1 < o[1] || y0 > o[3])) return true; } return false; }
 /* the rim's names: most played first, as many as fit without touching, off the card, the rail and the key */
 function rimLabels(g) {
-  var acc = [], k, n = 0, cap = phone ? 40 : 120, rr = RRING + 12, sel = S.rim, list = sel >= 0 ? [sel].concat(rimOrder) : rimOrder;
+  var acc = [], nb = [], k, n = 0, cap = phone ? 40 : 120, rr = RRING + 12, sel = S.rim, list = sel >= 0 ? [sel].concat(rimOrder) : rimOrder;
   for (k = 0; k < list.length && n < cap; k++) {
     var rk = list[k]; if (k > 0 && rk === sel) continue;
-    var big = n < (phone ? 4 : 10) || rk === sel, fs = phone ? (big ? 12 : 10.5) : (big ? 12 : 9.5), need = fs * 1.2 / rr, ok = true, j, a = RA[rk];
+    var big = n < (phone ? 4 : 10) || rk === sel, fs = 12, need = fs * 1.2 / rr, ok = true, j, a = RA[rk];
     for (j = 0; j < acc.length && ok; j++) { var dA = Math.abs(a - acc[j][0]); dA = Math.min(dA, 6.2832 - dA); if (dA < (need + acc[j][1]) / 2) ok = false; }
     if (!ok) continue;
     var t = cut(RING[rk][1].toLowerCase(), phone ? 13 : 19); g.font = (big ? 600 : 500) + ' ' + fs + 'px ' + SANS;
@@ -369,7 +376,9 @@ function rimLabels(g) {
     if (rk !== sel && (Math.min(x1, x2) < 2 || Math.max(x1, x2) > W - 2 || Math.min(y1, y2) < 2 || Math.max(y1, y2) > H - 2 || hitWords(Math.min(x1, x2) - 3, Math.min(y1, y2) - 3, Math.max(x1, x2) + 3, Math.max(y1, y2) + 3))) continue;
     acc.push([a, need]); n++;
     rimName(g, rk, rk === sel ? MINT : big ? INK : '#bdb4d6', fs, big ? 600 : 500, t, rr);
+    nb.push([Math.min(x1, x2) - 3, Math.min(y1, y2) - fs * 0.6, Math.max(x1, x2) + 3, Math.max(y1, y2) + fs * 0.6]);
   }
+  for (k = 0; k < nb.length; k++) words.push(nb[k]);
 }
 /* the curve radio: a freehand path, smoothed (Catmull-Rom); in the field its depth comes from the speed of the drag (fast = deeper) */
 function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
@@ -427,10 +436,17 @@ function pick(x, y, d, seen) {
 /* the 2D sound map's three nearest per artist (the threads of the maps act, both sizes) */
 function knn2() {
   if (KNN2) return; KNN2 = []; NB2 = [];
-  var i, k, xy = F.xy;
+  var i, k, xy = F.xy, ORD = [], RANK = [];
+  for (i = 0; i < N; i++) ORD.push(i); ORD.sort(function (p, q) { return xy[p][0] - xy[q][0] || p - q; }); for (i = 0; i < N; i++) RANK[ORD[i]] = i;
   for (i = 0; i < N; i++) {
-    var b = [[-1, 1e12], [-1, 1e12], [-1, 1e12]], x = xy[i][0], y = xy[i][1];
-    for (k = 0; k < N; k++) { if (k === i) continue; var dx = xy[k][0] - x, dy = xy[k][1] - y, d = dx * dx + dy * dy; if (d < b[2][1]) { b[2] = [k, d]; b.sort(function (p, q) { return p[1] - q[1]; }); } }
+    var b = [[-1, 1e12], [-1, 1e12], [-1, 1e12]], x = xy[i][0], y = xy[i][1], p0 = RANK[i], lo = p0 - 1, hi = p0 + 1;
+    /* a sweep outward along x: the same three nearest as checking every artist (ties go to the lower index), in a sliver of the time */
+    while (lo >= 0 || hi < N) {
+      var dl = lo >= 0 ? x - xy[ORD[lo]][0] : 1e12, dh = hi < N ? xy[ORD[hi]][0] - x : 1e12, use = dl <= dh ? lo-- : hi++, dd = Math.min(dl, dh);
+      if (dd * dd > b[2][1]) break;
+      k = ORD[use]; var dx = xy[k][0] - x, dy = xy[k][1] - y, d = dx * dx + dy * dy;
+      if (d < b[2][1] || (d === b[2][1] && k < b[2][0])) { b[2] = [k, d]; b.sort(function (p, q) { return p[1] - q[1] || p[0] - q[0]; }); }
+    }
     NB2.push([b[0][0], b[1][0], b[2][0]]);
     for (k = 0; k < 3; k++) if (b[k][0] > i || NB2[b[k][0]].indexOf(i) < 0) KNN2.push(i, b[k][0]);
   }
@@ -458,25 +474,28 @@ function hull(pts) {
 }
 
 /* ---------- drawing ---------- */
-var pathsDirty = true;
+var pathsDirty = true, GRID = null;
 function dot(g, x, y, r, fill) { g.fillStyle = fill; g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill(); }
 /* a point is two crisp discs: a wide dim one of the same hue (additive, so crowds brighten) and a sharp core */
-/* organic crisp pebbles: one irregular rounded outline per artist, seeded by its index, cached at unit radius */
+/* organic crisp pebbles: one irregular rounded outline per artist, seeded by its index, cached at unit radius as its control points
+   (drawn in screen coordinates each frame: a transform per shape cost more than the shape) */
 var PEB = [];
-function pebPath(i) {
-  var r = rng(i * 7919 + 17), n = 7 + Math.floor(r() * 3), k, a, rr, pts = [], p = new Path2D(), mx, my;
+function pebPts(i) {
+  var r = rng(i * 7919 + 17), n = 7 + Math.floor(r() * 3), k, a, rr, pts = [], o = new Float32Array(2 + n * 4);
   for (k = 0; k < n; k++) { a = k / n * 6.2832 + r() * 0.5; rr = 0.78 + r() * 0.3; pts.push([Math.cos(a) * rr, Math.sin(a) * rr]); }
-  mx = (pts[n - 1][0] + pts[0][0]) / 2; my = (pts[n - 1][1] + pts[0][1]) / 2; p.moveTo(mx, my);
-  for (k = 0; k < n; k++) { var q = pts[(k + 1) % n]; p.quadraticCurveTo(pts[k][0], pts[k][1], (pts[k][0] + q[0]) / 2, (pts[k][1] + q[1]) / 2); }
-  p.closePath(); return p;
+  o[0] = (pts[n - 1][0] + pts[0][0]) / 2; o[1] = (pts[n - 1][1] + pts[0][1]) / 2;
+  for (k = 0; k < n; k++) { var q = pts[(k + 1) % n]; o[2 + k * 4] = pts[k][0]; o[3 + k * 4] = pts[k][1]; o[4 + k * 4] = (pts[k][0] + q[0]) / 2; o[5 + k * 4] = (pts[k][1] + q[1]) / 2; }
+  return o;
 }
 function peb(g, i, x, y, r, fill, a) {
-  if (r < 1.6 || typeof Path2D === 'undefined') return dot(g, x, y, r, fill);
-  var p = PEB[i] || (PEB[i] = pebPath(i)); r *= 1.12;
-  g.fillStyle = fill; g.translate(x, y); g.scale(r, r); g.fill(p);
+  /* phone, mid-flight between two acts: a plain disc of the same size and color; the full mark returns the moment the field comes to rest */
+  if (r < 1.6 || (phone && blend < 1)) return dot(g, x, y, r, fill);
+  var o = PEB[i] || (PEB[i] = pebPts(i)), k, m = o.length; r *= 1.12;
+  g.fillStyle = fill; g.beginPath(); g.moveTo(x + o[0] * r, y + o[1] * r);
+  for (k = 2; k < m; k += 4) g.quadraticCurveTo(x + o[k] * r, y + o[k + 1] * r, x + o[k + 2] * r, y + o[k + 3] * r);
+  g.closePath(); g.fill();
   /* a rim and one highlight once a mark is big enough to carry them: the point reads as a thing, not a dab */
-  if (r >= 3.2) { g.lineWidth = 0.9 / r; g.strokeStyle = 'rgba(6,1,15,.5)'; g.stroke(p); if (a === undefined) a = 1; g.fillStyle = 'rgba(255,255,255,' + (0.26 * a).toFixed(3) + ')'; g.beginPath(); g.ellipse(-0.28, -0.34, 0.34, 0.22, -0.7, 0, 6.2832); g.fill(); }
-  g.scale(1 / r, 1 / r); g.translate(-x, -y);
+  if (r >= 3.2) { g.lineWidth = 0.9; g.strokeStyle = 'rgba(6,1,15,.5)'; g.stroke(); if (a === undefined) a = 1; g.fillStyle = 'rgba(255,255,255,' + (0.26 * a).toFixed(3) + ')'; g.beginPath(); g.ellipse(x - 0.28 * r, y - 0.34 * r, 0.34 * r, 0.22 * r, -0.7, 0, 6.2832); g.fill(); }
 }
 function cuts3(a) { var b = a.slice().sort(function (p, q) { return p - q; }), n = b.length; return n ? [b[Math.floor(n * 0.6)], b[Math.floor(n * 0.88)]] : [0, 0]; }
 function step3(w, T) { return w >= T[1] ? 2 : w >= T[0] ? 1 : 0; }
@@ -504,6 +523,8 @@ function colorRows(m) {
   if (m === 'hood') return [['color = the room\u2019s main family']];
   if (m === 'hand') return [[['press'], 'my press ', ['shuf'], 'shuffle ', ['auto'], 'auto-play']];
   if (m === 'first') { t = ['early ']; for (k = 0; k < 8; k++) t.push(sq(FIRSTC[k])); t.push(' late'); return [t]; }
+  /* the family key already sits in the what strip at the top: say so once instead of listing all fourteen twice */
+  var top = $('#key'); if (top && !top.hidden && top.children.length) return [['color = family, keyed at the top']];
   return famRows();
 }
 function walkTok() {
@@ -516,20 +537,13 @@ function walkTok() {
 }
 var LNK = [ln(MINT), 'my press ', ln(VIOLET), 'auto-play ', ln('#bcb6cc'), 'both'];
 function keyLines() {
-  var L = [], m = S.color || 'family', w = walkTok(), k, na, nl, gc, cr = [];
-  if (scene === C_COUNT) {
-    L.push(SZK); L.push([sq(MINT), 'my press ', sq(AMBER), 'shuffle ', sq(VIOLET), 'auto-play']); L.push([gstar(), 'my songs']);
-    if (w) L.push(w);
-  } else if (scene === C_HAND) {
-    L.push(SZK); L.push([ln(MINT), 'my press ', ln(VIOLET), 'auto-play']); L.push(THK);
+  var L = [], w = walkTok(), k, na, nl, gc;
+  if (scene === C_COUNT) { if (w) L.push(w); }
+  else if (scene === C_HAND) {
     if (S.rim >= 0) L.push([cut(RING[S.rim][1].toLowerCase(), phone ? 18 : 26) + ': ' + RD[S.rim][0] + ' mint, ' + RD[S.rim][1] + ' violet']);
-    else L.push([LOOKN[S.look]]);
     if (S.rt.length) L.push(['numbers = the walk, strongest line first']);
   } else if (scene === C_MAPS) {
-    L.push(SZK); cr = colorRows(m); for (k = 0; k < cr.length; k++) L.push(cr[k]);
-    if (S.mb < 0.5) L.push([ln(ICE), 'nearest in sound']); else { L.push(LNK); L.push(THK); }
-    if (!MAPS) L.push(['loading…']);
-    else if (S.grow) {
+    if (S.grow && MAPS) {
       gc = S.grow.c || 0; na = 0; nl = 0; var nq = 0;
       for (k = 0; k < N; k++) if (F.y0[k] < gc) na++;
       for (k = 0; k < MAPS.lp.length; k++) if (MAPS.lp[k][3] < gc) nl++;
@@ -537,20 +551,12 @@ function keyLines() {
       L.push([num(na) + ' artists · ' + nl + ' mint · ' + nq + ' violet' + (S.grow.done ? '' : ' …')]);
     } else if (w) L.push(w);
   } else if (scene === C_HOODS && MAPS) {
-    L.push(SZK); cr = colorRows(m); for (k = 0; k < cr.length; k++) L.push(cr[k]);
     if (S.grow && !S.grow.done && S.grow.hood) {
       gc = S.grow.c || 0; na = 0; nl = 0;
       for (k = 0; k < N; k++) if (F.y0[k] < gc) na++;
       for (k = 0; k < MAPS.le.length; k++) if (MAPS.le[k][3] < gc) nl++;
       L.push([num(na) + ' artists · ' + num(nl) + ' lines']);
     } else if (w) L.push(w);
-    else { L.push(THK); if (m === 'hood') L.push([['dash', ICE], 'across rooms']); }
-  } else if (scene === C_KEEP) {
-    L.push(['one dot = one song']); L.push([sq(MINT), 'my press ', sq(VIOLET), 'auto-play · bright = kept']);
-  } else if (scene === C_CODA) {
-    L.push(['one dot = 1 of 100 plays']); L.push([sq(MINT), 'my press ', sq(AMBER), 'shuffle ', sq(VIOLET), 'auto-play']); L.push(['top: frozen · bottom: newest']);
-  } else if (scene === C_RECORD) {
-    L.push([gstar(), 'my songs']); L.push(SZK);
   }
   return L;
 }
@@ -606,10 +612,11 @@ function drawKey(g, b) {
 }
 function rrect(g, x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 function badge(g, x, y, n, fill) {
-  dot(g, x, y, 6.5, fill); g.font = '600 ' + (n > 9 ? 8 : 9) + 'px ' + MONO; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = BG; g.fillText(String(n), x, y + 0.5); g.textAlign = 'left';
+  dot(g, x, y, n > 9 ? 10 : 9, fill); g.font = '600 12px ' + MONO; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = BG; g.fillText(String(n), x, y + 0.5); g.textAlign = 'left';
 }
 var words = [];
 function word(g, x, y, t, fs, w, mono, fill, fixed) {
+  fs = Math.max(12, fs);
   g.font = w + ' ' + fs + 'px ' + (mono ? MONO : SANS); g.textBaseline = 'middle'; g.textAlign = 'left';
   var tw = g.measureText(t).width, h = fs * 1.5, tries = fixed ? [[x, y]] : [[x, y], [x - tw - 20, y], [x, y + h], [x, y - h]], b = null, i, q, ok;
   for (i = 0; i < tries.length; i++) {
@@ -635,10 +642,59 @@ function domWords(now) {
   domC = out; domT = now; domStale = false;
   return out.slice();
 }
+function mapLines(g, ma, hot, gcut, fl) {
+  var LQ = MAPS.lq, LP = MAPS.lp, T3 = MAPS.t3, lists = [[LQ, T3.q, '139,111,214', 0], [LP, T3.p, '33,246,188', 1]], li, k, e, st3;
+  for (li = 0; li < 2; li++) for (k = 0; k < lists[li][0].length; k++) {
+    e = lists[li][0][k]; if (e[3] >= gcut || SA[e[0]] <= 0 || SA[e[1]] <= 0) continue;
+    var onl = hot >= 0 && (e[0] === hot || e[1] === hot), dl = fl >= 0 && F.f[e[0]] !== fl && F.f[e[1]] !== fl ? 0.2 : 1, both = e[4] === 1; if (both && li === 0) continue;
+    st3 = step3(e[2], lists[li][1]);
+    g.strokeStyle = 'rgba(' + (both ? '188,182,204' : lists[li][2]) + ',' + ((hot < 0 ? 0.42 + 0.1 * st3 : onl ? 1 : 0.04) * ma * dl).toFixed(3) + ')'; g.lineWidth = LW3[st3] + (onl ? 0.8 : 0); g.beginPath(); g.moveTo(SX[e[0]], SY[e[0]]); g.lineTo(SX[e[1]], SY[e[1]]); g.stroke();
+  }
+}
+function hoodLines(g, cmode, hh, hot2, hcut) {
+  var LE = MAPS.le, k, e;
+  for (k = 0; k < LE.length; k++) {
+    e = LE[k]; if (SA[e[0]] <= 0 || SA[e[1]] <= 0 || e[3] >= hcut) continue;
+    var ka = keyOf(e[0], cmode), same = ka !== -1 && ka === keyOf(e[1], cmode), al = same ? 0.14 + 0.36 * e[2] / 1000 : 0.05, lit = hot2 >= 0 && (e[0] === hot2 || e[1] === hot2);
+    if (S.fam >= 0 && F.f[e[0]] !== S.fam && F.f[e[1]] !== S.fam) al *= 0.2;
+    if (hh >= 0 && !(MAPS.c[e[0]] === hh && MAPS.c[e[1]] === hh)) al *= 0.2;
+    if (hot2 >= 0) al = lit ? 0.95 : al * 0.3;
+    g.strokeStyle = rgba(same ? colorOf(e[0], cmode) : ICE, Math.min(1, lit ? al : al * 1.6 + (same ? 0.12 : 0))); g.lineWidth = LW3[e[2] >= 350 ? 2 : e[2] >= 210 ? 1 : 0] + (lit ? 0.8 : 0); g.beginPath(); g.moveTo(SX[e[0]], SY[e[0]]); g.lineTo(SX[e[1]], SY[e[1]]); g.stroke();
+  }
+}
+/* j0, cap: draw from flat index j0 (both passes in a row) and stop after cap lines; returns where it stopped, or -1 when done */
+function ringEdges(g, la, hi, lk, j0, cap) {
+  var pass, k, e2, j, n = EDG.length, drawn = 0; j0 = j0 || 0; cap = cap || 1e9;
+  for (j = j0; j < 2 * n; j++) {
+    if (drawn >= cap) return j;
+    pass = j < n ? 0 : 1; k = j < n ? j : j - n;
+    e2 = EDG[k]; if (e2[3] !== pass || (pass === 0 && e2[5])) continue; drawn++;
+    var onE = hi >= 0 && (e2[0] === hi || e2[1] === hi), tE = false, q4;
+    for (q4 = 0; q4 < S.rt.length; q4++) if (S.rt[q4][0] === k) tE = true;
+    var alE = tE ? 1 : hi < 0 ? 0.24 + 0.1 * e2[4] : onE ? 1 : 0.035;
+    if (!tE && S.rt.length) alE *= phone ? 0.3 : 0.45;
+    g.strokeStyle = rgba(pass ? (e2[5] ? AMBER : MINT) : VIOLET, alE * la); g.lineWidth = LW3[e2[4]] + (onE ? 0.8 : 0) + (tE ? (phone ? 3 : 2) : 0);
+    g.beginPath(); edge(g, k, lk); g.stroke();
+  }
+  return -1;
+}
+/* a layer: drawn once at device pixels while its key holds, then copied 1:1 onto the field (same pixels at rest, no smoothing, no blur) */
+var LAY = {};
+function blitLayer(name, key, draw, alpha) {
+  var L = LAY[name]; if (!L) { L = LAY[name] = { c: doc.createElement('canvas'), key: '' }; L.g = L.c.getContext('2d'); }
+  if (L.c.width !== cv.width || L.c.height !== cv.height) { L.c.width = cv.width; L.c.height = cv.height; L.key = ''; }
+  if (L.key !== key) { L.g.setTransform(1, 0, 0, 1, 0, 0); L.g.clearRect(0, 0, L.c.width, L.c.height); L.g.setTransform(DPR, 0, 0, DPR, 0, 0); L.key = key; L.at = 0; }
+  /* a layer may be built over a few frames while it fades in (draw returns where it stopped), so no single frame carries all of it */
+  if (L.at >= 0) { L.at = draw(L.g, L.at); if (L.at === undefined) L.at = -1; if (L.at >= 0) dirty = true; }
+  if (alpha <= 0) return;
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = Math.min(1, alpha); ctx.imageSmoothingEnabled = false; ctx.drawImage(L.c, 0, 0); ctx.restore();
+}
+function viewKey() { return [W, H, DPR, Math.round(cam.cx * 10), Math.round(cam.cy * 10), Math.round(cam.r * 10), Math.round(view.z * 1000), Math.round(view.px * 10), Math.round(view.py * 10), dolly.toFixed(4)].join(); }
 function paint(now) {
   var g = ctx, i, k;
   g.setTransform(DPR, 0, 0, DPR, 0, 0); g.fillStyle = BG; g.fillRect(0, 0, W, H);
-  if (scene !== 1) { var gx, gy, gs = phone ? 24 : 30; g.fillStyle = 'rgba(188,211,255,.05)'; for (gy = gs; gy < H; gy += gs) for (gx = gs; gx < W; gx += gs) g.fillRect(gx, gy, 1, 1); }
+  if (scene !== 1) { var gs = phone ? 24 : 30; if (!GRID || GRID.k !== gs + 'x' + DPR) { var gc0 = doc.createElement('canvas'), gd = Math.round(gs * DPR); gc0.width = gd; gc0.height = gd; var gg = gc0.getContext('2d'); gg.fillStyle = BG; gg.fillRect(0, 0, gd, gd); gg.fillStyle = 'rgba(188,211,255,.05)'; gg.fillRect(0, 0, Math.max(1, Math.round(DPR)), Math.max(1, Math.round(DPR))); GRID = { k: gs + 'x' + DPR, p: g.createPattern(gc0, 'repeat') }; }
+    g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = GRID.p; g.fillRect(0, 0, cv.width, cv.height); g.setTransform(DPR, 0, 0, DPR, 0, 0); }
   layout(now); words = domWords(now); DW = words.slice(); KB = null; keySync();
   if (scene === C_RECORD && blend >= 1 && FINR) DW.push(FINR); else if (scene !== C_RECORD) { FINR = null; FINH = 0; }
   var inRing = scene === 1 && blend >= 1, field = scene !== 1, grown = reveal >= 8;
@@ -653,15 +709,9 @@ function paint(now) {
     var la = scene === 1 ? blend : 1 - blend, hi = S.rim, lk = S.lookB < 1 ? -1 : S.look, pass, e2;
     if (S.lookB < 1) la *= 0.3;
     if (lk === 2 && RL && scene === 1) for (k = 0; k < RL.C.isl.length; k++) { var il = RL.C.isl[k]; ring(g, ix(il[1]), iy(il[2]), il[3] / 1000 * cam.r * 1.02 + 5, rgba(FAMC[F.fam[il[0]]] || MUTE, 0.28 * la), 1); }
-    for (pass = 0; pass < 2; pass++) for (k = 0; k < EDG.length; k++) {
-      e2 = EDG[k]; if (e2[3] !== pass || (pass === 0 && e2[5])) continue;
-      var onE = hi >= 0 && (e2[0] === hi || e2[1] === hi), wE = e2[2] / 1000, tE = false, q4;
-      for (q4 = 0; q4 < S.rt.length; q4++) if (S.rt[q4][0] === k) tE = true;
-      var alE = tE ? 1 : hi < 0 ? 0.24 + 0.1 * e2[4] : onE ? 1 : 0.035;
-      if (!tE && S.rt.length) alE *= phone ? 0.3 : 0.45;
-      g.strokeStyle = rgba(pass ? (e2[5] ? AMBER : MINT) : VIOLET, alE * la); g.lineWidth = LW3[e2[4]] + (onE ? 0.8 : 0) + (tE ? (phone ? 3 : 2) : 0);
-      g.beginPath(); edge(g, k, lk); g.stroke();
-    }
+    /* the lines only change with the look, the lit name, the radio trail or the frame: drawn once into a layer, then laid down (faded by la) each frame */
+    if (lk >= 0) blitLayer('ring', [lk, hi, S.rt.map(function (q) { return q[0]; }).join('.'), W, H, DPR, phone, lk === 0 ? 0 : RL ? 1 : 0, Math.round(cam.cx * 10), Math.round(cam.cy * 10), Math.round(cam.r * 10), Math.round(RRING * 10), Math.round(LASP * 1000), Math.round(RPX[0] * 10), Math.round(RPY[0] * 10)].join(), function (gg, j0) { return ringEdges(gg, 1, hi, lk, j0, la < 1 && phone ? 500 : 0); }, la);
+    else ringEdges(g, la, hi, lk);
     if (scene === 1 && blend >= 1 && S.rt.length) for (k = 0; k < S.rt.length; k++) { var rtE = EDG[S.rt[k][0]], rto = S.rt[k][1], rtc = rtE[3] ? (rtE[5] ? AMBER : MINT) : VIOLET; ring(g, RPX[rto], RPY[rto], phone ? 9 : 7, rtc, phone ? 2 : 1.5); badge(g, RPX[rto] - 9, RPY[rto] - 9, k + 1, rtc); }
     if (scene === 1 && blend >= 1) for (k = 0; k < RING.length; k++) {
       var fcol = FAMC[F.fam[RF[k]]] || MUTE;
@@ -680,25 +730,14 @@ function paint(now) {
   if (MAPS && S.mb > 0.01 && (scene === C_MAPS || (from === C_MAPS && blend < 1))) {
     var ma = (scene === C_MAPS ? blend : 1 - blend) * S.mb * (S.like.seq ? 0.35 : 1), hot = S.now >= 0 ? S.now : S.hover, LQ = MAPS.lq, LP = MAPS.lp, e, gcut = S.grow && scene === C_MAPS ? S.grow.c : 9, fl = S.fam;
     if (!MAPS.t3) { MAPS.t3 = { p: cuts3(LP.map(function (q) { return q[2]; })), q: cuts3(LQ.map(function (q) { return q[2]; })) }; var kp = {}, kq = {}; LP.forEach(function (q) { kp[Math.min(q[0], q[1]) + ',' + Math.max(q[0], q[1])] = 1; }); LQ.forEach(function (q) { kq[Math.min(q[0], q[1]) + ',' + Math.max(q[0], q[1])] = 1; }); LP.forEach(function (q) { q[4] = kq[Math.min(q[0], q[1]) + ',' + Math.max(q[0], q[1])] ? 1 : 0; }); LQ.forEach(function (q) { q[4] = kp[Math.min(q[0], q[1]) + ',' + Math.max(q[0], q[1])] ? 1 : 0; }); }
-    var T3 = MAPS.t3, lists = [[LQ, T3.q, '139,111,214', 0], [LP, T3.p, '33,246,188', 1]], li, st3;
-    for (li = 0; li < 2; li++) for (k = 0; k < lists[li][0].length; k++) {
-      e = lists[li][0][k]; if (e[3] >= gcut || SA[e[0]] <= 0 || SA[e[1]] <= 0) continue;
-      var onl = hot >= 0 && (e[0] === hot || e[1] === hot), dl = fl >= 0 && F.f[e[0]] !== fl && F.f[e[1]] !== fl ? 0.2 : 1, both = e[4] === 1; if (both && li === 0) continue;
-      st3 = step3(e[2], lists[li][1]);
-      g.strokeStyle = 'rgba(' + (both ? '188,182,204' : lists[li][2]) + ',' + ((hot < 0 ? 0.42 + 0.1 * st3 : onl ? 1 : 0.04) * ma * dl).toFixed(3) + ')'; g.lineWidth = LW3[st3] + (onl ? 0.8 : 0); g.beginPath(); g.moveTo(SX[e[0]], SY[e[0]]); g.lineTo(SX[e[1]], SY[e[1]]); g.stroke();
-    }
+    if (blend >= 1 && S.mb === S.mt && !(S.grow && !S.grow.done)) blitLayer('net', ['maps', hot, fl, gcut, ma.toFixed(3), S.mb, viewKey()].join(), function (gg) { mapLines(gg, ma, hot, gcut, fl); }, 1);
+    else mapLines(g, ma, hot, gcut, fl);
   }
   /* the rooms: the graph's own edges (any hand), colored when both ends share the color key; a crisp hull around each of the eight */
   if (MAPS && scene === C_HOODS && blend >= 1) {
     var LE = MAPS.le, cmode = S.color || 'hood', hh = S.hoodHi, hot2 = S.now >= 0 ? S.now : S.hover, hcut = S.grow ? S.grow.c : 9;
-    for (k = 0; k < LE.length; k++) {
-      e = LE[k]; if (SA[e[0]] <= 0 || SA[e[1]] <= 0 || e[3] >= hcut) continue;
-      var ka = keyOf(e[0], cmode), same = ka !== -1 && ka === keyOf(e[1], cmode), al = same ? 0.14 + 0.36 * e[2] / 1000 : 0.05, lit = hot2 >= 0 && (e[0] === hot2 || e[1] === hot2);
-      if (S.fam >= 0 && F.f[e[0]] !== S.fam && F.f[e[1]] !== S.fam) al *= 0.2;
-      if (hh >= 0 && !(MAPS.c[e[0]] === hh && MAPS.c[e[1]] === hh)) al *= 0.2;
-      if (hot2 >= 0) al = lit ? 0.95 : al * 0.3;
-      g.strokeStyle = rgba(same ? colorOf(e[0], cmode) : ICE, Math.min(1, lit ? al : al * 1.6 + (same ? 0.12 : 0))); g.lineWidth = LW3[e[2] >= 350 ? 2 : e[2] >= 210 ? 1 : 0] + (lit ? 0.8 : 0); g.beginPath(); g.moveTo(SX[e[0]], SY[e[0]]); g.lineTo(SX[e[1]], SY[e[1]]); g.stroke();
-    }
+    if (!(S.grow && !S.grow.done)) blitLayer('net', ['hoods', cmode, hh, hot2, S.fam, hcut, viewKey()].join(), function (gg) { hoodLines(gg, cmode, hh, hot2, hcut); }, 1);
+    else hoodLines(g, cmode, hh, hot2, hcut);
     if (cmode === 'hood') {
       var hp = [], ci2, nh2 = Math.min(8, MAPS.cm.length);
       for (ci2 = 0; ci2 < nh2; ci2++) hp.push([]);
@@ -734,7 +773,7 @@ function paint(now) {
     }
     /* labels after every gold dot is down, and never on top of another gold dot */
     if (scene === C_RECORD) {
-      var lfs = phone ? 10.5 : 11.5, lh2 = lfs * 0.75 + 2, lt, ltw, lc, lx, ly, lok, q2;
+      var lfs = 12, lh2 = lfs * 0.75 + 2, lt, ltw, lc, lx, ly, lok, q2;
       g.font = '500 ' + lfs + 'px ' + MONO;
       for (k = 0; k < SONG.length; k++) {
         if (!(S.mine === k || k < (phone ? 4 : 8))) continue;
@@ -748,11 +787,11 @@ function paint(now) {
         if (lok) word(g, lx, ly, lt, lfs, 500, true, GOLD);
         else if (S.mine === k) word(g, SPX[k] + 9, SPY[k], lt, lfs, 500, true, GOLD);
       }
+      for (k = 0; k < SONG.length; k++) words.push([SPX[k] - 10, SPY[k] - 10, SPX[k] + 10, SPY[k] + 10]);
     }
   }
   /* the demo stroke: once the field is up and nothing has been touched, a curve draws itself and its stops light, so the radio needs no words */
   if (DEMO.on && (S.drag || S.line || S.now >= 0 || !isField(scene))) DEMO.on = false;
-  if (!DEMO.on && DEMO.n < 2 && isField(scene) && reveal >= 8 && blend >= 1 && !S.line && S.now < 0 && !S.drag && DEMO.last && now - DEMO.last > (DEMO.n ? 30000 : 4500)) demoStart(now);
   if (DEMO.on) {
     var ddt = now - DEMO.t0, P0 = DEMO.a, du = Math.min(1, ddt / 2400);
     if (ddt > 6500) { DEMO.on = false; DEMO.last = now; }
@@ -783,7 +822,7 @@ function paint(now) {
   if (isField(scene) && (S.zb !== 0 || (S.pinch && S.pinch.mode === 'depth'))) {
     var dx0 = W - 16, dy0 = H * 0.3, dh = H * 0.3, dyz = dy0 + dh * (1 - (S.zb + 1) / 2);
     g.fillStyle = LINE; g.fillRect(dx0 - 1, dy0, 2, dh); g.fillStyle = ICE; g.fillRect(dx0 - 6, Math.round(dyz) - 1, 12, 3);
-    g.font = '500 10px ' + MONO; g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillStyle = MUTE; g.fillText('deep', dx0 - 8, dy0 + 5); g.fillText('near', dx0 - 8, dy0 + dh - 5); g.textAlign = 'left';
+    g.font = '500 12px ' + MONO; g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillStyle = MUTE; g.fillText('deep', dx0 - 8, dy0 + 5); g.fillText('near', dx0 - 8, dy0 + dh - 5); g.textAlign = 'left';
   }
   /* whose hand: the pair, 1 then 2, tied by a dashed ice line */
   if (S.wh && S.wh.pair && isField(scene)) {
@@ -807,13 +846,15 @@ function paint(now) {
   if (scene === 0 && blend >= 1 && !grown) {
     var heard = 0; for (k = 0; k < N; k++) if (F.y0[k] < reveal) heard++;
     g.font = '600 ' + (phone ? 36 : 68) + 'px ' + SANS; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
-    if (phone) { g.fillStyle = 'rgba(6,1,15,.82)'; g.fillRect(8, H - 36 - 34, Math.max(g.measureText(String(heard)).width + 20, 250), 70); }
-    g.fillStyle = INK;
+    /* on a phone the label takes two short lines so it ends before the zoom chips; on a desk the count starts right of the acts rail */
+        g.fillStyle = INK;
     /* under the what strip on every width: the strip is centered on desk and reaches the count's column below about 1300px */
-    var we = document.getElementById('what'), wb = we ? we.offsetTop + we.offsetHeight : 0, wy = phone ? H - 36 - NBp : Math.max(110, wb + 64);
-    g.fillText(String(heard).replace(/\B(?=(\d{3})+(?!\d))/g, ','), phone ? 14 : 220, wy);
-    g.font = '500 ' + (phone ? 12 : 11.5) + 'px ' + MONO; g.fillStyle = MUTE;
-    g.fillText('artists, in the order i first heard them', phone ? 14 : 222, wy + (phone ? 16 : 22));
+    var we = document.getElementById('what'), wb = we ? we.offsetTop + we.offsetHeight : 0, wy = phone ? wb + 46 : Math.max(110, wb + 64);
+    var dr = phone ? null : document.querySelector('.dots'), dx = dr && dr.offsetParent ? Math.max(220, Math.round(dr.getBoundingClientRect().right) + 28) : 220; if (!phone && html.classList.contains('drawer')) dx = Math.max(dx, Math.min(520, W * 0.44) + 24);
+    g.fillText(String(heard).replace(/\B(?=(\d{3})+(?!\d))/g, ','), phone ? 14 : dx, wy);
+    g.font = '500 12px ' + MONO; g.fillStyle = MUTE;
+    if (phone) { g.fillText('artists, in the order', 14, wy + 16); g.fillText('i first heard them', 14, wy + 31); }
+    else g.fillText('artists, in the order i first heard them', dx + 2, wy + 22);
   }
   if (scene === 0 && blend >= 1 && grown) for (k = 0; k < (phone ? 5 : 10); k++) { i = TOP[k]; if (i !== S.now && i !== S.hover) word(g, SX[i] + SR[i] + 6, SY[i], names[i], phone ? 14.5 - k * 0.6 : 22 - k * 1.1, k < 3 ? 600 : 500, false, INK); }
   /* the rooms: a numeral and the family that fills each, at its center; the color is the room */
@@ -829,7 +870,7 @@ function paint(now) {
       word(g, hx, hy, lab, phone ? 11 : 15, 600, true, hoodCol(ci), S.hoodHi === ci);
       if (S.hoodHi === ci) word(g, hx, hy + (phone ? 15 : 17), sub, phone ? 10 : 10.5, 500, true, MUTE, S.hoodHi === ci);
     }
-    if (!phone) for (k = 0; k < 8; k++) { i = TOP[k]; if (i !== S.now && i !== S.hover && SA[i] > 0.5) word(g, SX[i] + SR[i] + 4, SY[i], names[i], 11, 500, false, INK); }
+    /* the rooms act names rooms, not artists: a tapped or hovered artist still gets its name */
   }
   if (scene === C_MAPS && blend >= 1 && MAPS && S.mb >= 0.99 && !phone && !(S.grow && !S.grow.done)) for (k = 0; k < 10; k++) { i = TOP[k]; if (i !== S.now && i !== S.hover && SA[i] > 0.5) word(g, SX[i] + SR[i] + 4, SY[i], names[i], 11, 500, false, ICE); }
   if (inRing && S.lookB >= 1) {
@@ -852,12 +893,14 @@ function finale(g, now) {
   if (!S.finT0) { S.finT0 = now + 900; dirty = true; }
   var a = Math.min(1, Math.max(0, (now - S.finT0) / 1800)); if (a <= 0) { dirty = true; return; }
   if (a < 1) dirty = true;
-  var x0 = leftCol(), cx = x0 + (W - x0) / 2, big = phone ? Math.min(27, (W - 40) / 12) : Math.min(54, (W - x0 - 80) / 13), mid = phone ? 13 : 18, sm = phone ? 10.5 : 13, gap = phone ? 4 : 10;
+  var x0 = leftCol(), cx = x0 + (W - x0) / 2, big = phone ? Math.min(27, (W - 40) / 12) : Math.min(54, (W - x0 - 80) / 13), mid = phone ? 13 : 18, sm = phone ? 12 : 13, gap = phone ? 4 : 10;
   var hs = [big, mid, mid, mid, sm], tot = 0, k; for (k = 0; k < hs.length; k++) tot += hs[k] * 1.25 + gap; tot -= gap;
-  var y = phone ? H - NBp - 22 - tot : H - 60 - tot, ya = y; FINH = Math.round(tot + 30 + (phone ? 8 : 40)); if (!phone) cx = x0 + (W - x0 - 300) / 2;
+  /* on a desk the block ends above the zoom row, so no line of it runs under a control */
+  var zt = H - 60; if (!phone && zc && !zc.hidden) { var zr = zc.getBoundingClientRect(); if (zr.height) zt = Math.min(zt, zr.top - stage.getBoundingClientRect().top - 16); }
+  var y = phone ? H - NBp - 22 - tot : zt - tot, ya = y; FINH = Math.round(tot + 30 + (phone ? 8 : 40)); if (!phone) cx = x0 + (W - x0 - 300) / 2;
   g.save(); g.globalAlpha = a * 0.84; g.fillStyle = BG; g.fillRect(x0 + 8, y - 16, (phone ? W : W - 300) - x0 - 16, tot + 30); g.restore();
   g.save(); g.globalAlpha = a; g.textAlign = 'center'; g.textBaseline = 'top';
-  for (k = 0; k < FIN.length; k++) { g.font = (k === 0 ? 600 : k === 2 || k === 3 ? 600 : 400) + ' ' + hs[k] + 'px ' + SANS; g.fillStyle = k === 2 || k === 3 ? MINT : k === 4 ? GOLD : k === 0 ? INK : '#cfc7e8'; var line = FIN[k]; if (k === 2 && phone) line = 'my press crosses a family a little more often,'; while (g.measureText(line).width > (phone ? W - 32 : W - x0 - 340) && hs[k] > 9) { hs[k] -= 1; g.font = (k === 0 ? 600 : 400) + ' ' + hs[k] + 'px ' + SANS; } g.fillText(line, cx, ya); ya += hs[k] * 1.25 + gap; }
+  for (k = 0; k < FIN.length; k++) { g.font = (k === 0 ? 600 : k === 2 || k === 3 ? 600 : 400) + ' ' + hs[k] + 'px ' + SANS; g.fillStyle = k === 2 || k === 3 ? MINT : k === 4 ? GOLD : k === 0 ? INK : '#cfc7e8'; var line = FIN[k]; if (k === 2 && phone) line = 'my press crosses a family a little more often,'; if (k === 4 && phone) line = 'my 23 songs in gold sit between the rooms.'; while (g.measureText(line).width > (phone ? W - 32 : W - x0 - 340) && hs[k] > 12) { hs[k] -= 1; g.font = (k === 0 ? 600 : 400) + ' ' + hs[k] + 'px ' + SANS; } g.fillText(line, cx, ya); ya += hs[k] * 1.25 + gap; }
   g.restore();
   FINR = [x0 + 8, y - 16, (phone ? W : W - 300) - 8, y + tot + 14];
 }
@@ -876,8 +919,8 @@ function wbox(x0, y0, x1, y1) { words.push([x0 - 3, y0 - 3, x1 + 3, y1 + 3]); }
 function pips(g) {
   var rows = scene === C_KEEP ? [['my press', 42, MINT], ['auto-play', 16, VIOLET]] : [['the frozen export, of 100 plays', [19, 17, 64]], ['the newest months, of 100 plays', [0, 1.5, 75]]];
   var lit = 1; if (scene === C_KEEP) { if (!S.keepT0) S.keepT0 = performance.now(); lit = reduce ? 1 : ease((performance.now() - S.keepT0) / 1800); }
-  var xl = phone || !html.classList.contains('drawer') ? 0 : leftCol(), cols = phone ? 20 : 25, cell = Math.min((W - xl - 60) / cols, phone ? 10 : 16), rowsN = 100 / cols, bh = rowsN * cell, gap = phone ? 44 : 56;
-  var x0 = Math.round(xl + (W - xl - cols * cell) / 2), y0 = Math.round(cam.cy - (rows.length * bh + gap) / 2 - (phone ? 30 : 0)), r = cell * 0.3, k, i, c, rr, fs = phone ? 10.5 : 12, tw;
+  var xl = phone || !html.classList.contains('drawer') ? 0 : leftCol(), cols = phone ? 20 : 25, cell = Math.min((W - xl - 60) / cols, phone ? 10 : 16), rowsN = 100 / cols, bh = rowsN * cell, gap = phone ? 60 : 56;
+  var x0 = Math.round(xl + (W - xl - cols * cell) / 2), y0 = Math.round(cam.cy - (rows.length * bh + gap) / 2 - (phone ? 30 : 0)), r = cell * 0.3, k, i, c, rr, fs = 12, tw;
   if (phone) { var we = document.getElementById('what'); if (we) y0 = Math.max(y0, we.offsetTop + we.offsetHeight + 26); }
   PG = { x0: x0, y0: y0, cell: cell, bh: bh, gap: gap, cols: cols, rx: 0, ry: 0 };
   for (k = 0; k < rows.length; k++) {
@@ -905,9 +948,9 @@ function pips(g) {
   }
   /* the first hearing: a 60 second ruler; the like lands at 47 seconds (median) */
   if (scene === C_KEEP && lit >= 1) {
-    var ry = y0 + rows.length * (bh + gap) - gap + (phone ? 40 : 52), rw = cols * cell, t;
+    var ry = y0 + rows.length * (bh + gap) - gap + (phone ? 58 : 60), rw = cols * cell, t;
     g.strokeStyle = LINE; g.lineWidth = 1; g.beginPath(); g.moveTo(x0, ry); g.lineTo(x0 + rw, ry); g.stroke();
-    g.font = '500 ' + (phone ? 10 : 11) + 'px ' + MONO; g.textBaseline = 'top'; g.fillStyle = MUTE;
+    g.font = '500 12px ' + MONO; g.textBaseline = 'top'; g.fillStyle = MUTE;
     for (t = 0; t <= 60; t += 10) { var tx = x0 + rw * t / 60; g.strokeStyle = t % 30 ? LINE : MUTE; g.beginPath(); g.moveTo(tx, ry - (t % 30 ? 3 : 5)); g.lineTo(tx, ry + (t % 30 ? 3 : 5)); g.stroke(); if (t === 0 || t === 60) { g.textAlign = t ? 'right' : 'left'; g.fillText(t + ' s', tx, ry + 8); } }
     var mx = x0 + rw * 47 / 60, rl = phone ? '47 s: the like lands' : '47 s in: the like lands, on the first hearing', rlx = Math.min(Math.max(mx, x0 + 90), x0 + rw - 90);
     dot(g, mx, ry, phone ? 4 : 5, MINT); g.fillStyle = MINT; g.textAlign = 'center'; g.textBaseline = 'bottom'; g.fillText(rl, rlx, ry - 10);
@@ -923,7 +966,7 @@ function countdown(g, now) {
 
 /* ---------- callouts: the card's sentences, one at a time, each tied by a one-pixel leader to the thing it names ----------
    the sentences live in the template (each act's ol.cl, read by screen readers too); the anchors come from this frame's geometry */
-var ACC = [ICE, MINT, ICE, VIOLET, MINT, AMBER, GOLD], CLMS = 4000;
+var ACC = [ICE, MINT, ICE, VIOLET, MINT, AMBER, GOLD], CLMS = 6500;
 var CL = { list: null, k: -1, sc: -1, to: 0, one: null, at: {} };
 var LOOKS = ['straight: names on the rim, grouped by family; straight lines inside.', 'gathered: lines that share a road are pulled together.', 'islands: one per family; a curve crosses families.', 'arcs: my press above in mint, auto-play below.'];
 var NSAY = { hood: 'colored by room: drawn from what followed what alone.', family: 'colored by family; no room was told a family.', first: 'colored by first heard, in eight cuts of the log.' };
@@ -932,7 +975,7 @@ function clItems(sc) {
   return Array.prototype.slice.call(act.querySelectorAll('.cl li')).filter(function (li) { var d = li.getAttribute('data-v'); return d === null || sc !== C_MAPS || d === v; }).map(function (li) { return { t: li.textContent, at: li.getAttribute('data-at') }; });
 }
 function tmLabel() {
-  var on = !!(CL.list && CL.k >= 0), s = on ? 'point it out · ' + (CL.k + 1) + ' of ' + CL.list.length : 'point it out';
+  var on = !!(CL.list && CL.k >= 0), s = on ? 'next thing to see \u00b7 ' + (CL.k + 1) + ' of ' + CL.list.length : 'show me what to look at';
   $$('[data-tm]').forEach(function (b) { if (b.textContent !== s) b.textContent = s; b.classList.toggle('on', on); });
 }
 function clReady() {
@@ -945,8 +988,8 @@ function clReady() {
   return true;
 }
 function clStop() { clearTimeout(CL.to); var had = CL.list || CL.one; CL.list = null; CL.k = -1; CL.one = null; tmLabel(); if (had) wake(); }
-function clStart(delay) {
-  clearTimeout(CL.to); CL.one = null; CL.at = {}; CL.sc = scene; CL.list = clItems(scene); CL.k = -1;
+function clStart(delay, auto) {
+  clearTimeout(CL.to); CL.one = null; CL.at = {}; CL.sc = scene; CL.list = clItems(scene); CL.k = -1; CL.auto = !!auto;
   if (!CL.list.length) { CL.list = null; tmLabel(); return; }
   tmLabel(); CL.to = setTimeout(clStep, delay || 0);
 }
@@ -955,12 +998,12 @@ function clStep() {
   if (!clReady()) { CL.to = setTimeout(clStep, 400); return; }
   CL.k++;
   if (CL.k >= CL.list.length) { CL.list = null; CL.k = -1; tmLabel(); wake(); return; }
-  tmLabel(); wake(); CL.to = setTimeout(clStep, CLMS);
+  tmLabel(); wake();
+  if (CL.auto) CL.to = setTimeout(clStep, CLMS);
 }
-/* one callout for a press of a chip: it replaces the sequence and leaves after the same 4 s */
+/* one callout for a press of a chip: it replaces the sequence and stays until the next press, a touch on the field or another act */
 function say(t, at) {
   clearTimeout(CL.to); CL.list = null; CL.k = -1; CL.at = {}; CL.one = { t: t, at: at, sc: scene }; tmLabel(); wake();
-  CL.to = setTimeout(function () { CL.one = null; wake(); }, CLMS + 500);
 }
 function inDW(x, y) {
   if (x < 8 || x > W - (phone ? 40 : 8) || y < (phone ? Math.max(56, WBp) : 8) || y > H - 8 - NBp) return true;
@@ -1053,13 +1096,24 @@ function clCur() {
   if (CL.list && CL.k >= 0 && CL.sc === scene) return CL.list[CL.k];
   return null;
 }
+function inRingC(bw, bh, a) {
+  var ux = cam.cx - a[0], uy = cam.cy - a[1], ul = Math.hypot(ux, uy) || 1, t, q, o; ux /= ul; uy /= ul;
+  for (t = 0; t <= 0.46; t += 0.05) {
+    var mx = cam.cx + ux * RRING * t, my = cam.cy + uy * RRING * t, bx = mx - bw / 2, by = my - bh / 2, ok = true;
+    [[bx, by], [bx + bw, by], [bx, by + bh], [bx + bw, by + bh]].forEach(function (p) { if (Math.hypot(p[0] - cam.cx, p[1] - cam.cy) > RRING + 10) ok = false; });
+    if (!ok || (a[0] > bx - 8 && a[0] < bx + bw + 8 && a[1] > by - 8 && a[1] < by + bh + 8)) continue;
+    for (q = 0; ok && q < words.length; q++) { o = words[q]; if (!(bx + bw + 4 < o[0] || bx - 4 > o[2] || by + bh + 4 < o[1] || by - 4 > o[3])) ok = false; }
+    if (ok) return [Math.round(bx), Math.round(by)];
+  }
+  return null;
+}
 function clDraw(g) {
   CLB = null;
   var it = clCur(); if (!it || !clReady()) return;
   var key = (CL.one ? 'one' : CL.k) + ':' + it.at;
   if (!(key in CL.at)) CL.at[key] = anchorOf(it.at);
   var f = CL.at[key], a = f && f(); if (!a || a[0] < 0 || a[0] > W || a[1] < 0 || a[1] > H) return;
-  var ac = ACC[scene], t = it.t.replace('{n}', a[3] != null ? a[3] : ''), fs = 13, lh = Math.round(fs * 1.4), pad = 10, mw = phone ? Math.min(250, W - 56) : 280;
+  var ac = ACC[scene], t = it.t.replace('{n}', a[3] != null ? a[3] : ''), fs = 13, lh = Math.round(fs * 1.4), pad = 10, mw = phone ? (scene === C_HAND ? 150 : Math.min(250, W - 56)) : 280;
   if (a[4]) a[4](g);
   g.font = '500 ' + fs + 'px ' + SANS; g.textBaseline = 'middle'; g.textAlign = 'left';
   var ws = t.split(' '), lines = [], cur = '', q, tw = 0;
@@ -1071,7 +1125,9 @@ function clDraw(g) {
   c8.forEach(function (d) { var l = Math.hypot(d[0], d[1]); dirs.push([d[0] / l, d[1] / l]); });
   dirs.sort(function (p, r2) { return (r2[0] * vx + r2[1] * vy) - (p[0] * vx + p[1] * vy); });
   var ds = scene === C_HAND ? [150, 190, 60, 100] : [28, 56, 96, 150, 210, 280], top = phone ? Math.max(56, WBp) : 10, hb = H - 10 - NBp, rgt = W - (phone ? 40 : 10), box = null, pass, di, dk, best = null, bestS = Infinity, ALL = words.concat(DW, KB ? [KB] : []);
-  for (pass = 0; pass < 3 && !box; pass++) for (dk = 0; dk < ds.length && !box; dk++) for (di = 0; di < dirs.length && !box; di++) {
+  var best1 = null, best1S = Infinity;
+  if (scene === C_HAND) box = inRingC(bw, bh, a);
+  for (pass = 0; pass < 3 && !box; pass++) { for (dk = 0; dk < ds.length && !box; dk++) for (di = 0; di < dirs.length && !box; di++) {
     var d0 = dirs[di], px = a[0] + d0[0] * (rr + ds[dk]), py = a[1] + d0[1] * (rr + ds[dk]), bx = px + d0[0] * bw / 2 - bw / 2, by = py + d0[1] * bh / 2 - bh / 2;
     if (bx < 10 || by < top || bx + bw > rgt || by + bh > hb) continue;
     if (a[0] > bx - rr - 4 && a[0] < bx + bw + rr + 4 && a[1] > by - rr - 4 && a[1] < by + bh + rr + 4) continue;
@@ -1079,8 +1135,10 @@ function clDraw(g) {
     if (pass === 2) { var sc2 = (rr + ds[dk]) * 2; for (q = 0; q < ALL.length; q++) { var o2 = ALL[q], ow = Math.min(bx + bw, o2[2]) - Math.max(bx, o2[0]), oh = Math.min(by + bh, o2[3]) - Math.max(by, o2[1]); if (ow > 0 && oh > 0) sc2 += ow * oh; } if (sc2 < bestS) { bestS = sc2; best = [Math.round(bx), Math.round(by)]; } continue; }
     var L3 = pass === 0 ? words : DW.concat(KB ? [KB] : []), ok = true;
     for (q = 0; ok && q < L3.length; q++) { var o = L3[q]; if (!(bx + bw + 4 < o[0] || bx - 4 > o[2] || by + bh + 4 < o[1] || by - 4 > o[3])) ok = false; }
+    if (ok && pass === 1) { var s1 = (rr + ds[dk]) * 2; for (q = 0; q < words.length; q++) { var o1 = words[q], w1 = Math.min(bx + bw, o1[2]) - Math.max(bx, o1[0]), h1 = Math.min(by + bh, o1[3]) - Math.max(by, o1[1]); if (w1 > 0 && h1 > 0) s1 += w1 * h1; } if (s1 < best1S) { best1S = s1; best1 = [Math.round(bx), Math.round(by)]; } continue; }
     if (ok) box = [Math.round(bx), Math.round(by)];
   }
+  if (pass === 1 && best1) box = best1; }
   if (!box) box = best || [Math.round(Math.max(10, Math.min(rgt - bw, a[0] - bw / 2))), Math.round(Math.max(top, Math.min(hb - bh, a[1] + rr + 24)))];
   var X = box[0], Y = box[1], ex = Math.max(X, Math.min(a[0], X + bw)), ey = Math.max(Y, Math.min(a[1], Y + bh)), an = Math.atan2(ey - a[1], ex - a[0]);
   g.strokeStyle = ac; g.lineWidth = 1; g.beginPath(); g.moveTo(a[0] + Math.cos(an) * rr, a[1] + Math.sin(an) * rr); g.lineTo(ex, ey); g.stroke();
@@ -1097,7 +1155,7 @@ function clDraw(g) {
 
 /* ---------- the loop ---------- */
 function tick() { if (!raf) raf = requestAnimationFrame(step); }
-function canSpin(now) { return !reduce && (scene === 0 || scene === C_RECORD) && !S.drag && !S.pinch && !VA && view.z <= 1.05 && blend >= 1 && !S.line && S.hover < 0 && now - lastIn > 1500; }
+function canSpin(now) { return false && !reduce && (scene === 0 || scene === C_RECORD) && !S.drag && !S.pinch && !VA && view.z <= 1.05 && blend >= 1 && !S.line && S.hover < 0 && now - lastIn > 1500; }
 function demoStart(now) {
   var c = [], k, t, a, b, d, bd, best, m;
   for (k = 0; k < Math.min(60, TOP.length); k++) { t = TOP[k]; if (SA[t] > 0.5 && SX[t] > 40 && SX[t] < W - 40 && SY[t] > 110 && SY[t] < H - 60) c.push(t); }
@@ -1117,7 +1175,7 @@ function step(now) {
   /* a slow turn needs 30 frames a second, not 120: the frames go to the hand */
   if (spin && !other && !dirty && now - lastPaint < 30) { tick(); return; }
   /* while the page scrolls, the crossfade paints at 30 a second so the scroll itself keeps its frames */
-  if (phone && now - lastScroll < 250 && now - lastPaint < 30) { tick(); return; }
+  if (now - lastScroll < 250 && now - lastPaint < 30) { tick(); return; }
   if (spin) yaw += 0.0000698 * Math.min(60, now - (last || now));
   last = now; lastPaint = now;
   paint(now); zcSync();
@@ -1265,11 +1323,11 @@ var ZI = { find: '<circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14.5 14.5"/
 var findB = null, zfEl = null, gkEl = null, gkDone = false;
 function zbtn(kind, label) {
   var b = doc.createElement('button'); b.type = 'button'; b.className = 'chip z-' + kind; b.setAttribute('aria-label', label); b.title = label;
-  b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true">' + ZI[kind] + '</svg><span>' + ({ find: 'find', draw: 'draw a radio', fit: 'fit', zin: 'in', zout: 'out' }[kind] || '') + '</span>'; return b;
+  b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true">' + ZI[kind] + '</svg><span>' + ({ find: 'find', draw: 'draw a line to play', fit: 'fit', zin: 'zoom in', zout: 'zoom out' }[kind] || '') + '</span>'; return b;
 }
 function zcBuild() {
   zc = doc.createElement('div'); zc.id = 'zc'; zc.hidden = true;
-  findB = zbtn('find', 'find an artist'); drawB = zbtn('draw', 'draw a curve for a radio'); fitB = zbtn('fit', 'zoom back out to fit');
+  findB = zbtn('find', 'find an artist'); drawB = zbtn('draw', 'drag a line across the map: the artists along it play in order'); fitB = zbtn('fit', 'zoom back out to fit');
   var zi = zbtn('zin', 'zoom in'), zo = zbtn('zout', 'zoom out');
   drawB.setAttribute('aria-pressed', 'false');
   zfEl = doc.createElement('div'); zfEl.className = 'zf'; zfEl.hidden = true;
@@ -1282,12 +1340,14 @@ function zcBuild() {
   zi.addEventListener('click', function () { zoomTo(W / 2, H / 2, view.z * 1.6, 200); }); zo.addEventListener('click', function () { zoomTo(W / 2, H / 2, view.z / 1.6, 200); });
   drawB.addEventListener('click', function () { S.drawArm = !S.drawArm; zcSync(true); });
   [findB, drawB, fitB, zi, zo].forEach(function (x) { zc.appendChild(x); }); zc.appendChild(zfEl); stage.appendChild(zc);
-  gkEl = doc.createElement('div'); gkEl.id = 'gk'; gkEl.setAttribute('aria-hidden', 'true'); gkEl.textContent = 'pinch or scroll: zoom · drag: pan · hold: draw · double tap: zoom in'; stage.appendChild(gkEl);
+  gkEl = doc.createElement('div'); gkEl.id = 'gk'; gkEl.setAttribute('aria-hidden', 'true'); gkEl.textContent = 'pinch or ctrl + scroll: zoom · drag: pan · hold: draw · double tap: zoom in'; stage.appendChild(gkEl);
   cv.addEventListener('pointerdown', function () { if (gkDone || !zcOn) return; gkDone = true; gkEl.classList.add('on'); setTimeout(function () { gkEl.classList.remove('on'); }, 4000); }, { passive: true });
   ov = doc.createElement('canvas'); ov.id = 'field-ov'; ov.setAttribute('aria-hidden', 'true'); ov.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2';
   ov.width = cv.width; ov.height = cv.height; ovg = ov.getContext('2d'); cv.insertAdjacentElement('afterend', ov);
 }
 function zcSync(force) {
+  /* phone, not zoomed, not drawing: an up or down swipe on the picture scrolls the page */
+  var ta = phone && view.z <= 1.05 && !S.drawArm && !S.pinch ? 'pan-y' : 'none'; if (ta !== taNow) { taNow = ta; cv.style.touchAction = ta; }
   if (!zc) return; var on = (scene === C_COUNT || scene === C_MAPS || scene === C_HOODS || scene === C_RECORD) && blend >= 0.5;
   if (on !== zcOn || force) { zcOn = on; zc.hidden = !on; domStale = true; if (!on) { S.drawArm = false; zfEl.hidden = true; findB.classList.remove('on'); } drawB.classList.toggle('on', !!S.drawArm); drawB.setAttribute('aria-pressed', S.drawArm ? 'true' : 'false'); }
   if (on) { var t = 'zoom back out to fit (now ' + (view.z < 10 ? view.z.toFixed(1) : Math.round(view.z)) + 'x)'; if (t !== zcT) { zcT = t; fitB.setAttribute('aria-label', t); fitB.title = t; } }
@@ -1303,9 +1363,16 @@ function npSilent() { if (!phone) return; var e = $('#np'); if (!e || e.hidden) 
 function albumEl() { var M = window.__smMusic; return M && M.A && M.A.el; }
 function anyOn() { var a = albumEl(); return !!(S.playing || (a && !a.paused) || S.wallOn); }
 /* the one sound cue: "sound on" whenever anything plays (a preview, the album, a gold song), one string when nothing does */
-function ppLabel() { npSilent(); var b = $('#b-pp'); if (b) { b.textContent = S.playing ? 'pause' : 'play'; } if (anyOn() || S.pend >= 0) setHear(true); else if (S.hear === undefined) setHear(false); html.classList.toggle('sm-pv', !!S.playing); }
+function ppLabel() {
+  npSilent(); var b = $('#b-pp'); if (b) { b.textContent = S.playing ? 'pause' : 'play'; }
+  /* the album playing on its own: the card (a preview's transport) leaves, so the header pill is the one control again */
+  var al = albumEl(); if (al && !al.paused && !S.playing && S.mine < 0 && S.pend < 0) { var ne = $('#np'); if (ne && !ne.hidden) ne.hidden = true; }
+  /* the pill says "sound off" once nothing has played for a moment (a short gap between two previews keeps it on) */
+  if (anyOn() || S.pend >= 0) { clearTimeout(HT); HT = 0; setHear(true); } else if (S.hear === undefined) setHear(false); else if (S.hear && !HT) HT = setTimeout(function () { HT = 0; if (!anyOn() && S.pend < 0) setHear(false); }, 900);
+  html.classList.toggle('sm-pv', !!S.playing);
+}
 var HT = 0, WT = 0;
-function setHear(on) { S.hear = !!on; var lab = on ? 'sound on' : phone ? 'sound off' : 'sound off, tap to hear'; ['#b-hear', '#wr-hear'].forEach(function (q) { var h = $(q); if (h) { h.classList.toggle('on', on); h.textContent = lab; } }); }
+function setHear(on) { S.hear = !!on; var lab = on ? 'sound: on' : 'sound: off', h = $('#b-hear'), t = $('#b-hear-t'); if (h) { h.classList.toggle('on', on); if (t) t.textContent = lab; else h.textContent = lab; h.setAttribute('aria-pressed', on ? 'true' : 'false'); } }
 function hushWall() { var fr = $('#wr-f'); if (html.classList.contains('sm-wall') && fr && fr.contentWindow) try { fr.contentWindow.postMessage({ sm: 'front', ev: 'hush' }, location.origin); } catch (x) { /* fine */ } S.wallOn = false; }
 (function () { var t = setInterval(function () { var a = albumEl(); if (!a || a.__hear) return; a.__hear = 1; clearInterval(t); ['play', 'pause', 'ended'].forEach(function (e) { a.addEventListener(e, ppLabel); }); ppLabel(); }, 700); })();
 function el() {
@@ -1445,14 +1512,15 @@ function gameNext() {
 function answer(keep, late) {
   var G = S.game; if (!G || !G.on) return;
   clearTimeout(G.to); if (keep) G.kept++;
-  text('#g-score', 'you kept ' + G.kept + ' of ' + G.n + (late ? ' · the clock let that one go' : ''));
+  var e = $('#g-score'); if (e) { e.className = 'r'; e.innerHTML = '<b>' + (keep ? 'kept.' : late ? 'the clock let that one go.' : 'let go.') + '</b> you kept ' + G.kept + ' of ' + G.n + ' so far.'; }
   gameNext();
 }
 function endGame(quiet) {
   var G = S.game; if (!G) return; G.on = false; clearTimeout(G.to);
   if (pv && !pv.paused && !quiet) { S.user = true; pv.pause(); }
   show('#g-ans', false); show('#g-start', true);
-  if (G.n) text('#g-score', 'you kept ' + G.kept + ' of ' + G.n + ' (' + Math.round(100 * G.kept / G.n) + ' of 100). i keep 42 of 100 of what i press, and 16 of 100 of what auto-play chose.');
+  /* the round's result stays, large, until the next round starts */
+  var e = $('#g-score'); if (G.n && e) { e.className = 'r ans'; e.innerHTML = 'you kept ' + G.kept + ' of ' + G.n + ' (' + Math.round(100 * G.kept / G.n) + ' of 100).<small>i keep <i class="me">42 of 100</i> of what i press, and <i class="app">16 of 100</i> of what auto-play chose.</small>'; }
   var more = G.max === 3 && G.n >= 3 && G.pool.length;
   text('#g-start', more ? 'seven more?' : 'play: keep it?');
   text('#g-k', more ? 'three songs done. seven more makes the full round of ten.' : 'three songs, 47 seconds each. keep it or let it go. then seven more if you like.');
@@ -1461,7 +1529,8 @@ function endGame(quiet) {
 
 /* ---------- whose hand? ---------- */
 function whose() {
-  if (S.wh && S.wh.rows.length) { if (S.wh.max === 3 && S.wh.n >= 3) { S.wh.max = 10; text('#w-start', 'play: whose finger?'); whRound(); } return; }
+  if (S.wh && S.wh.wait) { S.wh.wait = false; whRound(); return; }
+  if (S.wh && S.wh.rows.length) { if (S.wh.max === 3 && S.wh.n >= 3) { S.wh.max = 10; text('#w-start', 'guess seven more'); whRound(); } return; }
   var go = function (rows) {
     /* same-artist steps are left out, as the bridge index leaves them out */
     rows = rows.filter(function (r) { return r.pa !== r.a; });
@@ -1470,13 +1539,15 @@ function whose() {
     for (k = pick.length - 1; k > 0; k--) { var j = Math.floor(rnd() * (k + 1)), t = pick[k]; pick[k] = pick[j]; pick[j] = t; }
     S.wh = { rows: pick, n: 0, right: 0, max: 3 }; whRound();
   };
-  if (!PV) prefetchPV();
-  if (TASTE) go(TASTE); else fetchJ('taste').then(function (j) { TASTE = j.rows; go(TASTE); }, function () { text('#w-q', 'the game rows did not load here.'); });
+  /* the first pair plays at once, so the rows and the previews both arrive before it is dealt */
+  var pT = TASTE ? Promise.resolve(TASTE) : fetchJ('taste').then(function (j) { TASTE = j.rows; return TASTE; });
+  Promise.all([pT, PV ? PV : prefetchPV().catch(function () { return null; })]).then(function (r) { go(r[0]); }, function () { text('#w-q', 'the game rows did not load here.'); });
 }
 function whRound() {
   var G = S.wh; clearTimeout(G.to);
+  whMark(null);
   show('#w-hear', false);
-  if (G.n >= G.max) { G.pair = null; var more = G.max === 3; text('#w-k', more ? 'three pairs done. seven more makes the full round of ten.' : 'whose finger? three pairs from the log, then seven more.'); text('#w-q', 'you got ' + G.right + ' of ' + G.n + '. chance is ' + (G.n / 2) + '. the log says i pressed play on 19 of every 100; the rest was shuffle and auto-play.'); text('#w-r', ''); show('#w-ans', false); show('#w-start', true); text('#w-start', more ? 'seven more?' : 'play: whose finger?'); if (!more) G.rows = []; return; }
+  if (G.n >= G.max) { G.pair = null; var more = G.max === 3; text('#w-k', more ? 'three pairs done. seven more makes the full round of ten.' : 'whose finger? three pairs from the log, then seven more.'); var sc = $('#w-r'); if (sc) { sc.hidden = false; sc.className = 'r ans'; sc.innerHTML = 'you got ' + G.right + ' of ' + G.n + '.<small>chance is ' + (G.n / 2) + '. the log says i pressed play on <i class="me">19 of every 100</i>; the rest was shuffle and <i class="app">auto-play</i>.</small>'; } text('#w-q', ''); show('#w-ans', false); show('#w-start', true); text('#w-start', more ? 'seven more?' : 'play: whose finger?'); if (!more) G.rows = []; return; }
   var r = G.rows[G.n], ia = names.indexOf(r.a), ip = r.pa && r.pa !== r.a ? names.indexOf(r.pa) : -1, same = r.pa === r.a;
   text('#w-k', 'pair ' + (G.n + 1) + ' of ' + G.max); text('#w-q', (same ? r.a + ' played, then ' + r.a + ' again: ' : r.pa ? r.pa + ' played. then ' : '') + (same ? '' : r.a + ', ') + r.t + '. who pressed play on it?');
   show('#w-r', true); text('#w-r', 'a hint: near or far barely helps. 70 in 100 of my presses cross to another family; 66 of auto-play’s.');
@@ -1486,12 +1557,16 @@ function whRound() {
   var go2 = function () { if (S.wh === G && G.rows[G.n] === r && ia >= 0 && PV && PV[r.a]) { S.now = ia; room(ia, 'tap'); sound(ia); whHi(1); if (isField(scene)) whatFor(scene); } };
   if (ip >= 0 && PV && PV[r.pa]) { S.now = ip; room(ip, 'tap'); sound(ip); whHi(0); G.to = setTimeout(go2, 7000); } else go2();
 }
+function whMark(me) { var a = $('#w-me'), b = $('#w-app'), e = $('#w-r'); if (me === null) { if (e) e.className = 'r'; [a, b].forEach(function (x) { if (x) { x.disabled = false; x.classList.remove('was', 'not'); } }); return; } [a, b].forEach(function (x, j) { if (x) { x.disabled = true; x.classList.toggle('was', (j === 0) === me); x.classList.toggle('not', (j === 0) !== me); } }); }
 function whHi(k) { ['#w-h1', '#w-h2'].forEach(function (q, j) { var b = $(q); if (b) b.classList.toggle('on', j === k); }); }
 function whHear(k) { var G = S.wh; if (!G || !G.pair) return; var i = G.pair[k]; if (i < 0) return; clearTimeout(G.to); S.user = false; S.now = i; room(i, 'tap'); sound(i); whHi(k); if (isField(scene)) whatFor(scene); }
 function whAnswer(me) {
-  var G = S.wh; if (!G || !G.rows.length) return; var r = G.rows[G.n], ok = (r.arm === 'me') === me; if (ok) G.right++;
-  text('#w-r', (ok ? 'yes: ' : 'no: ') + (r.arm === 'me' ? 'my press.' : 'auto-play.') + ' ' + G.right + ' of ' + (G.n + 1) + ' so far.');
-  G.n++; setTimeout(whRound, 1400);
+  var G = S.wh; if (!G || !G.rows.length || G.wait) return; var r = G.rows[G.n], ok = (r.arm === 'me') === me; if (ok) G.right++;
+  /* the answer stays, large, until the visitor asks for the next pair */
+  var e = $('#w-r'); if (e) { e.hidden = false; e.className = 'r ans'; e.innerHTML = '<b>' + (ok ? 'yes.' : 'no.') + '</b> it was <i class="' + (r.arm === 'me' ? 'me' : 'app') + '">' + (r.arm === 'me' ? 'my press' : 'auto-play') + '</i>.<small>' + G.right + ' right of ' + (G.n + 1) + ' so far</small>'; }
+  whMark(r.arm === 'me');
+  G.n++; G.wait = true; clearTimeout(G.to);
+  show('#w-start', true); text('#w-start', G.n >= G.max ? 'see my score' : 'next pair');
 }
 
 /* ---------- wiring ---------- */
@@ -1512,7 +1587,7 @@ on('#m-like', function () {
 on('#b-hand', function () { walkMode('hand'); breakRun(); text('#h-mode', 'a cartoon of my press, not the log: a far jump to another family. in the log the gap is small: 70 vs 66 of 100 steps cross a family.'); say('a cartoon of my press: a far jump.', 'now'); });
 document.addEventListener('click', function (e) { var m = e.target && e.target.closest ? e.target.closest('[data-more]') : null; if (!m) return; var act = m.closest('.act'); if (act) act.classList.add('more'); });
 var NCOL = { hood: 'color: rooms', family: 'color: families', first: 'color: first heard' };
-on('#n-color', function () { var ord = ['hood', 'family', 'first'], nx = ord[(ord.indexOf(S.color) + 1) % ord.length], b = $('#hoods .row .chip[data-c="' + nx + '"]'); if (b) b.click(); });
+on('#n-color', function () { var ord = ['hood', 'family', 'first'], nx = ord[(ord.indexOf(S.color) + 1) % ord.length], b = $('#hoods2 .row .chip[data-c="' + nx + '"]'); if (b) b.click(); });
 on('#n-walk', function () { walkMode('log'); S.hoodHi = -1; chips(); walkLog(); text('#n-mode', 'the log walks: each next artist is the one that most often sat beside the last in the log. the ice trail is the path; see whether it stays in one room.'); say('the log walks: who most often sat beside it.', 'now'); });
 var fi = $('#f-q'); if (fi) { fi.addEventListener('change', function () { find(fi.value); }); fi.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); find(fi.value); } }); }
 function datalist() { var dl = $('#f-names'); if (!dl) return; var frag = doc.createDocumentFragment(), k; for (k = 0; k < Math.min(N, 600); k++) { var o = doc.createElement('option'); o.value = names[TOP[k]]; frag.appendChild(o); } dl.appendChild(frag); }
@@ -1521,7 +1596,7 @@ function flyTo(t) { if (S.mt === t && S.mb === t) return; S.mFrom = S.mb; S.mt =
 on('#m-sound', function () { S.grow = null; flyTo(0); chips(); text('#m-mode', 'by sound: a model\u2019s ear placed every artist (UMAP of CLAP). the map is a strip, so lines are drawn on the followed-by map only; auto-play\u2019s run sits a shade tighter in sound.'); clStart(0); });
 on('#m-graph', function () { S.grow = null; flyTo(1); chips(); text('#m-mode', 'by what followed: the log placed them (a force layout of the transition graph). every line is short now by construction; the question is which map the other starter\u2019s lines respect.'); clStart(0); });
 var NMODE = { hood: 'colored by room: eleven rooms the log drew from what followed what alone; each outline is a room, colored by the family that fills it most.', family: 'colored by family (Last.fm labels, Apple\u2019s where Last.fm has none). a room that matches a family was never told the family; a room that mixes them is the log\u2019s own.', first: 'colored by when i first heard each artist, in eight cuts of the log. early rooms and late rooms show.', hand: 'colored by who pressed play on each artist most. mint rooms are mine; violet rooms auto-play walks alone.' };
-$$('#hoods .row .chip[data-c]').forEach(function (b) { b.addEventListener('click', function () { S.color = b.getAttribute('data-c'); S.hoodHi = -1; text('#n-mode', NMODE[S.color]); chips(); var k2 = $('#key2'); if (k2) k2.hidden = S.color !== 'family'; if (NSAY[S.color]) say(NSAY[S.color], 'room0'); wake(); }); });
+$$('#hoods2 .row .chip[data-c]').forEach(function (b) { b.addEventListener('click', function () { S.color = b.getAttribute('data-c'); S.hoodHi = -1; text('#n-mode', NMODE[S.color]); chips(); var k2 = $('#key2'); if (k2) k2.hidden = S.color !== 'family'; if (NSAY[S.color]) say(NSAY[S.color], 'room0'); wake(); }); });
 on('#m-grow', function () { loadMaps().then(function () { if (S.mb < 1) flyTo(1); S.grow = { t0: performance.now() + 900, c: 0, done: false }; chips(); text('#m-mode', 'as it grew: the second map assembles in the order the log happened, eight cuts by count. watch the rooms form before the names.'); wake(); }); });
 function key() {
   var k = $('#key'), k2 = $('#key2'); if (!F) return;
@@ -1556,13 +1631,13 @@ function hoodList() {
 /* the what strip: one plain line per act and the fixed key (mint star = my press, violet ring = auto-play, amber diamond = shuffle, ice dot = sounds alike, gold = my songs) */
 var KG = { press: ['my press', '<path d="M6 .6Q6 6 11.4 6Q6 6 6 11.4Q6 6 .6 6Q6 6 6 .6Z" fill="#21f6bc"/>'], auto: ['auto-play', '<circle cx="6" cy="6" r="4.2" fill="none" stroke="#8b6fd6" stroke-width="1.6"/>'], shuffle: ['shuffle', '<path d="M6 .9L10.2 6L6 11.1L1.8 6Z" fill="#f5a623"/>'], alike: ['sounds alike', '<path d="M1.2 8.4L6 4.8L10.8 7.2" fill="none" stroke="#bcd3ff" stroke-width=".9"/><circle cx="6" cy="4.8" r="1.5" fill="#bcd3ff"/>'], mine: ['my songs', '<circle cx="6" cy="6" r="5" fill="none" stroke="#ffd36b" stroke-width=".9"/><path d="M6 2.1Q6 6 9.9 6Q6 6 6 9.9Q6 6 2.1 6Q6 6 6 2.1Z" fill="#ffd36b"/>'] }; /* the same marks as the walls kit's KEYS, scaled to 12 */
 var WHAT = [
-  ['every shape is an artist i played, colored by who pressed play. close together = sounds alike.', ['press', 'shuffle', 'auto', 'mine']],
-  ['my 245 most played on a ring. a line = two artists often back to back. tap a name for its lines.', ['press', 'auto']],
-  ['the same artists twice, colored by family. ice line = nearest in sound. a line = two plays in a row.', ['alike', 'press', 'auto']],
-  ['eleven rooms the log built from what followed what. color = the family that fills each room most.', []],
-  ['did the song stay in my library? split by who picked it.', ['press', 'auto']],
-  ['the export i froze, then the months after it. did the habit hold?', ['press', 'shuffle', 'auto']],
-  ['my 23 songs in gold, each beside the artist it sounds most like; behind them, the eleven rooms. tap one to play it.', ['mine', 'alike']]
+  ['each shape is an artist, colored by who pressed play most. close = sounds alike. big = more plays.', ['press', 'shuffle', 'auto', 'mine']],
+  ['my 245 most played artists on a ring. a line = two artists often played back to back.', ['press', 'auto']],
+  ['the same artists, colored by family. a line = two plays in a row.', ['alike', 'press', 'auto']],
+  ['each blob is a room the log drew from what followed what. color = its main family.', []],
+  ['one dot = one song. bright = it stayed in my library.', ['press', 'auto']],
+  ['one dot = 1 of 100 plays. top: the export i froze. bottom: the newest months.', ['press', 'shuffle', 'auto']],
+  ['my 23 songs in gold, each beside the artist it sounds most like. tap a star to play it.', ['mine', 'alike']]
 ];
 function whatFor(k) {
   var w = WHAT[k] || WHAT[0], el = $('#what-k'), b = $('#b-hear'); if (!el) return; text('#what-l', w[0]);
@@ -1570,6 +1645,8 @@ function whatFor(k) {
   var keys = w[1].slice(); if (S.now >= 0 && (isField(k) || k === C_HOODS) && keys.indexOf('alike') < 0) keys.push('alike');
   var KC = { press: '#21f6bc', auto: '#8b6fd6', shuffle: '#f5a623', alike: '#bcd3ff', mine: '#ffd36b' };
   keys.forEach(function (key) { var c = doc.createElement('span'); c.className = 'kc'; c.style.setProperty('--kcb', KC[key] + '73'); c.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true">' + KG[key][1] + '</svg>' + KG[key][0]; if (b && b.parentNode === el) el.insertBefore(c, b); else el.appendChild(c); });
+  var fb = $('#kfam'); if (!fb) { fb = doc.createElement('button'); fb.type = 'button'; fb.className = 'chip'; fb.id = 'kfam'; fb.setAttribute('aria-controls', 'key'); fb.addEventListener('click', function () { S.fk = !S.fk; chips(); wake(); }); }
+  el.appendChild(fb); chips();
 }
 (function () { var e = $('#np'); if (!e) return; var sx = 0, sy = 0, id = -1; if ('MutationObserver' in window) { new MutationObserver(function () { doc.documentElement.classList.toggle('sm-np', !e.hidden); }).observe(e, { attributes: true, attributeFilter: ['hidden'] }); }
   /* a desk with the drawer open: the what strip sits under the card (template: html.drawer.sm-np #what) */
@@ -1589,15 +1666,12 @@ on('#b-hear', function () {
   if (S.now >= 0) { sound(S.now); S.playing = true; ppLabel(); return; }
   var i = TOP[Math.floor(Math.random() * Math.min(12, TOP.length))]; if (i !== undefined) play(i, 'tap');
 });
-on('#b-sound', function () {
-  var M = window.__smMusic; if (!M || !M.toggle) return; M.toggle();
-  setTimeout(function () { var a = M.A && M.A.el; if (!a || a.paused) return; if (pv && !pv.paused) { S.user = true; pv.pause(); } var fr = $('#wr-f'); if (html.classList.contains('sm-wall') && fr && fr.contentWindow) try { fr.contentWindow.postMessage({ sm: 'front', ev: 'hush' }, location.origin); } catch (x) { /* fine */ } }, 450);
-  var lab = function () { var a = M.A && M.A.el, on = a && !a.paused; text('#b-sound', on ? 'album playing' : 'my album'); html.classList.toggle('sm-album', !!on); };
-  if (M.A && M.A.el && !M.A.el.__pill) { M.A.el.__pill = 1; ['play', 'pause', 'ended'].forEach(function (t) { M.A.el.addEventListener(t, lab); }); }
-  setTimeout(lab, 400);
-});
 on('#g-start', startGame); on('#g-keep', function () { answer(true, false); }); on('#g-go', function () { answer(false, false); });
-on('#w-start', whose); on('#b-begin', function () { var a = $('#a-count'); if (a) a.scrollIntoView({ behavior: 'smooth', block: 'start' }); }); on('#w-me', function () { whAnswer(true); }); on('#w-app', function () { whAnswer(false); }); on('#w-h1', function () { whHear(0); }); on('#w-h2', function () { whHear(1); });
+on('#w-start', whose); on('#b-album', function (e) { var a = $('#a-record'); if (a) { if (e && e.preventDefault) e.preventDefault(); a.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }); on('#b-begin', function () { if (!anyOn()) { var hb = $('#b-hear'); if (hb) hb.click(); } var a = $('#a-count'); if (a) a.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }); on('#w-me', function () { whAnswer(true); }); on('#w-app', function () { whAnswer(false); }); on('#w-h1', function () { whHear(0); }); on('#w-h2', function () { whHear(1); });
+/* the opener and act i share the count field: act i's callouts start when the opener leaves, and stop if it comes back */
+if ('MutationObserver' in window) { var wasOpen = html.classList.contains('sm-open'); new MutationObserver(function () { var o = html.classList.contains('sm-open'); if (o === wasOpen) return; wasOpen = o; if (o) clStop(); else if (scene === C_COUNT) clStart(1200, true); }).observe(html, { attributes: true, attributeFilter: ['class'] }); }
+/* a press of the act's own game stops the running callouts, so only one thing talks at a time */
+doc.addEventListener('click', function (e) { var t = e.target && e.target.closest ? e.target.closest('#w-start, #g-start, #b-queue, #b-hand, #n-jump, #b-play, #songs button') : null; if (t && CL.auto) clStop(); });
 $$('[data-tm]').forEach(function (b) { b.addEventListener('click', function () { if (CL.list && CL.k >= 0 && CL.sc === scene) { clearTimeout(CL.to); clStep(); } else clStart(0); }); });
 function songs() {
   var ol = $('#songs'); if (!ol) return;
@@ -1673,25 +1747,31 @@ fetchJ('field').then(function (j) {
 
 // the wall room: any wall link opens the wall inside the front, with a rail to walk the walls
 var WALLS = [['loop','walk the loop'],['two','the two of you'],['taste','the taste test'],['haunted','the haunted night'],['seeds','the two seeds'],['undo','undo a year'],['blind','blind or named'],['booth','the confession booth'],['slow','the slow room'],['tug','tug of two hands'],['telephone','telephone'],['stutter','the stutter'],['meet','meet in the middle'],['hold','hold to keep'],['shake','shake the shuffle'],['pour','the pour'],['applause','clap to skip'],['way','draw the long way'],['stand','where you land'],['scrub','scrub by ear'],['longhold','the long hold'],['crossings','family crossings'],['radio','draw a radio'],['hand','whose finger'],['chorus','the chorus']];
-var WR = { k: -1, was: '' };
+var WR = { k: -1, was: '', y: -1 };
 function wallIdx(slug) { for (var i = 0; i < WALLS.length; i++) if (WALLS[i][0] === slug) return i; return -1; }
 function wallOpen(slug, push) {
   var k = wallIdx(slug), box = $('#wallroom'); if (k < 0 || !box) return;
   if (S.game && S.game.on) endGame(false);
   var a = el(); WR.resume = !!(a && !a.paused); if (WR.resume) { S.user = true; try { a.pause(); } catch (x) { /* fine */ } S.playing = false; ppLabel(); }
+  var was = WR.k >= 0; if (!was) { WR.from = doc.activeElement; WR.y = pageYOffset; }
   WR.k = k; duck(); box.hidden = false; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); document.documentElement.classList.add('sm-wall');
-  $('#wr-n').textContent = 'wall ' + (k + 1) + ' of ' + WALLS.length; $('#wr-name').textContent = WALLS[k][1];
+  $('#wr-n').textContent = innerWidth < 480 ? (k + 1) + ' / ' + WALLS.length : 'wall ' + (k + 1) + ' of ' + WALLS.length; $('#wr-name').textContent = WALLS[k][1];
   var wf = $('#wr-full'); if (wf) wf.href = 'editions/' + slug + '/';
-  var fr = $('#wr-f'); if (fr.getAttribute('src') !== 'editions/' + slug + '/') fr.src = 'editions/' + slug + '/';
-  if (push !== false) { WR.was = location.hash; try { history.pushState({ wall: slug }, '', '#wall=' + slug); } catch (x) { /* fine */ } }
+  /* a fresh frame per wall: a frame that navigates adds entries to the page's history, so the back button would walk the frame instead of closing the room */
+  var fr = $('#wr-f'), u = 'editions/' + slug + '/'; if (fr.getAttribute('src') !== u) { var nf = fr.cloneNode(false); nf.setAttribute('src', u); fr.parentNode.replaceChild(nf, fr); fr = nf; }
+  if (!was) WR.pushed = !!(history.state && history.state.wall);
+  if (push !== false) { try { if (was) history.replaceState(WR.pushed ? { wall: slug } : null, '', '#wall=' + slug); else { WR.was = location.hash; history.pushState({ wall: slug }, '', '#wall=' + slug); WR.pushed = true; } } catch (x) { /* fine */ } }
   $('#wr-x').focus();
   fr.onload = function () { try { fr.contentWindow.scrollTo(0, 0); } catch (x) { /* fine */ } };
 }
 function wallClose(pop) {
   var box = $('#wallroom'); if (!box || box.hidden) return;
-  box.hidden = true; box.removeAttribute('role'); box.removeAttribute('aria-modal'); document.documentElement.classList.remove('sm-wall'); $('#wr-f').src = 'about:blank'; WR.k = -1; unduck();
+  box.hidden = true; box.removeAttribute('role'); box.removeAttribute('aria-modal'); document.documentElement.classList.remove('sm-wall'); var of = $('#wr-f'), ef = of.cloneNode(false); ef.removeAttribute('src'); of.parentNode.replaceChild(ef, of); WR.k = -1; unduck();
   if (WR.resume) { WR.resume = false; var ra = el(); if (ra && ra.paused && !ra.ended && S.now >= 0) { S.user = false; var pr = ra.play(); if (pr && pr.catch) pr.catch(function () { /* fine */ }); S.playing = true; ppLabel(); } }
-  if (!pop && /^#wall=/.test(location.hash)) { try { history.pushState(null, '', WR.was && !/^#wall=/.test(WR.was) ? WR.was : location.pathname); } catch (x) { /* fine */ } }
+  if (!pop && /^#wall=/.test(location.hash)) { try { if (WR.pushed && history.state && history.state.wall) history.back(); else history.replaceState(null, '', WR.was && !/^#wall=/.test(WR.was) ? WR.was : location.pathname); } catch (x) { /* fine */ } }
+  /* back where the wall was opened: a wall's own focus or scroll can move the page behind the room */
+  var wy = WR.y; if (wy >= 0) { var back = function () { if (Math.abs(pageYOffset - wy) > 2) scrollTo(0, wy); }; back(); requestAnimationFrame(back); setTimeout(back, 120); } WR.y = -1;
+  WR.pushed = false; var fe = WR.from; WR.from = null; if (fe && fe.focus && doc.contains(fe)) try { fe.focus({ preventScroll: true }); } catch (x) { /* fine */ }
 }
 document.addEventListener('click', function (e) {
   var a = e.target && e.target.closest ? e.target.closest('a.wl, a.wk') : null; if (!a) return;
@@ -1700,7 +1780,6 @@ document.addEventListener('click', function (e) {
   e.preventDefault(); wallOpen(m[1]);
 });
 $('#wr-x').addEventListener('click', function () { wallClose(false); });
-on('#wr-hear', function () { var b = $('#b-hear'); if (b) b.click(); });
 ppLabel();
 $('#wr-prev').addEventListener('click', function () { if (WR.k >= 0) wallOpen(WALLS[(WR.k + WALLS.length - 1) % WALLS.length][0]); });
 $('#wr-next').addEventListener('click', function () { if (WR.k >= 0) wallOpen(WALLS[(WR.k + 1) % WALLS.length][0]); });
@@ -1735,10 +1814,11 @@ wallOpen = function (slug, push) { _wallOpen(slug, push); var nx = $('#wr-next')
 var _wallClose = wallClose;
 wallClose = function (pop) { clearTimeout(wrT); S.wallOn = false; _wallClose(pop); playedPaint(); ppLabel(); };
 (function () { var wd = $('#wr-deal'); if (wd) wd.addEventListener('click', function () { wallOpen(dealOne(WR.k >= 0 ? WALLS[WR.k][0] : '')); }); })();
+(function () { var b = $('#b-wdeal'); if (b) b.addEventListener('click', function () { wallOpen(dealOne('')); }); })();
 (function () { var b = $('#b-walls'); if (!b) return; b.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; if (PLAYED.length >= WALLS.length) return; e.preventDefault(); wallOpen(dealOne('')); }); })();
 playedPaint();
   window.__field = { fits: function () { return FITS; }, demo: function () { return DEMO; }, S: S, n: function () { return N; }, pv: function () { return pv; }, scene: function () { return scene; }, at: function (i) { var o = [0, 0, 0, 0]; place(scene, i, o); return o; }, top: function () { return TOP; }, reveal: function () { return reveal; }, grow: function () { reveal = 8; wake(); }, hoods: function () { return MAPS ? MAPS.cm.length : 0; }, ring: function () { return { look: S.look, b: S.lookB, rl: !!RL, x: Array.prototype.slice.call(RPX), y: Array.prototype.slice.call(RPY) }; }, cl: function () { return { k: CL.k, n: CL.list ? CL.list.length : 0, one: CL.one ? CL.one.t : '', box: CLB }; }, tell: function () { clStart(0); }, view: function () { return { z: view.z, px: view.px, py: view.py }; }, line: function () { var L = S.line; if (!L) return null; var o = [0, 0], pts = [], k; for (k = 0; k < L.c.length; k++) { lineXY(L, L.c[k], o); pts.push([o[0], o[1]]); } return { pts: pts, field: L.c.slice(0, 3).map(function (p) { return [p[0], p[1]]; }), stops: L.stops.map(function (i) { return [SX[i], SY[i]]; }) }; } };
-  wake(); DEMO.last = performance.now(); if (!phone) clStart(400);
+  wake(); DEMO.last = performance.now();
   if (!lite()) { if (window.requestIdleCallback) requestIdleCallback(prefetchPV, { timeout: 4000 }); else setTimeout(prefetchPV, 2500); }
 }, function () { var h = $('#hint'); if (h) h.textContent = 'the map did not load here. the story is below.'; });
 function lite() { try { return !!(navigator.connection && navigator.connection.saveData); } catch (e) { return false; } }
