@@ -442,7 +442,7 @@
   // inside the front, with sound on, a wall starts itself once its play button exists (the press that opened it counts as the gesture)
   var autoN = 0;
   function pin(ms) { var until = Date.now() + ms, g = function () { if (Date.now() > until) { root.removeEventListener('scroll', g); return; } if (root.pageYOffset) try { root.scrollTo(0, 0); } catch (x) {} }; root.addEventListener('scroll', g, { passive: true }); g(); }
-  function autostart() { var on = sounding(); if (on || autoN++ > 20) return; var b = primary(); if (b) { try { b.click(); } catch (e) {} } setTimeout(autostart, 400); }
+  function autostart() { if (sounding() || blocked.length || stopped || autoN++ > 20) return; var b = primary(); if (b) { if (b.getAttribute('aria-pressed') === 'true') return; try { b.click(); } catch (e) {} } setTimeout(autostart, 400); }
   // on = something is sounding, or the wall's own toggle says a run is under way (the gap between two clips). the off state waits a beat so the pill never flickers to play between clips
   var offT = 0, wasOn = false;
   // the wall's own play button is on screen: the pill steps aside (it comes back once that button scrolls away, as stop, or whenever the sound is off)
@@ -450,7 +450,8 @@
   function goText(pb) { var l = GO.label != null ? GO.label : document.body.getAttribute('data-go-label'); if (typeof l === 'function') l = l(pb); return l ? String(l) : goLabel(pb); }
   function goState(force) {
     if (!goBtn) return;
-    var pb = primary(), run = !!(pb && pb.getAttribute('aria-pressed') === 'true'), on = SND && (pk >= 0 || run || ELS.some(function (a) { return !a.paused && !a.ended; })), md = goMode();
+    var pb = primary(), run = !!(pb && pb.getAttribute('aria-pressed') === 'true'), aud = ELS.some(function (a) { return !a.paused && !a.ended && blocked.indexOf(a) < 0; }), on = SND && (pk >= 0 || run || aud), md = goMode();
+    if (blocked.length && SND && !aud) on = false;
     if (!on && wasOn && SND && force !== true) { clearTimeout(offT); offT = setTimeout(function () { goState(true); }, 700); return; }
     wasOn = on; var tx, hid = false, dup = '';
     if (on) tx = '■ stop the sound';
