@@ -43,7 +43,7 @@ function fitMap(pb, ox0, oy0) { if (zoom !== 1 || !NA) return; var x0 = 1e9, x1 
   FK += (kt - FK) * e; FX += (xt - FX) * e; FY += (yt - FY) * e; if (Math.abs(kt - FK) < 0.002) FK = kt; if (Math.abs(xt - FX) < 0.3) FX = xt; if (Math.abs(yt - FY) < 0.3) FY = yt; }
 
 /* ---------- the motes ---------- */
-var PER = (innerWidth < 640 ? 24 : 12), P = [], tot = [], maxT = 0; (function () { var e = document.getElementById('so-per'); if (e) e.textContent = PER >= 20 ? 'one mark = about two dozen plays' : 'one mark = about a dozen plays'; })();
+var WEAK = innerWidth < 640 && (navigator.deviceMemory || 8) <= 4, PER = (innerWidth < 640 ? (WEAK ? 48 : 24) : 12), P = [], tot = [], maxT = 0; (function () { var e = document.getElementById('so-per'); if (e) e.textContent = PER >= 40 ? 'one mark = about four dozen plays' : PER >= 20 ? 'one mark = about two dozen plays' : 'one mark = about a dozen plays'; })();
 for (var m0 = 0; m0 < NM; m0++) { tot[m0] = T[m0] + SH[m0] + SV[m0]; if (tot[m0] > maxT) maxT = tot[m0]; }
 /* a mote of arm a lands on an artist in proportion to that artist's plays by that arm, so the sky glows where the plays piled */
 var CUM = {}; ['t', 's', 'v'].forEach(function (a) { var c = [], s = 0; for (var i = 0; i < NA; i++) { s += A[i][a] || 0; c.push(s); } CUM[a] = { c: c, s: s }; });
