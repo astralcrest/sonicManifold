@@ -340,7 +340,7 @@
   function setSound(on) {
     var was = SND; SND = !!on; try { localStorage.setItem('sm_sound', SND ? '1' : '0'); } catch (e) {}
     if (SND) stopped = false;
-    ELS.forEach(function (a) { a.muted = !SND; }); chipLabel(); if (goBtn) goState();
+    ELS.forEach(function (a) { a.muted = !SND; }); if (SND) glow(); chipLabel(); if (goBtn) goState();
     if (!SND && root.speechSynthesis) try { root.speechSynthesis.cancel(); } catch (e) {}
     if (was !== SND) fire(SND ? 'wk:sound' : 'wk:sound-off', { on: SND });
   }
@@ -348,7 +348,7 @@
   // the page's own Audio / video element joins the kit: muted with the sound, counted by the stop pill. play() joins it too, so this is only needed for an element that plays before the first press
   function track_(a) {
     if (!a || ELS.indexOf(a) >= 0) return a; ELS.push(a); a.muted = !SND;
-    ['playing', 'pause', 'ended', 'emptied'].forEach(function (ev) { a.addEventListener(ev, function () { if (ev === 'playing') { var k = blocked.indexOf(a); if (k >= 0) blocked.splice(k, 1); } setTimeout(goState, 60); }); });
+    ['playing', 'pause', 'ended', 'emptied'].forEach(function (ev) { a.addEventListener(ev, function () { if (ev === 'playing') { var k = blocked.indexOf(a); if (k >= 0) blocked.splice(k, 1); SYNC = a; glow(); } setTimeout(goState, 60); }); });
     return a;
   }
   var opPlay = null;
@@ -371,6 +371,17 @@
     root.speechSynthesis.speak = function (u) { if (!SND) { nudge(); return; } return osp(u); };
     root.speechSynthesis.__wk = 1;
   }
+  /* the whole picture breathes with the clip: a small lift in brightness on each beat. flat color, no blur */
+  var GLW = { on: false, cv: null, last: -1, t: 0 };
+  function glowCv() { var cs = document.querySelectorAll('canvas'), best = null, ba = 0, i, r; for (i = 0; i < cs.length; i++) { r = cs[i].getBoundingClientRect(); if (r.width * r.height > ba) { ba = r.width * r.height; best = cs[i]; } } return best || document.getElementById('map'); }
+  function glowStep(t) {
+    var el = SYNC, on = SND && el && !el.paused && !el.ended && blocked.indexOf(el) < 0;
+    if (!on) { GLW.on = false; if (GLW.cv) GLW.cv.style.filter = ''; GLW.last = -1; return; }
+    requestAnimationFrame(glowStep); if (t - GLW.t < 33) return; GLW.t = t;
+    var v = Math.round((BT[el.currentSrc || el.src] ? 14 : 5) * beat());
+    if (v === GLW.last) return; GLW.last = v; if (!GLW.cv || !GLW.cv.isConnected) GLW.cv = glowCv(); if (GLW.cv) GLW.cv.style.filter = v ? 'brightness(' + (1 + v / 100) + ')' : '';
+  }
+  function glow() { if (GLW.on || matchMedia('(prefers-reduced-motion: reduce)').matches) return; GLW.on = true; GLW.cv = glowCv(); requestAnimationFrame(glowStep); }
   function sounding() { return pk >= 0 || ELS.some(function (a) { return !a.paused && !a.ended; }); }
 
   /* ---------- the top: a strip (what this shows, the key), then the sticky nav that carries the one sound button ---------- */

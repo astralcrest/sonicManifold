@@ -168,6 +168,7 @@ main>#method{order:7}
 #method p{font:14px/1.55 var(--mono);color:var(--mute);max-width:90ch}
 #method .ask{font:500 16px/1.35 var(--sans);color:#b7a3f2;margin-top:8px}
 #morepics section.pic:first-of-type{margin-top:16px}
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.38s}}
 </style>
 </head>
 <body data-wall="2" data-line="close together = sounds alike." data-do="tap a dot on a map to hear it." data-go-label="hear this wall" data-keys="alike,auto">
@@ -305,7 +306,7 @@ main>#method{order:7}
 </details>
 </main>
 <script src="../kiosk.js?v=2"></script>
-<script src="../wallkit.js?v=6"></script>
+<script src="../wallkit.js?v=7"></script>
 <script src="two.js?v=5"></script>
 </body>
 </html>

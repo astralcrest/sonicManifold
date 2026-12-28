@@ -301,7 +301,7 @@ function layout(now) {
     pa[4] = 0.5; place(scene, i, pa); ZD[i] = pa[4];
     if (k < 1) { place(from, i, pb); SX[i] = pb[0] + (pa[0] - pb[0]) * k; SY[i] = pb[1] + (pa[1] - pb[1]) * k; SA[i] = pb[2] + (pa[2] - pb[2]) * k; SR[i] = SZ[i] * ((pb[3] || 1) + ((pa[3] || 1) - (pb[3] || 1)) * k); }
     else { SX[i] = pa[0]; SY[i] = pa[1]; SA[i] = pa[2]; SR[i] = SZ[i] * (pa[3] || 1); }
-    if (reveal < 8 && scene === C_COUNT && F.y0[i] >= reveal) SA[i] = 0;
+    if (reveal < 8 && scene === C_COUNT) { var rs = (F.y0[i] + ((i * 0.618034) % 1) * 0.8) / 7.8 * 0.8, rp = (reveal / 8 - rs) / 0.2; if (rp <= 0) SA[i] = 0; else if (rp < 1) { var re = 1 - Math.pow(1 - rp, 3), rq = 1 + (1 - re) * 1.7; SX[i] = cam.cx + (SX[i] - cam.cx) * rq; SY[i] = cam.cy + (SY[i] - cam.cy) * rq; SA[i] *= re; } }
     if (gc < 8 && F.y0[i] >= gc) SA[i] = 0;
   }
   if (phone && scene !== C_HAND && k >= 1 && !FITS[scene] && view.z === 1) fitPhone(now);
@@ -1748,6 +1748,7 @@ fetchJ('field').then(function (j) {
 // the wall room: any wall link opens the wall inside the front, with a rail to walk the walls
 var WALLS = [['loop','walk the loop'],['two','the two of you'],['taste','the taste test'],['haunted','the haunted night'],['seeds','the two seeds'],['undo','undo a year'],['blind','blind or named'],['booth','the confession booth'],['slow','the slow room'],['tug','tug of two hands'],['telephone','telephone'],['stutter','the stutter'],['meet','meet in the middle'],['hold','hold to keep'],['shake','shake the shuffle'],['pour','the pour'],['applause','clap to skip'],['way','draw the long way'],['stand','where you land'],['scrub','scrub by ear'],['longhold','the long hold'],['crossings','family crossings'],['radio','draw a radio'],['hand','whose finger'],['chorus','the chorus']];
 var WR = { k: -1, was: '', y: -1 };
+function wrGhosts() { $$('.wr-ghost').forEach(function (e) { if (e.parentNode) e.parentNode.removeChild(e); }); }
 function wallIdx(slug) { for (var i = 0; i < WALLS.length; i++) if (WALLS[i][0] === slug) return i; return -1; }
 function wallOpen(slug, push) {
   var k = wallIdx(slug), box = $('#wallroom'); if (k < 0 || !box) return;
@@ -1758,7 +1759,18 @@ function wallOpen(slug, push) {
   $('#wr-n').textContent = innerWidth < 480 ? (k + 1) + ' / ' + WALLS.length : 'wall ' + (k + 1) + ' of ' + WALLS.length; $('#wr-name').textContent = WALLS[k][1];
   var wf = $('#wr-full'); if (wf) wf.href = 'editions/' + slug + '/';
   /* a fresh frame per wall: a frame that navigates adds entries to the page's history, so the back button would walk the frame instead of closing the room */
-  var fr = $('#wr-f'), u = 'editions/' + slug + '/'; if (fr.getAttribute('src') !== u) { var nf = fr.cloneNode(false); nf.setAttribute('src', u); fr.parentNode.replaceChild(nf, fr); fr = nf; }
+  var fr = $('#wr-f'), u = 'editions/' + slug + '/'; if (fr.getAttribute('src') !== u) { var nf = fr.cloneNode(false); nf.setAttribute('src', u); nf.className = ''; nf.removeAttribute('style');
+    if (was && !reduce && fr.getAttribute('src') && WR.pk >= 0 && WR.pk !== k) {
+      /* walking the walls: the old wall slides off one side while the next comes in from the other */
+      var dd = k - WR.pk, dir = (Math.abs(dd) > WALLS.length / 2 ? -dd : dd) > 0 ? 1 : -1, old = fr, gone = false;
+      try { old.contentWindow.postMessage({ sm: 'front', ev: 'hush' }, location.origin); } catch (x) { /* fine */ }
+      wrGhosts();
+      old.removeAttribute('id'); old.className = 'wr-ghost'; old.style.top = old.offsetTop + 'px'; old.style.height = old.offsetHeight + 'px'; old.setAttribute('aria-hidden', 'true'); old.tabIndex = -1;
+      nf.style.setProperty('--d', dir); old.style.setProperty('--d', dir); nf.className = 'wr-wait'; old.parentNode.appendChild(nf);
+      var go = function () { if (gone) return; gone = true; old.classList.add('wr-out'); nf.className = 'wr-in'; setTimeout(function () { if (old.parentNode) old.parentNode.removeChild(old); nf.className = ''; }, 460); };
+      nf.addEventListener('load', function () { setTimeout(go, 60); }); setTimeout(go, 900);
+    } else { wrGhosts(); fr.parentNode.replaceChild(nf, fr); }
+    fr = nf; } WR.pk = k;
   if (!was) WR.pushed = !!(history.state && history.state.wall);
   if (push !== false) { try { if (was) history.replaceState(WR.pushed ? { wall: slug } : null, '', '#wall=' + slug); else { WR.was = location.hash; history.pushState({ wall: slug }, '', '#wall=' + slug); WR.pushed = true; } } catch (x) { /* fine */ } }
   $('#wr-x').focus();
@@ -1766,7 +1778,7 @@ function wallOpen(slug, push) {
 }
 function wallClose(pop) {
   var box = $('#wallroom'); if (!box || box.hidden) return;
-  box.hidden = true; box.removeAttribute('role'); box.removeAttribute('aria-modal'); document.documentElement.classList.remove('sm-wall'); var of = $('#wr-f'), ef = of.cloneNode(false); ef.removeAttribute('src'); of.parentNode.replaceChild(ef, of); WR.k = -1; unduck();
+  box.hidden = true; box.removeAttribute('role'); box.removeAttribute('aria-modal'); document.documentElement.classList.remove('sm-wall'); wrGhosts(); WR.pk = -1; var of = $('#wr-f'), ef = of.cloneNode(false); ef.removeAttribute('src'); of.parentNode.replaceChild(ef, of); WR.k = -1; unduck();
   if (WR.resume) { WR.resume = false; var ra = el(); if (ra && ra.paused && !ra.ended && S.now >= 0) { S.user = false; var pr = ra.play(); if (pr && pr.catch) pr.catch(function () { /* fine */ }); S.playing = true; ppLabel(); } }
   if (!pop && /^#wall=/.test(location.hash)) { try { if (WR.pushed && history.state && history.state.wall) history.back(); else history.replaceState(null, '', WR.was && !/^#wall=/.test(WR.was) ? WR.was : location.pathname); } catch (x) { /* fine */ } }
   /* back where the wall was opened: a wall's own focus or scroll can move the page behind the room */
