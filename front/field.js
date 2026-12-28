@@ -153,7 +153,8 @@ function leftCol() { return phone ? 0 : html.classList.contains('sm-open') ? Mat
 /* the per-scene camera: on a desk the field fills the screen, nudged right of the card; on a phone it sits above the panel */
 function frame() {
   /* on a desk the text has its own left column (360 px); the drawing fills the rest and never runs under it */
-  var x0 = leftCol(), Wc = W - x0, cx0 = x0 + Wc / 2;
+  RZp = phone && (scene === C_COUNT || scene === C_MAPS || scene === C_HOODS || scene === C_RECORD) ? 54 : 0;
+  var x0 = leftCol(), Wc = W - x0 - RZp, cx0 = x0 + Wc / 2, Wp = W - RZp;
   /* on a phone the what strip owns the top of the stage: the drawing is centered in the room below it, so the rim names never run under the chips */
   var we = document.getElementById('what'), wb = we && (phone || scene === 1) ? we.offsetTop + we.offsetHeight + 6 : 0, npI = phone ? document.getElementById('np') : null, nb = npI && !npI.hidden ? 54 : 0, Hp = H - wb - nb, cyp = wb + Hp * 0.5;
   if (phone && scene === C_MAPS && nb < 52) { nb = 52; Hp = H - wb - nb; cyp = wb + Hp * 0.5; }
@@ -161,11 +162,11 @@ function frame() {
   var dI = !phone && we && (scene === C_HAND || scene === C_MAPS || scene === C_HOODS) ? we.offsetTop + we.offsetHeight + 8 : 0, Hd = H - dI, cyd = dI + Hd / 2;
   if (phone && scene === C_COUNT && wb) { wb += 66; Hp = H - wb - nb; cyp = wb + Hp * 0.5; }
   if (phone && scene === C_RECORD && FINH) { nb += FINH; Hp = H - wb - nb; cyp = wb + Hp * 0.5; }
-  if (scene === 1) { cam.r = Math.min(Wc, Hp) * (phone ? 0.36 : 0.37); cam.cx = phone ? W * 0.5 : cx0; cam.cy = cyp; }
-  else if (scene === C_MAPS) { cam.r = Math.min(Wc, phone ? Hp : Hd) * (phone ? 0.43 : 0.44); cam.cx = phone ? W * 0.5 : cx0; cam.cy = phone ? cyp : cyd; }
-  else if (phone && scene === C_RECORD) { cam.r = Math.min(W * 1.0, Hp * 0.9) * 0.78; cam.cx = W * 0.5; cam.cy = cyp; }
+  if (scene === 1) { cam.r = Math.min(Wc, Hp) * (phone ? 0.36 : 0.37); cam.cx = phone ? Wp * 0.5 : cx0; cam.cy = cyp; }
+  else if (scene === C_MAPS) { cam.r = Math.min(Wc, phone ? Hp : Hd) * (phone ? 0.43 : 0.44); cam.cx = phone ? Wp * 0.5 : cx0; cam.cy = phone ? cyp : cyd; }
+  else if (phone && scene === C_RECORD) { cam.r = Math.min(Wp * 1.0, Hp * 0.9) * 0.78; cam.cx = Wp * 0.5; cam.cy = cyp; }
   else if (scene === C_RECORD && FINH) { cam.r = Math.min(Wc * 0.6, (H - FINH) * 0.96) * 0.84; cam.cx = cx0 - 60; cam.cy = (H - FINH) * 0.52; }
-  else { cam.r = phone ? Math.min(W * 0.72, Hp * 0.9) * 0.78 : Math.min(Wc * 0.6, (dI ? Hd : H) * 0.96) * 0.84; cam.cx = phone ? W * 0.5 : cx0; cam.cy = phone ? cyp : (dI ? cyd : H * 0.5); }
+  else { cam.r = phone ? Math.min(Wp * 0.72, Hp * 0.9) * 0.78 : Math.min(Wc * 0.6, (dI ? Hd : H) * 0.96) * 0.84; cam.cx = phone ? Wp * 0.5 : cx0; cam.cy = phone ? cyp : (dI ? cyd : H * 0.5); }
   cam0.cx = cam.cx; cam0.cy = cam.cy; cam0.r = cam.r;
   if (phone && FITS[scene] && FITS[scene].s > 1) { var ff = FITS[scene], fa = ff.a < 1 ? ease(ff.a) : 1; cam.cx -= ff.dx * fa; cam.cy -= ff.dy * fa; cam.r *= 1 + (ff.s - 1) * fa; cam0.cx = cam.cx; cam0.cy = cam.cy; cam0.r = cam.r; }
   cam.r *= view.z; cam.cx += view.px; cam.cy += view.py;
@@ -188,7 +189,7 @@ function fitPhone(now) {
   var o = [0, 0, 0, 0];
   for (i = 0; i < N; i++) { place(scene, i, o); if (!(o[2] > 0.05)) continue; n++; if (o[0] < x0) x0 = o[0]; if (o[0] > x1) x1 = o[0]; if (o[1] < y0) y0 = o[1]; if (o[1] > y1) y1 = o[1]; }
   if (n < 20 || x1 - x0 < 10 || y1 - y0 < 10) { FITS[scene] = { s: 1, dx: 0, dy: 0, a: 1, t0: now }; return; }
-  var we = document.getElementById('what'), wb = we ? we.offsetTop + we.offsetHeight + 10 : 50, aw = W - 28, ah = H - wb - 14 - (scene === C_COUNT || scene === C_MAPS ? 50 : 0);
+  var we = document.getElementById('what'), wb = we ? we.offsetTop + we.offsetHeight + 10 : 50, aw = W - 28 - RZp, ah = H - wb - 14 - (scene === C_COUNT || scene === C_MAPS ? 50 : 0);
   var s = Math.min(aw / (x1 - x0), ah / (y1 - y0)) * 0.9; s = Math.max(1, Math.min(2.6, s)); if (s < 1.04) s = 1;
   FITS[scene] = { s: s, dx: (x0 + x1) / 2 - cam0.cx, dy: (y0 + y1) / 2 - (wb + ah / 2), a: s > 1 ? 0 : 1, t0: now };
 }
@@ -255,7 +256,7 @@ function chips() {
   var k2 = $('#key2'); if (k2) k2.hidden = S.color !== 'family';
   var fw = scene === C_MAPS || scene === C_HAND || (scene === C_HOODS && (S.color === 'family' || S.color === 'hood'));
   var k1 = $('#key'); if (k1 && k1.children.length) k1.hidden = !(fw && S.fk);
-  var fb = $('#kfam'); if (fb) { fb.hidden = !fw || !(k1 && k1.children.length); var ft = S.fk ? 'hide the family colors' : 'which color is which family'; if (fb.textContent !== ft) fb.textContent = ft; fb.setAttribute('aria-expanded', S.fk ? 'true' : 'false'); fb.classList.toggle('on', !!S.fk); }
+  var fb = $('#kfam'); if (fb) { fb.hidden = !fw || !(k1 && k1.children.length); var ft = phone ? (S.fk ? 'hide colors' : 'colors') : S.fk ? 'hide the family colors' : 'which color is which family'; if (fb.textContent !== ft) fb.textContent = ft; fb.setAttribute('aria-expanded', S.fk ? 'true' : 'false'); fb.classList.toggle('on', !!S.fk); html.classList.toggle('sm-fk', !!S.fk && !fb.hidden); }
   var nc = $('#n-color'); if (nc) nc.textContent = NCOL[S.color] || NCOL.hood;
   $$('#hl-list button').forEach(function (b) { b.classList.toggle('on', +b.getAttribute('data-h') === S.hoodHi); });
   var hd = $('#hl-d'); if (hd) hd.textContent = S.hoodHi >= 0 && HD[S.hoodHi] ? HD[S.hoodHi] : '';
@@ -895,12 +896,14 @@ function finale(g, now) {
   if (a < 1) dirty = true;
   var x0 = leftCol(), cx = x0 + (W - x0) / 2, big = phone ? Math.min(27, (W - 40) / 12) : Math.min(54, (W - x0 - 80) / 13), mid = phone ? 13 : 18, sm = phone ? 12 : 13, gap = phone ? 4 : 10;
   var hs = [big, mid, mid, mid, sm], tot = 0, k; for (k = 0; k < hs.length; k++) tot += hs[k] * 1.25 + gap; tot -= gap;
+  /* a short phone stage: two lines step aside so the picture keeps its room */
+  var fsk = phone && H - WBp - NBp - tot - 38 < 110; if (fsk) tot -= hs[1] * 1.25 + hs[4] * 1.25 + 2 * gap;
   /* on a desk the block ends above the zoom row, so no line of it runs under a control */
   var zt = H - 60; if (!phone && zc && !zc.hidden) { var zr = zc.getBoundingClientRect(); if (zr.height) zt = Math.min(zt, zr.top - stage.getBoundingClientRect().top - 16); }
   var y = phone ? H - NBp - 22 - tot : zt - tot, ya = y; FINH = Math.round(tot + 30 + (phone ? 8 : 40)); if (!phone) cx = x0 + (W - x0 - 300) / 2;
   g.save(); g.globalAlpha = a * 0.84; g.fillStyle = BG; g.fillRect(x0 + 8, y - 16, (phone ? W : W - 300) - x0 - 16, tot + 30); g.restore();
   g.save(); g.globalAlpha = a; g.textAlign = 'center'; g.textBaseline = 'top';
-  for (k = 0; k < FIN.length; k++) { g.font = (k === 0 ? 600 : k === 2 || k === 3 ? 600 : 400) + ' ' + hs[k] + 'px ' + SANS; g.fillStyle = k === 2 || k === 3 ? MINT : k === 4 ? GOLD : k === 0 ? INK : '#cfc7e8'; var line = FIN[k]; if (k === 2 && phone) line = 'my press crosses a family a little more often,'; if (k === 4 && phone) line = 'my 23 songs in gold sit between the rooms.'; while (g.measureText(line).width > (phone ? W - 32 : W - x0 - 340) && hs[k] > 12) { hs[k] -= 1; g.font = (k === 0 ? 600 : 400) + ' ' + hs[k] + 'px ' + SANS; } g.fillText(line, cx, ya); ya += hs[k] * 1.25 + gap; }
+  for (k = 0; k < FIN.length; k++) { if (fsk && (k === 1 || k === 4)) continue; g.font = (k === 0 ? 600 : k === 2 || k === 3 ? 600 : 400) + ' ' + hs[k] + 'px ' + SANS; g.fillStyle = k === 2 || k === 3 ? MINT : k === 4 ? GOLD : k === 0 ? INK : '#cfc7e8'; var line = FIN[k]; if (k === 2 && phone) line = 'my press crosses a family a little more often,'; if (k === 4 && phone) line = 'my 23 songs in gold sit between the rooms.'; while (g.measureText(line).width > (phone ? W - 32 : W - x0 - 340) && hs[k] > 12) { hs[k] -= 1; g.font = (k === 0 ? 600 : 400) + ' ' + hs[k] + 'px ' + SANS; } g.fillText(line, cx, ya); ya += hs[k] * 1.25 + gap; }
   g.restore();
   FINR = [x0 + 8, y - 16, (phone ? W : W - 300) - 8, y + tot + 14];
 }
@@ -921,7 +924,11 @@ function pips(g) {
   var lit = 1; if (scene === C_KEEP) { if (!S.keepT0) S.keepT0 = performance.now(); lit = reduce ? 1 : ease((performance.now() - S.keepT0) / 1800); }
   var xl = phone || !html.classList.contains('drawer') ? 0 : leftCol(), cols = phone ? 20 : 25, cell = Math.min((W - xl - 60) / cols, phone ? 10 : 16), rowsN = 100 / cols, bh = rowsN * cell, gap = phone ? 60 : 56;
   var x0 = Math.round(xl + (W - xl - cols * cell) / 2), y0 = Math.round(cam.cy - (rows.length * bh + gap) / 2 - (phone ? 30 : 0)), r = cell * 0.3, k, i, c, rr, fs = 12, tw;
-  if (phone) { var we = document.getElementById('what'); if (we) y0 = Math.max(y0, we.offsetTop + we.offsetHeight + 26); }
+  var kOff = phone ? 58 : 60, kEnds = true;
+  if (phone) { var we = document.getElementById('what'); if (we) y0 = Math.max(y0, we.offsetTop + we.offsetHeight + 26);
+    /* a short stage (the player is up): the rows tighten so the last line stays above the player */
+    var av = H - NBp - 6 - y0, exL = scene === C_KEEP ? 80 : 38;
+    if (2 * bh + gap + exL > av) { gap = scene === C_KEEP ? 50 : 44; if (scene === C_KEEP) { kOff = 48; exL = 70; if ((av - gap - exL) / (2 * rowsN) < 7.5) { exL = 54; kEnds = false; } } cell = Math.max(6, Math.min(cell, (av - gap - exL) / (2 * rowsN))); bh = rowsN * cell; r = cell * 0.3; x0 = Math.round((W - cols * cell) / 2); } }
   PG = { x0: x0, y0: y0, cell: cell, bh: bh, gap: gap, cols: cols, rx: 0, ry: 0 };
   for (k = 0; k < rows.length; k++) {
     var y = y0 + k * (bh + gap);
@@ -948,10 +955,10 @@ function pips(g) {
   }
   /* the first hearing: a 60 second ruler; the like lands at 47 seconds (median) */
   if (scene === C_KEEP && lit >= 1) {
-    var ry = y0 + rows.length * (bh + gap) - gap + (phone ? 58 : 60), rw = cols * cell, t;
+    var ry = y0 + rows.length * (bh + gap) - gap + kOff, rw = cols * cell, t;
     g.strokeStyle = LINE; g.lineWidth = 1; g.beginPath(); g.moveTo(x0, ry); g.lineTo(x0 + rw, ry); g.stroke();
     g.font = '500 12px ' + MONO; g.textBaseline = 'top'; g.fillStyle = MUTE;
-    for (t = 0; t <= 60; t += 10) { var tx = x0 + rw * t / 60; g.strokeStyle = t % 30 ? LINE : MUTE; g.beginPath(); g.moveTo(tx, ry - (t % 30 ? 3 : 5)); g.lineTo(tx, ry + (t % 30 ? 3 : 5)); g.stroke(); if (t === 0 || t === 60) { g.textAlign = t ? 'right' : 'left'; g.fillText(t + ' s', tx, ry + 8); } }
+    for (t = 0; t <= 60; t += 10) { var tx = x0 + rw * t / 60; g.strokeStyle = t % 30 ? LINE : MUTE; g.beginPath(); g.moveTo(tx, ry - (t % 30 ? 3 : 5)); g.lineTo(tx, ry + (t % 30 ? 3 : 5)); g.stroke(); if (kEnds && (t === 0 || t === 60)) { g.textAlign = t ? 'right' : 'left'; g.fillText(t + ' s', tx, ry + 8); } }
     var mx = x0 + rw * 47 / 60, rl = phone ? '47 s: the like lands' : '47 s in: the like lands, on the first hearing', rlx = Math.min(Math.max(mx, x0 + 90), x0 + rw - 90);
     dot(g, mx, ry, phone ? 4 : 5, MINT); g.fillStyle = MINT; g.textAlign = 'center'; g.textBaseline = 'bottom'; g.fillText(rl, rlx, ry - 10);
     tw = g.measureText(rl).width; wbox(rlx - tw / 2, ry - 10 - 14, rlx + tw / 2, ry + 22); PG.rx = mx; PG.ry = ry;
@@ -1107,14 +1114,23 @@ function inRingC(bw, bh, a) {
   }
   return null;
 }
+var CAPT = null, CAPB = '';
+function capSet(t, ac) {
+  if (t === CAPT) return; CAPT = t; var e = $('#what-l'); if (!e) return;
+  if (t == null) { e.textContent = CAPB; e.classList.remove('cl'); e.style.minHeight = ''; }
+  else { if (!e.style.minHeight) e.style.minHeight = e.offsetHeight + 'px'; e.textContent = t; e.classList.add('cl'); e.style.setProperty('--ac', ac); }
+  domStale = true;
+}
 function clDraw(g) {
   CLB = null;
-  var it = clCur(); if (!it || !clReady()) return;
+  var it = clCur(); if (!it || !clReady()) { capSet(null); return; }
   var key = (CL.one ? 'one' : CL.k) + ':' + it.at;
   if (!(key in CL.at)) CL.at[key] = anchorOf(it.at);
-  var f = CL.at[key], a = f && f(); if (!a || a[0] < 0 || a[0] > W || a[1] < 0 || a[1] > H) return;
+  var f = CL.at[key], a = f && f(); if (!a || a[0] < 0 || a[0] > W || a[1] < 0 || a[1] > H) { capSet(null); return; }
   var ac = ACC[scene], t = it.t.replace('{n}', a[3] != null ? a[3] : ''), fs = 13, lh = Math.round(fs * 1.4), pad = 10, mw = phone ? (scene === C_HAND ? 150 : Math.min(250, W - 56)) : 280;
   if (a[4]) a[4](g);
+  /* on a phone the words take the caption line and only the ring is drawn, so no box lies on the picture */
+  if (phone) { capSet(t, ac); ring(g, a[0], a[1], a[2] || 5, ac, 2); CLB = { x: 0, y: 0, w: 0, h: 0, ax: a[0], ay: a[1], t: t, cap: 1 }; return; }
   g.font = '500 ' + fs + 'px ' + SANS; g.textBaseline = 'middle'; g.textAlign = 'left';
   var ws = t.split(' '), lines = [], cur = '', q, tw = 0;
   for (q = 0; q < ws.length; q++) { var tt = cur ? cur + ' ' + ws[q] : ws[q]; if (cur && g.measureText(tt).width > mw) { lines.push(cur); cur = ws[q]; } else cur = tt; }
@@ -1124,7 +1140,7 @@ function clDraw(g) {
   var vx = a[0] - cam.cx, vy = a[1] - cam.cy, vl = Math.hypot(vx, vy) || 1, dirs = [[vx / vl, vy / vl]], c8 = [[1, 0], [1, -1], [0, -1], [-1, -1], [-1, 0], [-1, 1], [0, 1], [1, 1]];
   c8.forEach(function (d) { var l = Math.hypot(d[0], d[1]); dirs.push([d[0] / l, d[1] / l]); });
   dirs.sort(function (p, r2) { return (r2[0] * vx + r2[1] * vy) - (p[0] * vx + p[1] * vy); });
-  var ds = scene === C_HAND ? [150, 190, 60, 100] : [28, 56, 96, 150, 210, 280], top = phone ? Math.max(56, WBp) : 10, hb = H - 10 - NBp, rgt = W - (phone ? 40 : 10), box = null, pass, di, dk, best = null, bestS = Infinity, ALL = words.concat(DW, KB ? [KB] : []);
+  var ds = scene === C_HAND ? [150, 190, 60, 100] : [28, 56, 96, 150, 210, 280], top = phone ? Math.max(56, WBp) : 10, hb = H - 10 - NBp - (phone && scene === C_RECORD ? FINH : 0), rgt = W - (phone ? Math.max(40, RZp + 6) : 10), box = null, pass, di, dk, best = null, bestS = Infinity, ALL = words.concat(DW, KB ? [KB] : []);
   var best1 = null, best1S = Infinity;
   if (scene === C_HAND) box = inRingC(bw, bh, a);
   for (pass = 0; pass < 3 && !box; pass++) { for (dk = 0; dk < ds.length && !box; dk++) for (di = 0; di < dirs.length && !box; di++) {
@@ -1320,10 +1336,10 @@ addEventListener('resize', function () { domStale = true; });
 addEventListener('sm:drawer', function () { domStale = true; pathsDirty = true; frame(); wake(); });
 /* the zoom chips: fit (with the zoom level) and draw, only while zoomed */
 var ZI = { find: '<circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14.5 14.5"/>', draw: '<path d="M1.5 12C4 3 7 15 9.5 8S13 4 14.5 3"/>', fit: '<path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/>', zin: '<path d="M2.5 8h11M8 2.5v11"/>', zout: '<path d="M2.5 8h11"/>' };
-var findB = null, zfEl = null, gkEl = null, gkDone = false;
+var RZp = 0, findB = null, zfEl = null, gkEl = null, gkDone = false;
 function zbtn(kind, label) {
   var b = doc.createElement('button'); b.type = 'button'; b.className = 'chip z-' + kind; b.setAttribute('aria-label', label); b.title = label;
-  b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true">' + ZI[kind] + '</svg><span>' + ({ find: 'find', draw: 'draw a line to play', fit: 'fit', zin: 'zoom in', zout: 'zoom out' }[kind] || '') + '</span>'; return b;
+  b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true">' + ZI[kind] + '</svg><span>' + ({ find: 'find', draw: phone ? 'draw' : 'draw a line to play', fit: 'fit', zin: 'zoom in', zout: 'zoom out' }[kind] || '') + '</span>'; return b;
 }
 function zcBuild() {
   zc = doc.createElement('div'); zc.id = 'zc'; zc.hidden = true;
@@ -1350,6 +1366,7 @@ function zcSync(force) {
   var ta = phone && view.z <= 1.05 && !S.drawArm && !S.pinch ? 'pan-y' : 'none'; if (ta !== taNow) { taNow = ta; cv.style.touchAction = ta; }
   if (!zc) return; var on = (scene === C_COUNT || scene === C_MAPS || scene === C_HOODS || scene === C_RECORD) && blend >= 0.5;
   if (on !== zcOn || force) { zcOn = on; zc.hidden = !on; domStale = true; if (!on) { S.drawArm = false; zfEl.hidden = true; findB.classList.remove('on'); } drawB.classList.toggle('on', !!S.drawArm); drawB.setAttribute('aria-pressed', S.drawArm ? 'true' : 'false'); }
+  if (on && phone) { var fh = view.z <= 1.05; if (fitB.hidden !== fh) { fitB.hidden = fh; domStale = true; } }
   if (on) { var t = 'zoom back out to fit (now ' + (view.z < 10 ? view.z.toFixed(1) : Math.round(view.z)) + 'x)'; if (t !== zcT) { zcT = t; fitB.setAttribute('aria-label', t); fitB.title = t; } }
 }
 addEventListener('keydown', function (e) { if (e.target && /input|textarea/i.test(e.target.tagName)) return; if (e.key === '+' || e.key === '=') zoomTo(W / 2, H / 2, view.z * 1.6, 200); else if (e.key === '-') zoomTo(W / 2, H / 2, view.z / 1.6, 200); else if (e.key === '0') resetView(); });
@@ -1640,7 +1657,7 @@ var WHAT = [
   ['my 23 songs in gold, each beside the artist it sounds most like. tap a star to play it.', ['mine', 'alike']]
 ];
 function whatFor(k) {
-  var w = WHAT[k] || WHAT[0], el = $('#what-k'), b = $('#b-hear'); if (!el) return; text('#what-l', w[0]);
+  var w = WHAT[k] || WHAT[0], el = $('#what-k'), b = $('#b-hear'); if (!el) return; CAPB = w[0]; CAPT = null; var wl = $('#what-l'); if (wl) { wl.classList.remove('cl'); wl.style.minHeight = ''; } text('#what-l', w[0]);
   $$('#what-k .kc').forEach(function (e) { e.parentNode.removeChild(e); });
   var keys = w[1].slice(); if (S.now >= 0 && (isField(k) || k === C_HOODS) && keys.indexOf('alike') < 0) keys.push('alike');
   var KC = { press: '#21f6bc', auto: '#8b6fd6', shuffle: '#f5a623', alike: '#bcd3ff', mine: '#ffd36b' };

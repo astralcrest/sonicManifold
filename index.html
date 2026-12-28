@@ -43,7 +43,7 @@ if(!own[base])location.replace('lab.html'+h);
 <link rel="preload" as="fetch" crossorigin href="front/data/field.json?v=c6e8baaf0d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="script" href="front/field.js?v=a725012cf7">
+<link rel="preload" as="script" href="front/field.js?v=905007391f">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
 <style>
 :root{--bg:#06010f;--panel:#0d0719;--card:#120a22;--ink:#efe9ff;--dim:#9a90b8;--mute:#9a90b8;--line:#2a2140;--faint:rgba(239,233,255,.12);--hair:rgba(239,233,255,.3);--mint:#21f6bc;--amber:#f5a623;--violet:#8b6fd6;--rose:#ff5c7a;--ice:#bcd3ff;--gold:#ffd36b;--sans:"Instrument Sans",-apple-system,"Inter",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;--col:clamp(380px,34vw,560px);--top:60svh}
@@ -711,6 +711,23 @@ html .dr .dh{position:sticky;top:0;z-index:5;background:var(--panel);margin-top:
 </section>
 <footer class="foot" id="deeper">
 <p class="fnote" id="contact">astralcrest &middot; 2026 &middot; built by one listener, on my own data &middot; <button type="button" class="fl" id="b-contact3">contact</button></p>
+<style>/* phone: the tools stand in a column at the right edge, so nothing lies across the picture */
+@media (max-width:899px){
+html.sm-fk #zc{display:none}
+html #zc{flex-direction:column;align-items:stretch;gap:4px;right:max(6px,env(safe-area-inset-right));bottom:8px}
+html.sm-np #zc,html.sm-np[data-scene=count]:not(.drawer) #zc{bottom:58px}
+html #zc .chip:not(.z-zin):not(.z-zout){flex-direction:column;width:48px;min-height:44px;padding:4px 0 3px;gap:4px;border-radius:10px;background:rgba(6,1,15,.92)}
+html #zc .chip.on:not(.z-zin):not(.z-zout){background:var(--ink);color:var(--bg)}
+html #zc .chip span{letter-spacing:0}
+html #zc .chip[hidden]{display:none}
+html #zc .zf{right:54px;bottom:auto;top:0}
+html #what #kfam{min-height:30px;padding:0 8px;position:relative}
+html #what #kfam::after{content:"";position:absolute;left:-4px;right:-4px;top:-7px;bottom:-7px}
+html #what{right:max(10px,env(safe-area-inset-right))}
+html #what .ks{gap:4px 7px;padding:3px 5px}
+html #what .kc{letter-spacing:0}
+html #what p.cl{box-shadow:inset 3px 0 0 var(--ac,var(--ink));padding-left:11px;box-sizing:border-box}
+}</style>
 <nav class="sleeve" aria-label="sonic manifold, every room"><style>.sleeve{display:flex;flex-wrap:wrap;align-items:center;column-gap:.55em;max-width:1280px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));border-top:1px solid var(--sl-line,rgba(189,166,255,.19));font:500 12px/1.4 "IBM Plex Mono","IBM Plex Mono","SF Mono",ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:lowercase}.sleeve a{display:inline-flex;align-items:center;min-height:44px;color:var(--sl-fog,#a49bbd);text-decoration:none}.sleeve a:hover,.sleeve a:focus-visible,.sleeve a[aria-current]{color:var(--sl-on,#cfc7e8)}.sleeve a[aria-current],.sleeve span:has(a[aria-current]),.sleeve a[aria-current]+span i{display:none}.sleeve span{display:inline-flex;align-items:center;column-gap:.55em;white-space:nowrap}.sleeve i{font-style:normal;color:var(--sl-fog,#a49bbd);opacity:.55}.sleeve .up{margin-left:auto;padding-left:1em}@media (max-width:559px){.sleeve{display:grid;grid-template-columns:1fr 1fr;column-gap:1em}.sleeve i{display:none}.sleeve .up{margin-left:0;padding-left:0}}@media (forced-colors:active){.sleeve a,.sleeve a[aria-current],.sleeve a:hover,.sleeve a:focus-visible{color:LinkText;-webkit-text-fill-color:LinkText}}@media (pointer:coarse){.sleeve a{min-height:44px}}</style><a href="./" data-p="index.html">the front</a><span><i aria-hidden="true">&middot;</i><a href="story.html" data-p="story.html">the story</a></span><span><i aria-hidden="true">&middot;</i><a href="lab.html" data-p="lab.html">the lab</a></span><span><i aria-hidden="true">&middot;</i><a href="researcher.html" data-p="researcher.html">the report</a></span><span><i aria-hidden="true">&middot;</i><a href="yourturn.html" data-p="yourturn.html bridge-index.html">your turn</a></span><span><i aria-hidden="true">&middot;</i><a href="colophon.html" data-p="colophon.html">how it was made</a></span><a class="up" href="#top">back to the top &uarr;</a><script>(function(){var p=location.pathname.split('/').pop()||'index.html',a=document.querySelectorAll('.sleeve a[data-p]');for(var i=0;i<a.length;i++)if((' '+a[i].getAttribute('data-p')+' ').indexOf(' '+p+' ')>-1)a[i].setAttribute('aria-current','page')})()</script></nav>
 </footer>
 </main>
@@ -755,7 +772,7 @@ addEventListener('resize',fitAll);addEventListener('sm:drawer',fitAll);addEventL
 })();
 </script>
 <script>(function(){var ST={"taste":"5b22ea6a68","genre":"d8225fac12","nodes":"f62c9d46f9","pairs":"65271eccdc","graveyard":"f866beb3af","tracks":"9f65301c74","hear":"32c1ba0b88","sky":"ce556d8763","years":"122de0cd9e","radio":"3987ec9ece","pv":"381d21eeee","field":"c6e8baaf0d","maps":"8fc6260095","ring":"5c3aa07b40","ghost":"eccb19b1ac","gloss":"da3f4523b1"};window.__ledger={V:ST,READY:{}};window.__front={stamps:ST,field:true};})();</script>
-<script src="front/field.js?v=a725012cf7" defer></script>
+<script src="front/field.js?v=905007391f" defer></script>
 <script src="front/music.js?v=e564c8cd66" defer></script>
 <div id="cpop" hidden aria-label="contact"><div class="cp"><small>contact</small><b>astralcrestlab@proton.me</b><div class="row"><button type="button" class="chip" id="cp-copy">copy the address</button><a class="chip" href="mailto:astralcrestlab@proton.me">open mail</a></div><p>pgp fingerprint <code>3EAD CE97 F8CE C3BF 8E5B D727 B7F4 EEAB 1BB1 6E67</code> &middot; <a href="researcher.html">the key, on the report page</a></p><button type="button" class="chip x" id="cp-x">close</button></div></div>
 <div id="wallroom" hidden aria-label="a wall, playing inside the manifold"><div class="wr-rail"><button type="button" class="chip" id="wr-prev" aria-label="previous wall">&lsaquo;</button><p class="wr-t"><b id="wr-n"></b><span id="wr-name"></span><i id="wr-done" hidden>done</i></p><button type="button" class="chip" id="wr-next" aria-label="next wall">&rsaquo;</button><button type="button" class="chip x" id="wr-x">back to the front</button></div><iframe id="wr-f" title="the wall" allow="autoplay; microphone; accelerometer; gyroscope; magnetometer" referrerpolicy="same-origin"></iframe></div>
