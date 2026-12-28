@@ -215,6 +215,8 @@ html:not(.m-arm) .stk>.pf,html.m-arm .stk>.pa{visibility:visible}
 @media (max-width:640px){#legend #key{gap:0}#legend #key button{min-height:28px!important;padding:0 4px!important}#legend #key button::after{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-6px}#act-shape .read.rs{margin-top:2px}#act-shape .take{margin-top:4px;padding:5px 9px}#act-shape .ctl .grp .gl{min-width:58px}#act-shape .seg{padding:1px}#act-shape .seg .chip,#act-shape #s-years{min-height:40px}}
 /* phone: the shape's takeaway and its two doors follow the act instead of riding with the controls, so the map gets the room above them */
 .copy-after{display:none}.cwrap{position:relative;min-height:150vh}
+.b-how{display:none}
+@media (max-width:640px){.b-how{display:inline-flex}.act:not(.how) .copy .do,.act:not(.how) .copy .num,.act:not(.how) .copy #strict-note{display:none!important}#when{background:#06010f;padding:1px 8px 3px;left:8px;z-index:3}.nx{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.nx .chip{margin:0}}
 @media (max-width:640px){.copy-after{display:block;position:relative;z-index:2;background:var(--bg);padding:4px max(16px,env(safe-area-inset-right)) 24px max(16px,env(safe-area-inset-left))}.copy-after .take{margin-top:0}html.sm-dock .copy-after{margin-top:-66px}html.curve-on #act-met .read,html.curve-on #act-met .do li:not(:last-child),html.curve-on #act-met #tally,html.curve-on #act-met .take{display:none}#act-shape .now{margin:4px 0 0}}
 
 </style>
@@ -418,7 +420,7 @@ html:not(.m-arm) .stk>.pf,html.m-arm .stk>.pa{visibility:visible}
 <div id="player-dock"></div>
 <script>(function(){var ST={"taste":"5b22ea6a68","genre":"d8225fac12","nodes":"f62c9d46f9","pairs":"65271eccdc","graveyard":"c059e2686a","tracks":"9f65301c74","hear":"32c1ba0b88","sky":"ce556d8763","years":"122de0cd9e","radio":"c81287ac4c","pv":"381d21eeee","field":"295626c3ff","maps":"935bff627d"};window.__front={stamps:ST,spine:true};var io='IntersectionObserver' in window&&document.getElementById('act-met');if(io){new IntersectionObserver(function(es){for(var i=0;i<es.length;i++)document.documentElement.classList.toggle('in-met',es[i].isIntersecting)},{rootMargin:'-45% 0px -45% 0px'}).observe(io)}})();</script>
 <script src="editions/data/pack.js?v=r43" defer></script>
-<script src="front/spine.js?v=s1228" defer></script>
+<script src="front/spine.js?v=s1228d" defer></script>
 <script src="front/music.js?v=9afc0bc23c" defer></script>
 <script>
 /* story controls: one-of-many choices with the current one marked, and links + a stop button on the preview card.
@@ -426,6 +428,12 @@ html:not(.m-arm) .stk>.pf,html.m-arm .stk>.pa{visibility:visible}
 document.addEventListener('DOMContentLoaded',function(){
 var html=document.documentElement,bM=document.getElementById('b-mode'),bS=document.getElementById('b-sky'),bY=document.getElementById('b-years'),sY=document.getElementById('s-years');
 if(!bM||!bS||!bY||!sY)return;
+/* phone: the month in the corner shows only while the words of its act are pinned, never over text scrolling past */
+(function(){var w=document.getElementById('when'),sec=document.getElementById('act-met'),mq=matchMedia('(max-width:640px)');if(!w||!sec)return;var q=0;function ck(){q=0;if(!mq.matches){w.style.visibility='';return}var cp=sec.querySelector('.copy');var ok=sec.getBoundingClientRect().top<=1&&cp&&cp.getBoundingClientRect().top>=-1;w.style.visibility=ok?'':'hidden'}addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(ck)},{passive:true});addEventListener('resize',ck);ck()})();
+/* the player dock changes the room the words take: measure again when it comes or goes */
+(function(){var h=document.documentElement,was=h.classList.contains('sm-dock');if(!('MutationObserver' in window))return;new MutationObserver(function(){var on=h.classList.contains('sm-dock');if(on===was)return;was=on;setTimeout(function(){dispatchEvent(new Event('resize'))},60)}).observe(h,{attributes:true,attributeFilter:['class']})})();
+/* phone: the things to try fold away behind one chip, so the picture keeps its room */
+(function(){[].forEach.call(document.querySelectorAll('.act .nx'),function(nx){var sec=nx.closest('.act');if(!sec||!sec.querySelector('.do'))return;var b=document.createElement('button');b.type='button';b.className='chip b-how';b.setAttribute('aria-expanded','false');b.textContent='try it';b.addEventListener('click',function(){var on=sec.classList.toggle('how');b.setAttribute('aria-expanded',on?'true':'false');b.textContent=on?'hide':'try it';dispatchEvent(new Event('resize'))});nx.insertBefore(b,nx.firstChild)})})();
 /* phone: the shape act's takeaway and doors move below its sticky words (and back on a wider screen) */
 (function(){var sec=document.getElementById('act-shape'),cp=sec&&sec.querySelector('.copy');if(!cp)return;var tk=cp.querySelector('.take'),nx=cp.querySelector('.nx'),af=document.createElement('div'),wr=document.createElement('div'),mq=matchMedia('(max-width:640px)');af.className='copy-after';wr.className='cwrap';
 function mv(){if(mq.matches){if(tk.parentNode!==af){sec.insertBefore(wr,cp);wr.appendChild(cp);sec.appendChild(af);af.appendChild(tk);af.appendChild(nx)}}else if(tk.parentNode===af){sec.insertBefore(cp,wr);cp.appendChild(tk);cp.appendChild(nx);sec.removeChild(wr);sec.removeChild(af)}}

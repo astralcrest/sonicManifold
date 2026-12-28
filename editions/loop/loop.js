@@ -486,6 +486,7 @@ function draw() {
   order.sort(function (a, b) { var ra = a === 0 || a === n - 1 ? 0 : 1, rb = b === 0 || b === n - 1 ? 0 : 1; return ra - rb || a - b; });
   for (var oi = 0; oi < order.length; oi++) {
     k = order[oi];
+    if (W < 420 && k % 5 && k !== 0 && k !== n - 1) continue;
     var lx = X(p[k]), ly = Y(p[k]), lt = String(k), lw = g.measureText(lt).width, must = k === 0 || k === n - 1, done = false;
     var spots = [[9, -9], [9, 9], [-9 - lw, -9], [-9 - lw, 9], [11, 0], [-11 - lw, 0], [-lw / 2, -17], [-lw / 2, 17], [14, -16], [14, 16], [-14 - lw, -16], [-14 - lw, 16]];
     for (var q = 0; q < spots.length; q++) {
